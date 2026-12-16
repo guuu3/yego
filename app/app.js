@@ -10,7 +10,40 @@
   const C = YegoCore, R = YegoRender, S = YegoStore;
   const $app = document.getElementById("app");
   let FORMS = null, FONT = null, FONT_BYTES = null;
-  const formById = (id) => FORMS.forms.find((f) => f.form_id === id);
+  // 点検者台帳（バトン 3(b)）。個人情報なので端末の中（IndexedDB の settings）だけに置き、リポジトリにも送り先にも出さない
+  let LEDGERS = {};
+  const formCache = new Map();
+  /** 様式。台帳があれば、点検者の氏名欄の選べる値を台帳の在籍者にしたもの（formkit.apply_ledgers と同じ） */
+  const formById = (id) => {
+    if (!formCache.has(id)) {
+      const f = FORMS.forms.find((x) => x.form_id === id);
+      formCache.set(id, f ? C.applyLedgers(f, {}, LEDGERS).form : f);
+    }
+    return formCache.get(id);
+  };
+  const hasLedger = () => !!LEDGERS.inspectors;
+  async function setLedger(led) {
+    if (led) { await S.putSetting("ledger.inspectors", led); LEDGERS = { inspectors: led }; }
+    else { await S.delSetting("ledger.inspectors"); LEDGERS = {}; }
+    formCache.clear();
+  }
+  /**
+   * 台帳の値を「引き継ぎ（未確認）」として空欄に置く。会社の欄は常に、点検者の欄は氏名が選ばれたときだけ。
+   * 氏名を選び直したら、前の人の値で未確認のまま残っている欄は消してから置き直す（確認・入力した値は消さない）。
+   */
+  function fillFromLedger(p, key, form) {
+    if (!hasLedger()) return 0;
+    const sv = sheetVals(p, key);
+    let n = 0;
+    for (const f of form.fields) {
+      if (!f.from_ledger || !sv[f.id] || sv[f.id].state !== "引き継ぎ") continue;
+      const fresh = C.applyLedgers(form, { ...plainValues(p, key), [f.id]: "" }, LEDGERS).data[f.id] || "";
+      if (fresh !== sv[f.id].v) { delete sv[f.id]; n++; }
+    }
+    const r = C.applyLedgers(form, plainValues(p, key), LEDGERS);
+    for (const id of r.info.filled) { sv[id] = { v: r.data[id], state: "引き継ぎ" }; n++; }
+    return n;
+  }
 
   // ------------------------------------------------------------ 表示名（design v2 §4：用途名＋様式名で呼ぶ。番号だけで呼ばない）
   function shortName(form) {
@@ -131,7 +164,8 @@
     q.addEventListener("input", draw);
     draw();
     $app.replaceChildren(header("物件一覧"), h("main", { class: "wrap" },
-      h("div", { class: "row" }, q, h("button", { class: "btn primary", onclick: newProperty }, "＋ 新しい物件")), list));
+      h("div", { class: "row" }, q, h("button", { class: "btn primary", onclick: newProperty }, "＋ 新しい物件")), list,
+      h("div", { class: "row" }, h("a", { class: "btn", href: "#/ledger" }, hasLedger() ? `点検者台帳（${(LEDGERS.inspectors.inspectors || []).filter((x) => x.active !== false).length} 人）` : "点検者台帳（未登録）"))));
   }
 
   function newProperty() {
@@ -159,6 +193,7 @@
       if (cover && eq.length) sheetVals(p, cover.key).equipment_rows = { v: eq.join("\n"), state: "引き継ぎ" };
       if (cover && p.name) sheetVals(p, cover.key).site_name = { v: p.name, state: "引き継ぎ" };
       if (cover && p.address) sheetVals(p, cover.key).site_address = { v: p.address, state: "引き継ぎ" };
+      for (const sh of p.sheets) fillFromLedger(p, sh.key, formById(sh.form_id));
       await S.put(p);
       go(`#/p/${p.id}`);
     });
@@ -248,6 +283,7 @@
     const sh = p && p.sheets.find((s) => s.key === key);
     if (!sh) return go(`#/p/${pid}`);
     const form = formById(sh.form_id);
+    if (fillFromLedger(p, key, form)) await S.put(p);
     const order = form.fields.filter((f) => f.rect && f.coord_status === "確定")
       .sort((a, b) => (b.rect[3] - a.rect[3]) || (a.rect[0] - b.rect[0]));
     let cur = focusId && order.find((f) => f.id === focusId) ? focusId : null;
@@ -317,7 +353,11 @@
     async function commit(f, v) {
       const iss = C.planField(FONT, f, v).issues;
       if (iss.length) return iss;
-      if (setValue(p, key, f.id, v)) await save();
+      if (setValue(p, key, f.id, v)) {
+        // 点検者の氏名を選んだら、その人の台帳の値（住所・資格など）を引き継ぎとして置く
+        if (f.allowed_from && fillFromLedger(p, key, form)) toast("点検者台帳の値を「引き継ぎ」として置きました。1 欄ずつ確認してください");
+        await save();
+      }
       refresh();
       return [];
     }
@@ -362,6 +402,11 @@
         body.append(h("p", {}, "この欄は自動で計算します（", auto.reason, "）。"),
           h("p", { class: "big" }, "いまの合計：", h("b", {}, cv || "空欄（数の入った行が無い）")));
         actions.append(h("button", { class: "btn primary", onclick: () => move(1) }, "次へ"));
+      } else if (f.allowed_from && !(f.allowed || []).length) {
+        // 点検者の氏名は台帳から選ぶ（自由入力にしない）。台帳が無いうちは入れられない（判定保留）
+        body.append(h("p", {}, "点検者は点検者台帳から選びます。この端末にはまだ台帳がありません。"),
+          h("p", { class: "small" }, "台帳を取り込むまで、この欄は保留です（PDF には入りません）。"));
+        actions.append(h("a", { class: "btn primary", href: "#/ledger" }, "点検者台帳へ"));
       } else if ((f.input_type === "記号" || f.input_type === "選択式") && (f.allowed || []).length) {
         const opts = h("div", { class: "seg" + ((f.allowed || []).length > 6 ? " seg-list" : "") });
         for (const a of f.allowed) {
@@ -562,7 +607,7 @@
     out.replaceChildren(h("p", {}, "PDF を作っています…"));
     try {
       if (!FONT_BYTES) FONT_BYTES = await window.YegoPdf.loadFont();
-      const spec = { package_id: p.id, links: [], sheets: p.sheets.map((sh) => {
+      const spec = { package_id: p.id, links: [], ledgers: LEDGERS, sheets: p.sheets.map((sh) => {
         const form = formById(sh.form_id);
         return { key: sh.key, form, data: plainValues(p, sh.key), equipment: form.equipment || null, series: sh.series || null };
       }) };
@@ -623,6 +668,9 @@
           field_states: Object.fromEntries(Object.entries(sheetVals(p, sh.key)).map(([k, x]) => [k, x.state])) };
       }),
       links: [],
+      // 点検者台帳そのものは書き出さない（個人情報。PC 側でも各自の台帳を ledgers に指定する）
+      // 台帳から置いた値は data に入っている。氏名欄を PC で確かめるには ledgers に各自の台帳ファイルを足す
+      $ledgers: hasLedger() ? "端末の点検者台帳を使った（台帳は書き出さない）。PC では \"ledgers\": {\"inspectors\": \"<台帳のパス>\"} を足す" : "台帳なし",
       history: p.history,
     };
   }
@@ -634,6 +682,46 @@
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   }
 
+  // ------------------------------------------------------------ 点検者台帳（バトン 3(b)。design に画面が無いため最小限。円卓で確認中）
+  function ledgerScreen() {
+    const out = h("div", {});
+    const file = h("input", { type: "file", accept: ".json,application/json", "aria-label": "台帳ファイル" });
+    file.addEventListener("change", async () => {
+      const fl = file.files[0];
+      if (!fl) return;
+      let led;
+      try { led = JSON.parse(await fl.text()); } catch (e) { out.replaceChildren(h("div", { class: "block" }, h("h3", {}, "JSON として読めません"), h("p", {}, e.message))); return; }
+      const errs = C.validateLedger(led);
+      if (errs.length) {
+        // 形の違う台帳は使わない（黙って一部だけ使わない）
+        out.replaceChildren(h("div", { class: "block" }, h("h3", {}, "取り込みませんでした：台帳の形が違います"), h("ul", {}, ...errs.slice(0, 30).map((x) => h("li", {}, x)))));
+        return;
+      }
+      await setLedger(led);
+      toast("点検者台帳を取り込みました");
+      ledgerScreen();
+    });
+    const led = LEDGERS.inspectors;
+    const people = led ? led.inspectors || [] : [];
+    const qn = (p) => Object.keys(p.qualifications || {}).length;
+    $app.replaceChildren(header("点検者台帳", "#/"), h("main", { class: "wrap" },
+      h("p", {}, "点検者の氏名・住所・資格は台帳から帳票に入ります。氏名欄は台帳の在籍者から選びます。"),
+      h("p", { class: "small" }, "台帳は個人情報です。この端末の中だけに置き、書き出すデータやリポジトリには含めません。形式は docs/forms/inspector-ledger.md。"),
+      led ? h("div", { class: "card" },
+        h("h3", {}, "登録済みの台帳"),
+        led.company ? h("p", {}, "会社：", led.company.name || "（名前なし）") : null,
+        h("table", { class: "tbl" }, h("tr", {}, h("th", {}, "氏名"), h("th", {}, "在籍"), h("th", {}, "資格")),
+          ...people.map((p) => h("tr", {}, h("td", {}, p.name), h("td", {}, p.active === false ? "退職（選べない）" : "在籍"), h("td", {}, `${qn(p)} 件`)))),
+        h("div", { class: "row" }, h("button", { class: "btn danger", onclick: async () => {
+          if (!confirm("この端末から点検者台帳を消します。氏名欄は保留に戻ります（入れた値は消えません）。")) return;
+          await setLedger(null);
+          ledgerScreen();
+        } }, "台帳を消す"))) : h("p", { class: "empty" }, "台帳はまだありません。"),
+      h("h2", {}, led ? "台帳を入れ替える" : "台帳を取り込む"),
+      h("label", { class: "check" }, file),
+      out));
+  }
+
   // ------------------------------------------------------------ ルーター
   async function route() {
     const [path, query] = location.hash.replace(/^#/, "").split("?");
@@ -643,6 +731,7 @@
     if (parts[0] === "p" && parts[2] === "s" && parts[4] === "preview") return s4(parts[1], parts[3]);
     if (parts[0] === "p" && parts[2] === "s") return s3(parts[1], parts[3], qs.get("f"));
     if (parts[0] === "p" && parts[2] === "share") return s5(parts[1]);
+    if (parts[0] === "ledger") return ledgerScreen();
     if (parts[0] === "p") return s2(parts[1]);
     return s1();
   }
@@ -656,6 +745,10 @@
       return;
     }
     FONT = C.makeFont(FORMS.font);
+    try {
+      const led = await S.getSetting("ledger.inspectors");
+      if (led && !C.validateLedger(led).length) LEDGERS = { inspectors: led };
+    } catch (e) { /* 設定が読めなければ台帳なし（氏名欄は保留になる） */ }
     window.addEventListener("hashchange", route);
     route();
     if ("serviceWorker" in navigator && location.protocol !== "file:") {

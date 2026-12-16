@@ -14,7 +14,8 @@
   "package_id": "...",
   "sheets": [{"key": "cover", "definition": "<path>", "data": "<path>" | {...},
               "equipment": "消火器具" | null, "series": "ext-ledger" | null}, ...],
-  "links":  [{"from": "cover", "field": "equip_1", "to_equipment": "消火器具"}, ...]
+  "links":  [{"from": "cover", "field": "equip_1", "to_equipment": "消火器具"}, ...],
+  "ledgers": {"inspectors": "<点検者台帳のパス>" | {...}}   … 任意。点検者名の選べる値と台帳から入れる欄に使う
 }
 パスは仕様ファイルのあるフォルダからの相対。
 """
@@ -69,6 +70,12 @@ def plan(spec: dict) -> dict:
 
 def assemble(spec: dict, out_path: str, base_dir: str = ".", ttf: str = fk.DEFAULT_TTF) -> dict:
     pl = plan(spec)
+    # 台帳（点検者台帳など）。形が確かめられなければ止める（推測で読まない）
+    ledgers = {k: _load_ref(v, base_dir) for k, v in (spec.get("ledgers") or {}).items()}
+    for k, led in ledgers.items():
+        errs = fk.validate_ledger(led) if k == "inspectors" else [f"知らない台帳 {k}"]
+        if errs:
+            raise PackageError(f"台帳 {k} を使えない: {errs[:5]}")
     report = {"package_id": spec.get("package_id"), "pages": len(pl["pages"]), "sheets": [], "counters": [], "links": []}
     tmpdir = tempfile.mkdtemp(prefix="yego-pkg-")
     parts = []
@@ -88,11 +95,13 @@ def assemble(spec: dict, out_path: str, base_dir: str = ".", ttf: str = fk.DEFAU
             else:
                 report["counters"].append({"key": s["key"], "text": text, "status": "未描画（枚数表示の座標が未確定）"})
         part = os.path.join(tmpdir, f"{pg['page']:03d}.pdf")
-        rep = fk.generate(defn, data, part, ttf=ttf, field_prefix=f"{s['key']}.")
+        rep = fk.generate(defn, data, part, ttf=ttf, field_prefix=f"{s['key']}.", ledgers=ledgers)
         text_boxes[s["key"]] = rep["text_boxes"]
         report["sheets"].append({"key": s["key"], "page": pg["page"] + 1, "form_id": defn.get("form_id"),
                                  "version": defn.get("version"), "fields_created": rep["fields_created"],
-                                 "fields_skipped": len(rep["fields_skipped"]), "value_issues": rep["value_issues"]})
+                                 "fields_skipped": len(rep["fields_skipped"]), "value_issues": rep["value_issues"],
+                                 "holds": rep["holds"], "ledger_filled": len(rep["ledger"]["filled"]),
+                                 "ledger_differs": rep["ledger"]["differs"]})
         parts.append(part)
 
     writer = PdfWriter()

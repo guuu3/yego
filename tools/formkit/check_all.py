@@ -29,6 +29,8 @@ def kind(issue: str) -> str:
 
 def main():
     os.makedirs(OUT, exist_ok=True)
+    # 点検者台帳は架空のもの（forms/data/test/INSPECTORS.dummy.json）を使う。本物の台帳はリポジトリに入れない
+    ledgers = {"inspectors": fk.load(os.path.join(DATA, "INSPECTORS.dummy.json"))}
     rows, details = [], {}
     for fid, path in latest_definitions().items():
         d = fk.load(path)
@@ -37,7 +39,7 @@ def main():
         data = {k: v for k, v in data.items() if not k.startswith("$")}
         pdf = os.path.join(OUT, f"{fid}.pdf")
         try:
-            rep = fk.generate(d, data, pdf)
+            rep = fk.generate(d, data, pdf, ledgers=ledgers)
         except Exception as e:  # 例外も結果として残す（黙って飛ばさない）
             rows.append({"form_id": fid, "version": d.get("version"), "error": f"{type(e).__name__}: {e}"})
             continue
@@ -53,14 +55,15 @@ def main():
             "skipped": len(rep["fields_skipped"]), "data_values": sum(1 for v in data.values() if v not in (None, "")),
             "value_dropped": len(rep["value_issues"]), "drop_kinds": "; ".join(f"{k} {n}" for k, n in kinds.most_common()),
             "holds": len(rep["holds"]), "rule_issues": len(rep["rule_issues"]), "readonly": ro,
-            "shown": f"{len(shown)}/{len(with_value)}", "finalizable": rep["finalizable"], "error": "",
+            "shown": f"{len(shown)}/{len(with_value)}", "finalizable": rep["finalizable"],
+            "ledger_filled": len(rep["ledger"]["filled"]), "ledger_differs": len(rep["ledger"]["differs"]), "error": "",
         })
         details[fid] = {"value_issues": rep["value_issues"][:8], "not_shown": sorted(set(with_value) - set(shown))[:8],
                         "judgments": rep["judgments"], "layouts": dict(collections.Counter(rep["layouts"].values())),
                         "layout_warnings": rep["layout_warnings"]}
         os.remove(pdf)
     keys = ["form_id", "version", "fields", "created", "skipped", "data_values", "value_dropped", "drop_kinds",
-            "holds", "rule_issues", "readonly", "shown", "finalizable", "error"]
+            "holds", "rule_issues", "readonly", "shown", "finalizable", "ledger_filled", "ledger_differs", "error"]
     with open(os.path.join(OUT, "summary.csv"), "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=keys, extrasaction="ignore"); w.writeheader(); w.writerows(rows)
     with open(os.path.join(OUT, "details.json"), "w", encoding="utf-8") as fh:

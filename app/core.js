@@ -91,6 +91,9 @@
     if ((field.allowed_pending || []).includes(value)) {
       return [issue("判定保留", `判定保留: 表示値が暫定のため選べない（原本の書き方を確認）: ${value}`)];
     }
+    if (field.allowed_from && !(allowed && allowed.length)) {
+      return [issue("判定保留", "点検者台帳が無いため確かめられません（台帳を取り込むと選べます）")];
+    }
     if ((t === "記号" || t === "選択式") && allowed && allowed.length && !allowed.includes(value) && !isCount(field, value)) {
       out.push(issue("許容値外", `選べる値ではありません（${allowed.join("・")}${field.allowed_count ? "、または個数" : ""}）`));
     }
@@ -258,6 +261,79 @@
     return { rule_issues: issues, judgments: counts };
   }
 
+  // ---------------------------------------------------------------- 点検者台帳（formkit.validate_ledger / apply_ledgers と同じ）
+  const LEDGER_QUALS = {};
+  for (const q of ["g_tokurui", "g_o6", "g_o7"]) LEDGER_QUALS[q] = ["issue_date", "issue_no", "governor", "course_ym"];
+  for (let i = 1; i <= 5; i++) LEDGER_QUALS[`g_k${i}`] = ["class", "issue_date", "issue_no", "governor", "course_ym"];
+  for (const q of ["k_tokushu", "k_d1", "k_d2"]) LEDGER_QUALS[q] = ["issue_date", "issue_no", "expiry"];
+  const LEDGER_PERSON_KEYS = ["id", "name", "address", "company", "tel", "note", "active", "qualifications"];
+  const PLACEHOLDER = /\{([a-z_]+(?:\.[a-z0-9_]+)*)\}/g;
+
+  /** 台帳の形を確かめる。知らない項目・重複した氏名があれば理由を返す（使わない） */
+  function validateLedger(ledger) {
+    const errs = [];
+    if (!ledger || ledger.ledger !== "inspectors") errs.push("ledger が inspectors でない");
+    const names = new Set(), ids = new Set();
+    ((ledger && ledger.inspectors) || []).forEach((p, i) => {
+      const who = p.id || `${i + 1}人目`;
+      for (const k of Object.keys(p)) if (!LEDGER_PERSON_KEYS.includes(k) && !k.startsWith("$")) errs.push(`${who}: 知らない項目 ${k}`);
+      if (!p.id || !p.name) errs.push(`${who}: id と name は必須`);
+      if (ids.has(p.id)) errs.push(`id の重複: ${p.id}`);
+      if (names.has(p.name)) errs.push(`氏名の重複: ${p.name}（氏名で選ぶため、同姓同名は区別の書き方を決める必要がある）`);
+      ids.add(p.id); names.add(p.name);
+      for (const [q, attrs] of Object.entries(p.qualifications || {})) {
+        if (!LEDGER_QUALS[q]) { errs.push(`${who}: 知らない資格 ${q}`); continue; }
+        for (const a of Object.keys(attrs || {})) if (!LEDGER_QUALS[q].includes(a)) errs.push(`${who}: ${q} の知らない項目 ${a}`);
+      }
+    });
+    for (const k of Object.keys((ledger && ledger.company) || {})) if (!["name", "tel", "address"].includes(k)) errs.push(`company: 知らない項目 ${k}`);
+    return errs;
+  }
+
+  function ledgerPath(obj, path) {
+    for (const k of path.split(".")) {
+      if (!obj || typeof obj !== "object" || !(k in obj)) return null;
+      obj = obj[k];
+    }
+    return obj;
+  }
+  /** {company.name} などを台帳の値で埋める。1つでも空なら全体を空にする */
+  function ledgerTemplate(tpl, ctx) {
+    let out = tpl;
+    for (const m of tpl.matchAll(PLACEHOLDER)) {
+      const v = ledgerPath(ctx, m[1]);
+      if (v === null || v === undefined || v === "") return "";
+      out = out.replace(m[0], String(v));
+    }
+    return out;
+  }
+
+  /** 台帳を様式と値に当てる。戻り値 { form, data, info: { ledger, filled, differs } }（formkit.apply_ledgers と同じ） */
+  function applyLedgers(form, data, ledgers) {
+    const led = (ledgers || {}).inspectors || null;
+    const people = ((led && led.inspectors) || []).filter((p) => p.active !== false);
+    const byName = new Map(people.map((p) => [p.name, p]));
+    const f2 = { ...form, fields: form.fields.map((f) => (f.allowed_from === "inspectors.name" ? { ...f, allowed: people.map((p) => p.name) } : f)) };
+    const d2 = { ...data };
+    const info = { ledger: !!led, filled: [], differs: [] };
+    if (!led) return { form: f2, data: d2, info };
+    for (const f of f2.fields) {
+      if (!f.from_ledger) continue;
+      const ctx = { company: led.company || {} };
+      if (f.ledger_key) {
+        const k = data[f.ledger_key];
+        const rec = byName.get(k === undefined || k === null ? "" : String(k));
+        if (!rec) continue;
+        ctx.inspector = rec;
+      }
+      const v = ledgerTemplate(f.from_ledger, ctx);
+      const cur = data[f.id] === undefined || data[f.id] === null ? "" : data[f.id];
+      if (v && cur === "") { d2[f.id] = v; info.filled.push(f.id); }
+      else if (v && String(cur) !== v) info.differs.push(f.id);
+    }
+    return { form: f2, data: d2, info };
+  }
+
   /** 円数字に直す（テンキーで打った本数 → ③）。50 を超えると null */
   function toCircled(n) {
     if (n >= 1 && n <= 20) return String.fromCodePoint(0x2460 + n - 1);
@@ -266,7 +342,7 @@
     return null;
   }
 
-  const api = { makeFont, checkValue, planField, splitParts, matchOptions, evaluateRules, computedValues, computedField, countValue, isCount,
+  const api = { makeFont, checkValue, planField, splitParts, matchOptions, evaluateRules, computedValues, computedField, validateLedger, applyLedgers, ledgerTemplate, countValue, isCount,
     circledNumber, toCircled, fsize, fpad, fcap, flead, isMultiline, DATE_LABELS, JUDGE_CLASS };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.YegoCore = api;

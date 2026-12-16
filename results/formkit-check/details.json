@@ -35,22 +35,7 @@
   "layout_warnings": []
  },
  "BEKKI-3": {
-  "value_issues": [
-   {
-    "id": "b1_inspector_name",
-    "value_len": 5,
-    "issues": [
-     "許容値外: '試験 太郎' not in ['（点検者台帳から。台帳は未作成）']"
-    ]
-   },
-   {
-    "id": "b2_inspector_name",
-    "value_len": 5,
-    "issues": [
-     "許容値外: '試験 太郎' not in ['（点検者台帳から。台帳は未作成）']"
-    ]
-   }
-  ],
+  "value_issues": [],
   "not_shown": [],
   "judgments": {
    "合格": 0,
@@ -84,15 +69,7 @@
   "layout_warnings": []
  },
  "KOKUJI-01-1": {
-  "value_issues": [
-   {
-    "id": "inspector_name",
-    "value_len": 5,
-    "issues": [
-     "許容値外: '試験 太郎' not in ['（点検者台帳から。台帳は未作成）']"
-    ]
-   }
-  ],
+  "value_issues": [],
   "not_shown": [],
   "judgments": {
    "合格": 1,
@@ -126,15 +103,7 @@
   "layout_warnings": []
  },
  "KOKUJI-11-1": {
-  "value_issues": [
-   {
-    "id": "inspector_name",
-    "value_len": 5,
-    "issues": [
-     "許容値外: '試験 太郎' not in ['（点検者台帳から。台帳は未作成）']"
-    ]
-   }
-  ],
+  "value_issues": [],
   "not_shown": [],
   "judgments": {
    "合格": 26,

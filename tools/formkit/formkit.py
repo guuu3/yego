@@ -192,6 +192,106 @@ def is_count(field: dict, value: str) -> bool:
 JUDGE_CLASS = {"○": "合格", "×": "不良", "／": "該当なし", "△": "要確認"}
 
 
+# ---------------------------------------------------------------- 台帳（点検者台帳。バトン 3(b)、2026-12-16）
+# 台帳は個人情報（氏名・住所・資格の番号）を含むので、リポジトリに入れない。試験には架空の台帳だけを使う。
+LEDGER_QUALS = {
+    **{q: ("issue_date", "issue_no", "governor", "course_ym") for q in ("g_tokurui", "g_o6", "g_o7")},
+    **{f"g_k{i}": ("class", "issue_date", "issue_no", "governor", "course_ym") for i in range(1, 6)},
+    **{q: ("issue_date", "issue_no", "expiry") for q in ("k_tokushu", "k_d1", "k_d2")},
+}
+LEDGER_PERSON_KEYS = ("id", "name", "address", "company", "tel", "note", "active", "qualifications")
+PLACEHOLDER = re.compile(r"\{([a-z_]+(?:\.[a-z0-9_]+)*)\}")
+
+
+def validate_ledger(ledger: dict) -> list[str]:
+    """点検者台帳の形を確かめる。知らない項目・重複した氏名があれば止める（推測で読まない）。"""
+    errs = []
+    if ledger.get("ledger") != "inspectors":
+        errs.append("ledger が inspectors でない")
+    names, ids = set(), set()
+    for i, p in enumerate(ledger.get("inspectors") or []):
+        who = p.get("id") or f"{i + 1}人目"
+        for k in p:
+            if k not in LEDGER_PERSON_KEYS and not k.startswith("$"):
+                errs.append(f"{who}: 知らない項目 {k}")
+        if not p.get("id") or not p.get("name"):
+            errs.append(f"{who}: id と name は必須")
+        if p.get("id") in ids:
+            errs.append(f"id の重複: {p.get('id')}")
+        if p.get("name") in names:
+            errs.append(f"氏名の重複: {p.get('name')}（氏名で選ぶため、同姓同名は区別の書き方を決める必要がある）")
+        ids.add(p.get("id")); names.add(p.get("name"))
+        for q, attrs in (p.get("qualifications") or {}).items():
+            if q not in LEDGER_QUALS:
+                errs.append(f"{who}: 知らない資格 {q}")
+                continue
+            for a in attrs:
+                if a not in LEDGER_QUALS[q]:
+                    errs.append(f"{who}: {q} の知らない項目 {a}")
+    for k in (ledger.get("company") or {}):
+        if k not in ("name", "tel", "address"):
+            errs.append(f"company: 知らない項目 {k}")
+    return errs
+
+
+def _ledger_path(obj, path: str):
+    for k in path.split("."):
+        if not isinstance(obj, dict) or k not in obj:
+            return None
+        obj = obj[k]
+    return obj
+
+
+def ledger_template(template: str, ctx: dict) -> str:
+    """{company.name} などを台帳の値で埋める。1つでも空なら全体を空にする（「TEL 」だけ残すなどの半端を書かない）"""
+    out, ok = template, True
+    for path in PLACEHOLDER.findall(template):
+        v = _ledger_path(ctx, path)
+        if v in (None, ""):
+            ok = False
+            break
+        out = out.replace("{" + path + "}", str(v))
+    return out if ok else ""
+
+
+def apply_ledgers(defn: dict, data: dict, ledgers: dict | None) -> tuple[dict, dict, dict]:
+    """台帳を定義と値に当てる。
+    - `allowed_from: "inspectors.name"` の欄：選べる値＝台帳の在籍者（active が false でない人）の氏名。台帳が無ければ空（値は保留になる）
+    - `from_ledger`（雛形）の欄：値が空なら台帳から入れる。`ledger_key` の欄で選んだ点検者の記録を {inspector.…} で参照する。
+      値が渡されていて台帳と違えば、渡された値を使い、違いを記録する
+    戻り値: (定義の写し, 値の写し, 記録 {filled, differs, ledger})"""
+    import copy as _copy
+    d2, v2 = _copy.deepcopy(defn), dict(data)
+    led = (ledgers or {}).get("inspectors")
+    info = {"ledger": bool(led), "filled": [], "differs": []}
+    people = [p for p in ((led or {}).get("inspectors") or []) if p.get("active", True) is not False]
+    by_name = {p["name"]: p for p in people}
+    for f in d2["fields"]:
+        if f.get("allowed_from") == "inspectors.name":
+            f["allowed"] = [p["name"] for p in people]
+    if not led:
+        return d2, v2, info
+    for f in d2["fields"]:
+        tpl = f.get("from_ledger")
+        if not tpl:
+            continue
+        ctx = {"company": led.get("company") or {}}
+        if f.get("ledger_key"):
+            rec = by_name.get(str(data.get(f["ledger_key"], "") or ""))
+            if rec is None:
+                continue
+            ctx["inspector"] = rec
+        v = ledger_template(tpl, ctx)
+        cur = data.get(f["id"], "")
+        cur = "" if cur is None else cur
+        if v and cur in ("", None):
+            v2[f["id"]] = v
+            info["filled"].append(f["id"])
+        elif v and str(cur) != v:
+            info["differs"].append(f["id"])
+    return d2, v2, info
+
+
 def computed_values(defn: dict, values: dict) -> tuple[dict, list]:
     """自動集計の欄（ルール sum_of）の値と、集計できない理由（バトン 3(a)、2026-12-16）。
 
@@ -464,6 +564,8 @@ def check_value(field: dict, value: str, ef=None, rect: list | None = None, pad:
     allowed = field.get("allowed")
     if value in (field.get("allowed_pending") or []):
         return [f"判定保留: 表示値が暫定のため選べない（原本の書き方を確認）: {value!r}"]
+    if field.get("allowed_from") and not allowed:
+        return [f"判定保留: 選べる値の台帳（{field['allowed_from']}）が無いため確かめられない: {value!r}"]
     if t in ("記号", "選択式") and allowed and value not in allowed and not is_count(field, value):
         issues.append(f"許容値外: {value!r} not in {allowed}"
                       + (f" かつ個数 {field['allowed_count']} でもない" if field.get("allowed_count") else ""))
@@ -734,9 +836,11 @@ def _cid_font(writer: PdfWriter):
 
 
 def generate(defn: dict, data: dict, out_path: str, ttf: str = DEFAULT_TTF, log: list | None = None,
-             field_prefix: str = "") -> dict:
-    """field_prefix: パッケージに組み込むとき欄名の重なりを避ける接頭辞（例 "s02."）。"""
+             field_prefix: str = "", ledgers: dict | None = None) -> dict:
+    """field_prefix: パッケージに組み込むとき欄名の重なりを避ける接頭辞（例 "s02."）。
+    ledgers: 台帳 {"inspectors": {...}}。点検者名の選べる値と、台帳から入れる欄に使う（apply_ledgers）"""
     log = log if log is not None else []
+    defn, data, ledger_info = apply_ledgers(defn, {k: v for k, v in data.items() if not str(k).startswith("$")}, ledgers)
     pdfmetrics.registerFont(UnicodeCIDFont(FIELD_FONT))
     tmp = out_path + ".static.pdf"
     _draw_static(defn, tmp, ttf)
@@ -759,7 +863,7 @@ def generate(defn: dict, data: dict, out_path: str, ttf: str = DEFAULT_TTF, log:
     annots = ArrayObject()
     fields = ArrayObject()
     report = {"fields_created": 0, "fields_skipped": [], "value_issues": [], "holds": [], "text_boxes": {},
-              "layouts": {}, "layout_warnings": []}
+              "layouts": {}, "layout_warnings": [], "ledger": ledger_info}
 
     def make_widget(f, name, rect, value, align=None, ellipses=None, boxes=None, pad=None):
         """pad: 印字の間に置く値のスロット（余白と基準線）。None なら欄の既定"""
@@ -1008,8 +1112,18 @@ def validate_definition(defn: dict) -> list[str]:
             errs.append(f"{f['id']}: 入力形式が6種に無い {f.get('input_type')!r}")
         if f.get("coord_status") == "確定" and not f.get("rect"):
             errs.append(f"{f['id']}: 確定なのに rect が無い")
-        if f.get("input_type") in ("記号", "選択式") and not f.get("allowed"):
-            errs.append(f"{f['id']}: 許容値 allowed が無い")
+        if f.get("input_type") in ("記号", "選択式") and not f.get("allowed") and not f.get("allowed_from"):
+            errs.append(f"{f['id']}: 許容値 allowed が無い（台帳から選ぶなら allowed_from）")
+        if f.get("allowed_from") and f["allowed_from"] != "inspectors.name":
+            errs.append(f"{f['id']}: 知らない台帳の参照 {f['allowed_from']!r}")
+        for path in PLACEHOLDER.findall(f.get("from_ledger") or ""):
+            if path.split(".")[0] not in ("company", "inspector"):
+                errs.append(f"{f['id']}: from_ledger の知らない参照 {path}")
+            if path.startswith("inspector.") and not f.get("ledger_key"):
+                errs.append(f"{f['id']}: inspector を参照するのに ledger_key が無い")
+    for f in defn.get("fields", []):
+        if f.get("ledger_key") and f["ledger_key"] not in ids:
+            errs.append(f"{f['id']}: ledger_key の欄 {f['ledger_key']} が無い")
     for r in defn.get("rules", []):
         refs = [r.get("then"), r.get("field"), r.get("marker_field"), (r.get("if") or {}).get("field")] + list(r.get("of") or [])
         for ref in refs:

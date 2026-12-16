@@ -37,6 +37,25 @@ for (const c of vec.rule_cases) {
     if (show.length < 30) show.push(`ルール ${c.form} ${c.case}: formkit ${JSON.stringify([c.judgments, c.rule_fields])} app ${JSON.stringify([ev.judgments, fields])}`);
   }
 }
+// 点検者台帳
+let lfail = 0, ln = 0;
+for (const c of vec.ledger_valid || []) {
+  ln++;
+  const n = core.validateLedger(c.ledger).length;
+  if (n !== c.n_errors) { lfail++; show.push(`台帳の確かめ ${c.case}: formkit ${c.n_errors} app ${n}`); }
+}
+for (const c of vec.ledger_cases || []) {
+  ln++;
+  const r = core.applyLedgers(forms[c.form], c.values, c.ledger ? { inspectors: vec.ledger } : null);
+  const allowed = Object.fromEntries(Object.keys(c.allowed).map((n) => [n, r.form.fields.find((f) => f.id === n).allowed]));
+  const kinds = Object.fromEntries(Object.keys(c.name_kinds).map((n) => {
+    const f = r.form.fields.find((x) => x.id === n);
+    return [n, [...new Set(core.planField(font, f, String(r.data[n] === undefined ? "" : r.data[n])).issues.map((i) => i.kind))].sort()];
+  }));
+  const got = JSON.stringify([allowed, r.data, r.info, kinds]);
+  const exp = JSON.stringify([c.allowed, c.data, c.info, c.name_kinds]);
+  if (got !== exp) { lfail++; if (show.length < 40) show.push(`台帳 ${c.form} ${c.case} ${c.ledger}: formkit ${exp.slice(0, 300)} app ${got.slice(0, 300)}`); }
+}
 // 補助関数の単体
 const unit = [
   ["丸数字 ③→3", core.circledNumber("③") === 3],
@@ -46,6 +65,6 @@ const unit = [
 ];
 const ufail = unit.filter(([, ok]) => !ok);
 console.log(show.join("\n"));
-console.log(`値の確かめ ${vOk}/${vec.value_cases.length} 一致、判定・ルール ${vec.rule_cases.length - rfail}/${vec.rule_cases.length} 一致、単体 ${unit.length - ufail.length}/${unit.length}`);
+console.log(`値の確かめ ${vOk}/${vec.value_cases.length} 一致、判定・ルール ${vec.rule_cases.length - rfail}/${vec.rule_cases.length} 一致、台帳 ${ln - lfail}/${ln} 一致、単体 ${unit.length - ufail.length}/${unit.length}`);
 for (const [n] of ufail) console.log("FAIL", n);
-process.exit(fail || rfail || ufail.length ? 1 : 0);
+process.exit(fail || rfail || lfail || ufail.length ? 1 : 0);

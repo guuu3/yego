@@ -71,7 +71,16 @@ def cases():
                        "series": "kanri" if fid == "SHOKAKI-KANRI" else None})
         if fid == "SHOKAKI-KANRI":
             sheets.append({"key": "kanri2", "definition": d, "data": {}, "equipment": d.get("equipment"), "series": "kanri"})
-    yield "ALL-DUMMY", {"package_id": "APP-PDF-ALL", "sheets": sheets, "links": []}
+    led = fk.load(os.path.join(REPO, "forms", "data", "test", "INSPECTORS.dummy.json"))
+    yield "ALL-DUMMY", {"package_id": "APP-PDF-ALL", "sheets": sheets, "links": [], "ledgers": {"inspectors": led}}
+    # 台帳から埋める：点検者名だけ渡し、一覧表・所属会社は台帳から（台帳なしは保留になる）
+    lsheets = []
+    for fid in ("BEKKI-3", "KOKUJI-01-1", "KOKUJI-11-1"):
+        d = fk.load(dict(lat)[fid])
+        names = {f["id"]: "試験 花子" for f in d["fields"] if f.get("allowed_from")}
+        lsheets.append({"key": fid.lower(), "definition": d, "data": names, "equipment": None, "series": None})
+    yield "LEDGER", {"package_id": "APP-PDF-LEDGER", "sheets": lsheets, "links": [], "ledgers": {"inspectors": led}}
+    yield "NO-LEDGER", {"package_id": "APP-PDF-NOLEDGER", "sheets": copy.deepcopy(lsheets), "links": []}
     # 値を仕込んだもの：欄ごとに試験ベクトルの候補（許容外・長すぎる・改行・丸数字・日付の書き方 など）を順に入れる
     for shift in (1, 2, 3):
         sh = []
@@ -86,11 +95,12 @@ def cases():
                     if f.get("parts"):
                         data[f["id"]] = {"year": "8", "month": "12", "day": "16"}
             sh.append({"key": fid.lower(), "definition": d, "data": data, "equipment": d.get("equipment"), "series": None})
-        yield f"BAD-{shift}", {"package_id": f"APP-PDF-BAD{shift}", "sheets": sh, "links": []}
+        yield f"BAD-{shift}", {"package_id": f"APP-PDF-BAD{shift}", "sheets": sh, "links": [],
+                               "ledgers": {"inspectors": led} if shift != 2 else {}}
 
 
 def to_js(spec):
-    return {"package_id": spec.get("package_id"), "links": spec.get("links", []),
+    return {"package_id": spec.get("package_id"), "links": spec.get("links", []), "ledgers": spec.get("ledgers") or {},
             "sheets": [{"key": s["key"], "form": app_form(s["definition"]), "data": s.get("data") or {},
                         "equipment": s.get("equipment"), "series": s.get("series")} for s in spec["sheets"]]}
 
@@ -200,6 +210,9 @@ def check(name, spec, outdir):
         ib = sorted(x["id"] for x in b["value_issues"])
         if ia != ib:
             probs.append(f"{a['key']} 入れなかった値 py {ia[:6]} js {ib[:6]}")
+        ha, hb = sorted(x["id"] for x in a["holds"]), sorted(x["id"] for x in b["holds"])
+        if ha != hb or a["ledger_filled"] != b["ledger_filled"] or a["ledger_differs"] != b["ledger_differs"]:
+            probs.append(f"{a['key']} 保留・台帳 py {ha[:4]} {a['ledger_filled']} {a['ledger_differs'][:3]} js {hb[:4]} {b['ledger_filled']} {b['ledger_differs'][:3]}")
         if (a["fields_created"], a["fields_skipped"]) != (b["fields_created"], b["fields_skipped"]):
             probs.append(f"{a['key']} 欄の数 {a['fields_created']},{a['fields_skipped']} ≠ {b['fields_created']},{b['fields_skipped']}")
     if py_rep["counters"] != js_rep["counters"]:

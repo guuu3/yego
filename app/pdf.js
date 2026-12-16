@@ -507,6 +507,17 @@
   async function assemble(spec, fontBytes) {
     const ttf = parseTTF(fontBytes);
     const pl = plan(spec);
+    // 台帳（点検者台帳）。形が確かめられなければ止める（package.py と同じ）
+    const ledgers = spec.ledgers || {};
+    for (const [k, led] of Object.entries(ledgers)) {
+      const errs = k === "inspectors" ? C.validateLedger(led) : [`知らない台帳 ${k}`];
+      if (errs.length) throw new Error(`台帳 ${k} を使えない: ${errs.slice(0, 5).join(" / ")}`);
+    }
+    const applied = spec.sheets.map((s) => {
+      const data = Object.fromEntries(Object.entries(s.data || {}).filter(([k]) => !String(k).startsWith("$")));
+      return C.applyLedgers(s.form, data, ledgers);
+    });
+    spec = { ...spec, sheets: spec.sheets.map((s, i) => ({ ...s, form: applied[i].form, data: applied[i].data })) };
     const report = { package_id: spec.package_id, pages: pl.pages.length, sheets: [], counters: [], links: [] };
     const doc = new Doc();
     // 枚数表示（i/n）と、埋め込む字の全体
@@ -542,7 +553,8 @@
       textBoxes[s.key] = b.report.text_boxes;
       report.sheets.push({ key: s.key, page: i + 1, form_id: s.form.form_id, version: s.form.version, fields_created: b.report.fields_created,
         fields_skipped: b.report.fields_skipped.length, value_issues: b.report.value_issues, holds: b.report.holds,
-        rule_issues: b.report.rule_issues, judgments: b.report.judgments });
+        rule_issues: b.report.rule_issues, judgments: b.report.judgments,
+        ledger_filled: applied[i].info.filled.length, ledger_differs: applied[i].info.differs });
     });
     const keyPage = Object.fromEntries(pl.pages.map((p) => [p.key, p.page]));
     for (const ln of spec.links || []) {

@@ -117,6 +117,11 @@
    "remarks": "plain"
   },
   "layout_warnings": [],
+  "ledger": {
+   "ledger": false,
+   "filled": [],
+   "differs": []
+  },
   "rule_issues": [],
   "judgments": {
    "合格": 0,

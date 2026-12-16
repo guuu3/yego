@@ -414,6 +414,41 @@ def run_layout(outdir: str, rows: list):
     _run_case("G4 存在しない欄を集計する定義", "validate_definition が止める", f"{fk.validate_definition(bad_def)}",
               any("zone99_air" in e for e in fk.validate_definition(bad_def)), rows)
 
+    # I1〜I5: 点検者台帳（バトン 3(b)）
+    import package
+    led = fk.load(os.path.join(REPO, "forms", "data", "test", "INSPECTORS.dummy.json"))
+    k11 = fk.load(lat["KOKUJI-11-1"])
+    r = fk.generate(k11, {"inspector_name": "試験 太郎"}, p("v1.pdf"))
+    _run_case("I1 台帳なしで点検者名", "確かめられないので保留（値を入れない・完了不可）",
+              f"holds {[h['id'] for h in r['holds']]} finalizable {r['finalizable']}",
+              [h["id"] for h in r["holds"]] == ["inspector_name"] and not r["finalizable"], rows)
+    r = fk.generate(k11, {"inspector_name": "試験 太郎"}, p("v2.pdf"), ledgers={"inspectors": led})
+    w = widgets(p("v2.pdf"))
+    _run_case("I2 台帳ありで点検者名と会社", "氏名が入り、所属会社は台帳から「社名 TEL 番号」で入る",
+              f"{str(w['inspector_name'].get('/V'))!r} {str(w['company_name_tel'].get('/V'))!r} filled {r['ledger']['filled']}",
+              str(w["inspector_name"]["/V"]) == "試験 太郎" and str(w["company_name_tel"]["/V"]) == "架空防災株式会社 TEL 000-0000-0000"
+              and not r["holds"] and not r["value_issues"], rows)
+    r = fk.generate(k11, {"inspector_name": "退職 次郎"}, p("v3.pdf"), ledgers={"inspectors": led})
+    _run_case("I3 在籍していない人（active: false）", "選べない（許容値外として入れない）", f"{[x['id'] for x in r['value_issues']]}",
+              [x["id"] for x in r["value_issues"]] == ["inspector_name"], rows)
+    b3 = fk.load(lat["BEKKI-3"])
+    r = fk.generate(b3, {"b1_inspector_name": "試験 花子", "b1_tel": "99-9999-9999"}, p("v4.pdf"), ledgers={"inspectors": led})
+    w = widgets(p("v4.pdf"))
+    got = {k: str(w[k].get("/V", "")) for k in ("b1_g_k4_class", "b1_g_k4_issue_no", "b1_g_o6_governor", "b1_tel", "b1_g_k1_issue_no")}
+    _run_case("I4 点検者一覧表を台帳から埋める", "選んだ人の資格だけが入り（無い資格は空欄）、渡された値（電話）は残して違いを記録",
+              f"{got} differs {r['ledger']['differs']}",
+              got == {"b1_g_k4_class": "乙", "b1_g_k4_issue_no": "00999", "b1_g_o6_governor": "架空県", "b1_tel": "99-9999-9999",
+                      "b1_g_k1_issue_no": ""} and r["ledger"]["differs"] == ["b1_tel"] and not r["value_issues"], rows)
+    bad_led = copy.deepcopy(led); bad_led["inspectors"].append(dict(led["inspectors"][0], id="I009")); bad_led["inspectors"][0]["qualifications"]["x_9"] = {}
+    errs = fk.validate_ledger(bad_led)
+    try:
+        package.assemble({"package_id": "V5", "sheets": [{"key": "a", "definition": k11, "data": {}}], "ledgers": {"inspectors": bad_led}}, p("v5.pdf"))
+        stopped = False
+    except package.PackageError:
+        stopped = True
+    _run_case("I5 台帳の形が違う（同姓同名・知らない資格）", "台帳の確かめで止め、パッケージを作らない", f"{errs[:2]} 停止 {stopped}",
+              any("氏名の重複" in e for e in errs) and any("x_9" in e for e in errs) and stopped, rows)
+
     # E1: 全型で全欄が編集可能（ReadOnly を立てない。lock: true の明示が無い限り）
     res = []
     for fid, path in lat.items():

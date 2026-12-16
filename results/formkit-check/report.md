@@ -4,6 +4,17 @@
 データ：`forms/data/test/<型>.dummy.json`（匿名のダミー。原本・記入値は使っていない）。
 道具：`tools/formkit/check_all.py`（明細は `summary.csv`・`details.json`）。
 
+## 再確認（2026-12-16、バトン 3(b) 点検者台帳の後）
+
+架空のダミー台帳（`forms/data/test/INSPECTORS.dummy.json`）を渡して生成し直した。`summary.csv`・`details.json` はこの回の結果
+（列 `ledger_filled`＝台帳から入れた欄の数、`ledger_differs`＝データの値が台帳と違う欄の数）。
+
+- 下の回で残っていた 3（点検者名が許容値外）は解消：点検者名は台帳の在籍者から選ぶ形（`allowed_from`）になり、**10 型すべて完了可**
+- BEKKI-3 v0.3：台帳から 11 欄（住所・社名・電話・資格）が入った。KOKUJI-01-1 v0.4・KOKUJI-11-1 v0.3 の社名などは、
+  ダミーデータの値が台帳と同じため入れ直しは 0・違いも 0
+- 台帳を渡さない場合、点検者名は「判定保留」で入らず完了不可になる（試験 I2）
+- 試験：`tools/formkit/selftest.py` **67/67 PASS**（I1〜I5 を追加）
+
 ## 再確認（2026-12-16、バトン 1(a) の実装後）
 
 同じダミーデータで、各型の最新版を生成し直した（BEKKI-1 v0.5、SHOKAKI-KANRI・KOKUJI-01-1 v0.3、KOKUJI-01-2 v0.4。KOKUJI-01-2 のダミーには集計表の値を足し、KOKUJI-01-1 のダミーの本体容器 種別A は確認済みのルールに合わせて ○ → ① に直した）。`summary.csv`・`details.json` はこの回の結果。

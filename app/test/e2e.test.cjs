@@ -130,7 +130,7 @@ async function run() {
     && (await page.locator("#ack").count()) === 1);
   const spec = await page.evaluate(async (pid) => YegoApp.exportSpec(await YegoStore.get(pid)), pid);
   const k1 = spec.sheets.find((s) => s.key === "kokuji-01-1");
-  check("S5 書き出しは package.py の形（定義のパス・値・状態）", k1 && k1.definition.endsWith("KOKUJI-01-1.v0.3.json") && k1.data.body_kind_A === "③" && k1.data.body_judge === "3"
+  check("S5 書き出しは package.py の形（定義のパス・値・状態）", k1 && k1.definition.endsWith("KOKUJI-01-1.v0.4.json") && k1.data.body_kind_A === "③" && k1.data.body_judge === "3"
     && spec.sheets.find((s) => s.key === "bekki-1").field_states.equipment_rows === "確認済み", JSON.stringify(k1 && k1.data));
   fs.writeFileSync(path.join(require("os").tmpdir(), "yego-e2e-spec.json"), JSON.stringify(spec));
 
@@ -226,6 +226,45 @@ async function run() {
   const opV = await tp.evaluate(async () => (await YegoStore.get("pop")).values.k112.det_heat_spot_content.v);
   const opE = await tp.locator(".stage svg .value ellipse").count();
   check("印字の選択肢はボタンで複数選び、値は「差動・定温」、帳票では○が2つ", opV === "差動・定温" && opE === 2, `${opV}・○ ${opE}`);
+
+  // 点検者台帳（バトン 3(b)）：台帳が無いと氏名欄は保留、取り込むと在籍者から選べ、資格などが「引き継ぎ」で入る
+  await tp.evaluate(async () => {
+    await YegoStore.put({ id: "pld", name: "台帳試験（ダミー）", address: "", created: "", status: "入力中",
+      sheets: [{ key: "bekki-3", form_id: "BEKKI-3", version: "0.3", series: null }], values: {}, history: [] });
+  });
+  await tp.goto(`${base}#/p/pld/s/bekki-3?f=b1_inspector_name`);
+  await tp.waitForSelector(".editor[data-field=b1_inspector_name]");
+  check("台帳が無いと氏名欄は入力させず、台帳画面へ案内する", (await tp.locator(".editor input").count()) === 0 &&
+    (await tp.locator('.editor a[href="#/ledger"]').count()) === 1);
+  await tp.goto(`${base}#/ledger`);
+  const bad = path.join(require("os").tmpdir(), "yego-bad-ledger.json");
+  fs.writeFileSync(bad, JSON.stringify({ ledger: "inspectors", inspectors: [{ id: "X1", name: "重複" }, { id: "X2", name: "重複" }] }));
+  await tp.setInputFiles('input[type=file]', bad);
+  await tp.waitForSelector(".block");
+  const badTxt = await tp.locator(".block").textContent();
+  const keptNone = await tp.evaluate(async () => !(await YegoStore.getSetting("ledger.inspectors")));
+  check("形の違う台帳（氏名の重複）は取り込まず、理由を見せる", badTxt.includes("氏名の重複") && keptNone, badTxt.slice(0, 80));
+  await tp.setInputFiles('input[type=file]', path.join(ROOT, "..", "forms/data/test/INSPECTORS.dummy.json"));
+  await tp.waitForSelector("table.tbl");
+  const ledTxt = await tp.locator("main").textContent();
+  check("ダミー台帳を取り込むと在籍・退職が見える", ledTxt.includes("試験 太郎") && ledTxt.includes("退職（選べない）"));
+  await tp.goto(`${base}#/p/pld/s/bekki-3?f=b1_inspector_name`);
+  await tp.waitForSelector(".editor[data-field=b1_inspector_name] .seg-btn");
+  const names = await tp.locator(".editor .seg-btn").allTextContents();
+  check("氏名は台帳の在籍者だけから選べる（退職者は出ない）", names.join(",") === "試験 太郎,試験 花子", names.join(","));
+  await tp.getByRole("button", { name: "試験 太郎", exact: true }).click();
+  await tp.waitForTimeout(300);
+  const pv = await tp.evaluate(async () => (await YegoStore.get("pld")).values["bekki-3"]);
+  check("氏名を選ぶと、その人の資格の値が「引き継ぎ（未確認）」で入る",
+    pv.b1_inspector_name.state === "入力済み" && pv.b1_g_k1_issue_no && pv.b1_g_k1_issue_no.v === "00211" && pv.b1_g_k1_issue_no.state === "引き継ぎ" &&
+    pv.b1_g_k1_class.v === "甲", JSON.stringify(pv.b1_g_k1_issue_no));
+  await tp.goto(`${base}#/p/pld/s/bekki-3?f=b1_inspector_name`);
+  await tp.waitForSelector(".editor[data-field=b1_inspector_name] .seg-btn");
+  await tp.getByRole("button", { name: "試験 花子", exact: true }).click();
+  await tp.waitForTimeout(300);
+  const pv2 = await tp.evaluate(async () => (await YegoStore.get("pld")).values["bekki-3"]);
+  check("氏名を選び直すと、前の人の未確認の値は消え、次の人の値に置き換わる",
+    !pv2.b1_g_k1_issue_no && pv2.b1_g_k4_issue_no && pv2.b1_g_k4_issue_no.v === "00999", Object.keys(pv2).join(","));
   await tctx.close();
 
   check("画面のエラーなし", errors.length === 0, errors.slice(0, 3).join(" | "));

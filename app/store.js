@@ -11,8 +11,8 @@
  */
 (function (root) {
   "use strict";
-  const DB = "yego", STORE = "properties", VER = 1;
-  let db = null, memory = null, ready = null;
+  const DB = "yego", STORE = "properties", SETTINGS = "settings", VER = 2;
+  let db = null, memory = null, memSettings = null, ready = null;
 
   /** 一度だけ開く。各操作は開き終わるのを待ってから行う（開く前に呼ばれても落ちない） */
   function open() {
@@ -20,21 +20,27 @@
     ready = new Promise((resolve) => {
       try {
         const req = indexedDB.open(DB, VER);
-        req.onupgradeneeded = () => req.result.createObjectStore(STORE, { keyPath: "id" });
+        req.onupgradeneeded = () => {
+          const d = req.result;
+          if (!d.objectStoreNames.contains(STORE)) d.createObjectStore(STORE, { keyPath: "id" });
+          // 設定（点検者台帳など）。台帳は個人情報なので端末の中だけに置く
+          if (!d.objectStoreNames.contains(SETTINGS)) d.createObjectStore(SETTINGS, { keyPath: "key" });
+        };
         req.onsuccess = () => { db = req.result; resolve(true); };
-        req.onerror = () => { memory = new Map(); resolve(false); };
+        req.onerror = () => { memory = new Map(); memSettings = new Map(); resolve(false); };
       } catch (e) {
         memory = new Map();
+        memSettings = new Map();
         resolve(false);
       }
     });
     return ready;
   }
 
-  function tx(mode, fn) {
+  function tx(mode, fn, store = STORE) {
     return new Promise((resolve, reject) => {
-      const t = db.transaction(STORE, mode);
-      const st = t.objectStore(STORE);
+      const t = db.transaction(store, mode);
+      const st = t.objectStore(store);
       const req = fn(st);
       t.oncomplete = () => resolve(req && req.result);
       t.onerror = () => reject(t.error);
@@ -65,6 +71,22 @@
       await open();
       if (memory) { memory.delete(id); return; }
       await tx("readwrite", (st) => st.delete(id));
+    },
+    async getSetting(key) {
+      await open();
+      if (memSettings) return memSettings.get(key) || null;
+      const r = await tx("readonly", (st) => st.get(key), SETTINGS);
+      return r ? r.value : null;
+    },
+    async putSetting(key, value) {
+      await open();
+      if (memSettings) { memSettings.set(key, value); return; }
+      await tx("readwrite", (st) => st.put({ key, value: JSON.parse(JSON.stringify(value)) }), SETTINGS);
+    },
+    async delSetting(key) {
+      await open();
+      if (memSettings) { memSettings.delete(key); return; }
+      await tx("readwrite", (st) => st.delete(key), SETTINGS);
     },
     newId() {
       return "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);

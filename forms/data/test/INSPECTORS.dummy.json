@@ -1,0 +1,19 @@
+{
+ "$comment": "点検者台帳の試験用（架空の会社・人物。実在の人・番号ではない）。本物の台帳は個人情報を含むのでリポジトリに入れない",
+ "ledger": "inspectors",
+ "version": 1,
+ "company": {"name": "架空防災株式会社", "tel": "000-0000-0000", "address": "架空県架空市試験町4-5-6"},
+ "inspectors": [
+  {"id": "I001", "name": "試験 太郎", "address": "試験県試験市試験1丁目1-1", "company": "試験点検株式会社", "tel": "00-0000-0000",
+   "qualifications": {
+    "g_k1": {"class": "甲", "issue_date": "H31年3月18日", "issue_no": "00211", "governor": "試験県", "course_ym": "R7年12月"},
+    "k_d1": {"issue_date": "R5年1月30日", "issue_no": "142802612", "expiry": "R10年3月31日"}
+   }},
+  {"id": "I002", "name": "試験 花子", "address": "試験県試験市試験2丁目2-2", "company": "架空防災株式会社", "tel": "00-1111-1111",
+   "qualifications": {
+    "g_k4": {"class": "乙", "issue_date": "R2年6月1日", "issue_no": "00999", "governor": "架空県", "course_ym": "R6年4月"},
+    "g_o6": {"issue_date": "R3年5月10日", "issue_no": "01234", "governor": "架空県", "course_ym": "R6年4月"}
+   }},
+  {"id": "I003", "name": "退職 次郎", "active": false, "company": "架空防災株式会社"}
+ ]
+}

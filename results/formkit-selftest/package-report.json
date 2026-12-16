@@ -9,7 +9,10 @@
    "version": "0.1",
    "fields_created": 12,
    "fields_skipped": 0,
-   "value_issues": []
+   "value_issues": [],
+   "holds": [],
+   "ledger_filled": 0,
+   "ledger_differs": []
   },
   {
    "key": "ext1",
@@ -18,7 +21,10 @@
    "version": "0.1",
    "fields_created": 30,
    "fields_skipped": 0,
-   "value_issues": []
+   "value_issues": [],
+   "holds": [],
+   "ledger_filled": 0,
+   "ledger_differs": []
   },
   {
    "key": "ext2",
@@ -27,7 +33,10 @@
    "version": "0.1",
    "fields_created": 30,
    "fields_skipped": 0,
-   "value_issues": []
+   "value_issues": [],
+   "holds": [],
+   "ledger_filled": 0,
+   "ledger_differs": []
   },
   {
    "key": "gl1",
@@ -36,7 +45,10 @@
    "version": "0.1",
    "fields_created": 30,
    "fields_skipped": 0,
-   "value_issues": []
+   "value_issues": [],
+   "holds": [],
+   "ledger_filled": 0,
+   "ledger_differs": []
   }
  ],
  "counters": [

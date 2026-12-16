@@ -26,7 +26,7 @@ APP = os.path.join(REPO, "app")
 
 FIELD_KEYS = ("id", "label", "input_type", "layer", "rect", "coord_status", "allowed", "allowed_pending", "allowed_count",
               "capacity", "font_size", "padding", "line_height", "valign", "align", "judgment", "parts", "source",
-              "format", "unit", "lock")
+              "format", "unit", "lock", "allowed_from", "from_ledger", "ledger_key")
 FORM_KIND = {"設備様式": "法定様式", "共通様式": "法定様式"}
 
 
@@ -186,7 +186,31 @@ def export_vectors(forms_dir_data):
             rule_cases.append({"form": fid, "case": name, "values": vals, "judgments": ev["judgments"],
                                "rule_fields": sorted(i["field"] or "" for i in ev["rule_issues"]),
                                "computed": fk.computed_values(d, vals)[0]})
-    return {"value_cases": value_cases, "rule_cases": rule_cases}
+    # 点検者台帳：形の確かめと、台帳を当てた結果（選べる値・台帳から入る値・違いの記録・点検者名の値の確かめ）
+    led = fk.load(os.path.join(dummy_dir, "INSPECTORS.dummy.json"))
+    bad = json.loads(json.dumps(led)); bad["inspectors"].append(dict(led["inspectors"][0], id="I009"))
+    bad2 = json.loads(json.dumps(led)); bad2["inspectors"][1]["qualifications"]["g_k9"] = {}; bad2["company"]["fax"] = "0"
+    ledger_valid = [{"case": n, "ledger": l, "n_errors": len(fk.validate_ledger(l))} for n, l in (("dummy", led), ("同姓同名", bad), ("知らない項目", bad2))]
+    ledger_cases = []
+    for fid, path in sorted(lat.items()):
+        d = fk.load(path)
+        if not any(f.get("allowed_from") or f.get("from_ledger") for f in d["fields"]):
+            continue
+        dp = os.path.join(dummy_dir, f"{fid}.dummy.json")
+        dummy = {k: v for k, v in (fk.load(dp) if os.path.exists(dp) else {}).items() if not k.startswith("$")}
+        names = [f["id"] for f in d["fields"] if f.get("allowed_from")]
+        sets = [("dummy", dummy), ("empty", {}), ("花子", {n: "試験 花子" for n in names}), ("退職", {n: "退職 次郎" for n in names}),
+                ("違う値", dict({n: "試験 太郎" for n in names}, **{f["id"]: "別の値" for f in d["fields"] if f.get("from_ledger")}))]
+        for name, vals in sets:
+            for use in (True, False):
+                d2, v2, info = fk.apply_ledgers(d, vals, {"inspectors": led} if use else None)
+                f2 = {f["id"]: f for f in d2["fields"]}
+                kinds = {n: sorted({issue_kind(i) for i in fk.plan_field(f2[n], fk.field_layout(d2, f2[n]), str(v2.get(n, "")),
+                                                                         v2.get(n, ""), ef, n)[1]}) for n in names}
+                ledger_cases.append({"form": fid, "case": name, "ledger": use, "values": vals,
+                                     "allowed": {n: f2[n]["allowed"] for n in names}, "data": v2, "info": info, "name_kinds": kinds})
+    return {"value_cases": value_cases, "rule_cases": rule_cases, "ledger_valid": ledger_valid, "ledger_cases": ledger_cases,
+            "ledger": led}
 
 
 def main():
