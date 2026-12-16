@@ -358,6 +358,16 @@ def run_layout(outdir: str, rows: list):
               f"v{kr['version']} maker {fs['r1_maker']} serial {fs['r1_serial']} place {fs['r1_place']}",
               (fs["r1_maker"], fs["r1_serial"], fs["r1_place"]) == (8.7, 6.87, 9.69), rows)
 
+    # C2: その2 の器種別集計表（バトン 1(c)）：6行×6列の欄があり、印字（見出し）と重ならず、値が入る
+    k12 = fk.load(lat["KOKUJI-01-2"])
+    sums = [x for x in k12["fields"] if x["id"].startswith("sum")]
+    r = fk.generate(k12, {"sum1_name": "粉末（ダミー）", "sum1_installed": "12"}, p("c2.pdf"))
+    ws = widgets(p("c2.pdf"))
+    _run_case("C2 その2 器種別集計表の欄", "36欄・欄内に印字なし・値の読み戻し一致",
+              f"v{k12['version']} 欄 {len(sums)} 印字と重なる {[x['id'] for x in sums if fk.chars_in_rect(k12, x)]} V {str(ws['sum1_installed'].get('/V'))!r}",
+              len(sums) == 36 and not any(fk.chars_in_rect(k12, x) for x in sums) and str(ws["sum1_installed"]["/V"]) == "12"
+              and str(ws["sum1_name"]["/V"]) == "粉末（ダミー）" and not r["value_issues"], rows)
+
     # E1: 全型で全欄が編集可能（ReadOnly を立てない。lock: true の明示が無い限り）
     res = []
     for fid, path in lat.items():

@@ -3,6 +3,7 @@
 
 - SHOKAKI-KANRI v0.2 → v0.3：列ごとの字の大きさ（原本の実測値。results/package-test/report.md §5 問題2）
     メーカー 8.7pt、製造番号 6.87pt、それ以外の行の列 9.69pt（名称欄は変えない）
+- KOKUJI-01-2 v0.2 → v0.3：器種別集計表の欄（バトン 1(c)。下の kokuji_01_2_summary）
 - BEKKI-1 v0.4 → v0.5：設備リスト（equipment_rows）の行間 11pt・縦中央寄せ
     （v0.4 の note の実測「ブロックを縦中央に置く、行間 ≒11pt」。≒ のため精密値は次の実測で確認）
 
@@ -58,7 +59,44 @@ def bekki1():
     save("yoshiki1/BEKKI-1.v0.5.json", d)
 
 
+# ---------------------------------------------------------------- バトン 1(c)
+def kokuji_01_2_summary():
+    """KOKUJI-01-2 v0.2 → v0.3：器種別集計表（測定機器表の下、データ6行×6列）の欄を追加。
+
+    欄の矩形は実測済みの罫線（v0.2、座標源・ホールドアウトとも 0.0pt）のマス目そのもの:
+    列の縦線 x = 36.48 / 118.92 / 201.72 / 284.52 / 366.96 / 449.76 / 532.92（6列×82.8pt）、
+    行の横線 y = 258.24 / 239.88 / 221.52 / 202.8 / 184.44 / 166.08 / 147.0（上から6行）。
+    """
+    d = copy.deepcopy(load("shokaki/KOKUJI-01-2.v0.2.json"))
+    xs = sorted({l[1] for l in d["lines"] if l[0] == "v" and l[2] < 150 and l[3] > 270})
+    ys = sorted({l[1] for l in d["lines"] if l[0] == "h" and 140 < l[1] < 260}, reverse=True)
+    assert len(xs) == 7 and len(ys) == 7, (xs, ys)
+    cols = [("name", "器種名", "文字"), ("installed", "設置数", "数値"), ("inspected", "点検数", "数値"),
+            ("passed", "合格数", "数値"), ("repair", "要修理数", "数値"), ("disposed", "廃棄数", "数値")]
+    note = ("実測済みの罫線（v0.2）のマス目から矩形を求めた（2026-12-16、Claude Code）。記入の位置・字の大きさは"
+            "再試験（バトン 1(b)）で原本と照合する。原本ではデータ行に「＜外観点検＞」「＜機能点検＞」の見出し行も混ざる")
+    for r in range(6):
+        y1, y0 = ys[r], ys[r + 1]
+        for c, (key, label, itype) in enumerate(cols):
+            f = {"coord_status": "確定", "rect": [xs[c], y0, xs[c + 1], y1],
+                 "id": f"sum{r + 1}_{key}", "label": f"器種別集計表 {r + 1}行目 {label}",
+                 "input_type": itype, "layer": "L3",
+                 "source": "点検結果から集計（自動化はバトン 3(a)。未確認・不良は合格数に含めない）" if c else "点検ごとに入力",
+                 "font_size": 10.08, "capacity": {"max_lines": 1}, "note": note}
+            if itype == "数値":
+                f["align"] = "right"
+            d["fields"].append(f)
+    d["version"] = "0.3"
+    d["open_questions"] = [q if not q.startswith("【実測で発見（2026-11-13）】その2 の測定機器表の下に器種別集計表") else
+                           "【解決（v0.3、2026-12-16）】" + q for q in d["open_questions"]]
+    d["changelog"].append({"version": "0.3", "date": DATE, "change": (
+        "器種別集計表の欄を追加（6行×6列＝36欄：器種名・設置数・点検数・合格数・要修理数・廃棄数）。"
+        "矩形は実測済みの罫線のマス目。ほかの欄・座標は v0.2 のまま")})
+    save("shokaki/KOKUJI-01-2.v0.3.json", d)
+
+
 if __name__ == "__main__":
     kanri()
     bekki1()
-    print("wrote SHOKAKI-KANRI.v0.3, BEKKI-1.v0.5")
+    kokuji_01_2_summary()
+    print("wrote SHOKAKI-KANRI.v0.3, BEKKI-1.v0.5, KOKUJI-01-2.v0.3")

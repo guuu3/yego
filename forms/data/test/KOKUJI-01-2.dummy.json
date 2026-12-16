@@ -10,5 +10,19 @@
  "meter1L_name": "秤",
  "meter1L_model": "0～20kg",
  "meter1L_calib": "2026.1.1",
- "meter1L_maker": "架空製作所"
+ "meter1L_maker": "架空製作所",
+ "sum1_name": "＜外観点検＞",
+ "sum2_name": "粉末（ダミー）",
+ "sum2_installed": "12",
+ "sum2_inspected": "12",
+ "sum2_passed": "11",
+ "sum2_repair": "1",
+ "sum2_disposed": "0",
+ "sum3_name": "＜機能点検＞",
+ "sum4_name": "粉末（ダミー）",
+ "sum4_installed": "12",
+ "sum4_inspected": "3",
+ "sum4_passed": "3",
+ "sum4_repair": "0",
+ "sum4_disposed": "0"
 }
