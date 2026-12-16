@@ -56,4 +56,8 @@ K1 種別欄に丸数字・判定＝合計,③と①が入り、判定 4 と合�
 K2 判定の個数と種別の合計が違う,ルール違反を記録し完了不可,"[{'rule': 'body-judge-sum', 'field': 'body_judge', 'reason': '判定欄の不良個数は、種別欄の不良本数（丸数字）の合計と一致させる（判定 2、種別の合計 3）'}] finalizable False",PASS
 K3 種別に不良があるのに判定が○,ルール違反を記録（○を合格に数えたまま通さない）,"[{'rule': 'body-judge-sum', 'field': 'body_judge', 'reason': '判定欄の不良個数は、種別欄の不良本数（丸数字）の合計と一致させる（判定 ○、種別の合計 2）'}]",PASS
 K4 × は使わない,種別欄・判定欄とも × は許容値外として入れない,"['body_judge', 'body_kind_A']",PASS
+G1 合計行を計算して描く,差動スポット 30・地区音響 3、全行空欄の列は空欄（0 と書かない）、ルール違反なし,"{'total_diff_spot': '30', 'total_bell': '3', 'total_air': ''} rules []",PASS
+G2 渡された合計が計算と違う,計算した値（3）を描き、合計の欄にルール違反、完了不可,V '3' ['total_bell'] finalizable False,PASS
+G3 数でない値の行がある,合計は空欄（推測で数えない）、その行にルール違反,V '' ['zone2_diff_spot'],PASS
+G4 存在しない欄を集計する定義,validate_definition が止める,['ルール R-total-air: 存在しない欄 zone99_air'],PASS
 E1 全欄が編集可能,読み取り専用 0（全型）。lock: true を明示した欄だけ読み取り専用,"[('BEKKI-1', 0), ('BEKKI-2', 0), ('BEKKI-3', 0), ('JIHOKAI-BESSHI', 0), ('KOKUJI-01-1', 0), ('KOKUJI-01-2', 0), ('KOKUJI-11-1', 0), ('KOKUJI-11-2', 0), ('KOKUJI-11-3', 0), ('SHOKAKI-KANRI', 0)] lock→1",PASS

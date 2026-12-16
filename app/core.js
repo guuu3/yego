@@ -189,14 +189,42 @@
 
   const JUDGE_CLASS = { "○": "合格", "×": "不良", "／": "該当なし", "△": "要確認" };
 
+  /** formkit.computed_values と同じ。自動集計の欄（sum_of）の値と、集計できない理由 */
+  function computedValues(form, values) {
+    const get = (k) => (values[k] === undefined || values[k] === null ? "" : String(values[k]));
+    const out = {}, issues = [];
+    for (const r of form.rules || []) {
+      if (r.kind !== "sum_of") continue;
+      const nums = [], bad = [];
+      for (const x of r.of) {
+        const v = get(x);
+        if (v === "") continue;
+        if (/^[0-9]+$/.test(v)) nums.push(parseInt(v, 10)); else bad.push(x);
+      }
+      const given = get(r.field);
+      if (bad.length) {
+        out[r.field] = "";
+        for (const x of bad) issues.push({ rule: r.id, field: x, reason: `${r.reason}：数でない値があるため合計できない（${get(x)}）` });
+        continue;
+      }
+      const total = nums.length ? String(nums.reduce((a, b) => a + b, 0)) : "";
+      out[r.field] = total;
+      if (given && given !== total) issues.push({ rule: r.id, field: r.field, reason: `${r.reason}：渡された合計 ${given} が各行の合計 ${total || "空欄"} と違う` });
+    }
+    return { values: out, issues };
+  }
+  /** 自動集計の欄か（画面では入力させず、計算した値を見せる） */
+  const computedField = (form, id) => (form.rules || []).find((r) => r.kind === "sum_of" && r.field === id) || null;
+
   /** formkit.evaluate_rules と同じ。連動ルールの評価と判定の集計（未確認・未入力・要確認は合格に数えない） */
   function evaluateRules(form, values) {
     const get = (k) => (values[k] === undefined || values[k] === null ? "" : String(values[k]));
     const fields = Object.fromEntries(form.fields.map((f) => [f.id, f]));
-    const issues = [];
+    const issues = [...computedValues(form, values).issues];
     const unconfirmed = new Set();
     for (const r of form.rules || []) {
       const k = r.kind;
+      if (k === "sum_of") continue;   // computedValues で評価済み
       if (k === "required_if") {
         const v = get(r.if.field);
         const hit = (r.if.in || []).includes(v) || (r.if.count && isCount(fields[r.if.field], v));
@@ -238,7 +266,7 @@
     return null;
   }
 
-  const api = { makeFont, checkValue, planField, splitParts, matchOptions, evaluateRules, countValue, isCount,
+  const api = { makeFont, checkValue, planField, splitParts, matchOptions, evaluateRules, computedValues, computedField, countValue, isCount,
     circledNumber, toCircled, fsize, fpad, fcap, flead, isMultiline, DATE_LABELS, JUDGE_CLASS };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.YegoCore = api;

@@ -2,7 +2,7 @@ form_id,version,fields,created,skipped,data_values,value_dropped,drop_kinds,hold
 BEKKI-1,0.5,12,12,0,12,0,,0,0,0,12/12,True,
 BEKKI-2,0.2,37,37,0,25,0,,0,0,0,25/25,True,
 BEKKI-3,0.2,104,104,0,14,2,許容値外 2,0,0,0,12/12,False,
-JIHOKAI-BESSHI,0.2,292,292,0,30,0,,0,0,0,30/30,True,
+JIHOKAI-BESSHI,0.3,292,292,0,30,0,,0,0,0,30/30,True,
 KOKUJI-01-1,0.3,181,181,0,19,1,許容値外 1,0,0,0,18/18,False,
 KOKUJI-01-2,0.4,250,250,0,25,0,,0,0,0,25/25,True,
 KOKUJI-11-1,0.2,123,123,0,42,1,許容値外 1,0,0,0,41/41,False,

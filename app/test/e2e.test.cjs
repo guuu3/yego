@@ -196,6 +196,36 @@ async function run() {
   check("タブレット：帳票と入力が横に並ぶ（2ペイン）", box && left && box.x > left.x + left.width - 2, JSON.stringify([left, box]));
   check("タブレット：印字の「良・不良」に○が付く", ellT === 1, `○ ${ellT}`);
   await shot(tp, "s3-tablet");
+
+  // 合計行の自動集計（自動火災報知設備 別紙、sum_of）
+  await tp.evaluate(async () => {
+    const z = (n, v) => ({ [`zone${n}_diff_spot`]: { v, state: "入力済み" } });
+    await YegoStore.put({ id: "pbs", name: "合計試験（ダミー）", address: "", created: "", status: "入力中",
+      sheets: [{ key: "besshi", form_id: "JIHOKAI-BESSHI", version: "0.3", series: null }],
+      values: { besshi: { ...z(1, "10"), ...z(2, "12"), ...z(3, "8") } }, history: [] });
+  });
+  await tp.goto(`${base}#/p/pbs/s/besshi?f=total_diff_spot`);
+  await tp.waitForSelector(".editor[data-field=total_diff_spot]");
+  const autoTxt = await tp.locator(".editor").textContent();
+  const svgVals = await tp.locator(".stage svg .value text").allTextContents();
+  check("合計行は入力させず、各行の和（30）を見せて帳票にも描く", autoTxt.includes("いまの合計：30") && (await tp.locator(".editor input").count()) === 0 && svgVals.includes("30"),
+    `${svgVals.join(",")}`);
+  await shot(tp, "s3-total");
+
+  // 印字の選択肢に○（自動火災報知設備 その2 の「内容」）：ボタンで複数選ぶ
+  await tp.evaluate(async () => {
+    await YegoStore.put({ id: "pop", name: "選択肢試験（ダミー）", address: "", created: "", status: "入力中",
+      sheets: [{ key: "k112", form_id: "KOKUJI-11-2", version: "0.2", series: null }], values: {}, history: [] });
+  });
+  await tp.goto(`${base}#/p/pop/s/k112?f=det_heat_spot_content`);
+  await tp.waitForSelector(".editor[data-field=det_heat_spot_content]");
+  await tp.getByRole("button", { name: "差動", exact: true }).click();
+  await tp.getByRole("button", { name: "定温", exact: true }).click();
+  await tp.getByRole("button", { name: "確定" }).click();
+  await tp.waitForTimeout(200);
+  const opV = await tp.evaluate(async () => (await YegoStore.get("pop")).values.k112.det_heat_spot_content.v);
+  const opE = await tp.locator(".stage svg .value ellipse").count();
+  check("印字の選択肢はボタンで複数選び、値は「差動・定温」、帳票では○が2つ", opV === "差動・定温" && opE === 2, `${opV}・○ ${opE}`);
   await tctx.close();
 
   check("画面のエラーなし", errors.length === 0, errors.slice(0, 3).join(" | "));

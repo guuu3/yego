@@ -171,6 +171,12 @@ def export_vectors(forms_dir_data):
                          (f"{r['id']} ○", dict(dummy, **{kinds[0]: "②", r["field"]: "○"}))]
                 break
         for r in d.get("rules", []):
+            if r["kind"] == "sum_of":
+                rows = {k: v for k, v in dummy.items() if not k.startswith("total_")}
+                sets += [(f"{r['id']} 計算", rows), (f"{r['id']} 食い違い", dict(dummy, **{r["field"]: "999"})),
+                         (f"{r['id']} 数でない", dict(rows, **{r["of"][1]: "十"})), (f"{r['id']} 全部空欄", {})]
+                break
+        for r in d.get("rules", []):
             if r["kind"] == "unconfirmed_if":
                 sets += [(f"{r['id']} 未確認", dict(dummy, **{r["marker_field"]: "客先都合により未確認", r["field"]: ""})),
                          (f"{r['id']} 矛盾", dict(dummy, **{r["marker_field"]: "未確認", r["field"]: "○"}))]
@@ -178,7 +184,8 @@ def export_vectors(forms_dir_data):
         for name, vals in sets:
             ev = fk.evaluate_rules(d, vals)
             rule_cases.append({"form": fid, "case": name, "values": vals, "judgments": ev["judgments"],
-                               "rule_fields": sorted(i["field"] or "" for i in ev["rule_issues"])})
+                               "rule_fields": sorted(i["field"] or "" for i in ev["rule_issues"]),
+                               "computed": fk.computed_values(d, vals)[0]})
     return {"value_cases": value_cases, "rule_cases": rule_cases}
 
 

@@ -363,7 +363,9 @@
       if (v && typeof v === "object" && f.parts) v = f.parts.map((p) => String(v[p] === undefined ? "" : v[p]) + (PART_LABEL[p] || "")).join("");
       values[f.id] = v === null ? "" : String(v);
     }
-    return { values, raw };
+    const given = { ...values };   // ルールの評価は渡された値で行う
+    for (const [k, v] of Object.entries(C.computedValues(form, values).values)) { values[k] = v; raw[k] = v; }   // 自動集計の欄
+    return { values, raw, given };
   }
 
   /** formkit.plan_field と同じ。描く単位 [{name, rect, value, align, ellipses, slot}] と理由 */
@@ -397,7 +399,7 @@
   }
 
   function buildSheet(doc, ctx, form, data, prefix, pageRef, extraChars) {
-    const { values, raw } = sheetValues(form, data);
+    const { values, raw, given } = sheetValues(form, data);
     const ef = ctx.ef;
     const annots = [], fields = [];
     const report = { fields_created: 0, fields_skipped: [], value_issues: [], holds: [], text_boxes: {}, layouts: {}, layout_warnings: [] };
@@ -473,7 +475,7 @@
       }
       report.fields_created += 1;
     }
-    const ev = C.evaluateRules(form, values);
+    const ev = C.evaluateRules(form, given);
     Object.assign(report, ev);
     report.finalizable = !(report.holds.length || ev.rule_issues.length || report.value_issues.length || report.fields_skipped.length);
     const contents = doc.stream({}, content.join("\n"));

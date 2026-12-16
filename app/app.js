@@ -62,6 +62,8 @@
   // ------------------------------------------------------------ 値・状態・集計
   const sheetVals = (p, key) => (p.values[key] = p.values[key] || {});
   const plainValues = (p, key) => Object.fromEntries(Object.entries(sheetVals(p, key)).map(([k, x]) => [k, x.v]));
+  /** 画面に描く値：入力した値に、自動集計の欄（合計行など）の計算値を加えたもの（PDF と同じ） */
+  const shownValues = (p, key, form) => { const v = plainValues(p, key); return { ...v, ...C.computedValues(form, v).values }; };
   const stateOf = (p, key, id) => (sheetVals(p, key)[id] ? sheetVals(p, key)[id].state : "未入力");
 
   /** シートの集計。残り＝判定欄の未入力＋連動ルールで必須の未入力＋引き継ぎのまま未確認（design v2 §5「未入力＋未確認」） */
@@ -262,7 +264,7 @@
     }
     function drawPage() {
       const svg = R.pageSvg(form);
-      const vals = plainValues(p, key);
+      const vals = shownValues(p, key, form);
       for (const f of order) if (vals[f.id]) R.drawValue(svg, form, FONT, f, vals[f.id]);
       boxes = R.fieldBoxes(svg, form, states(), (id) => pick(id));
       const sm = sheetSummary(p, sh);
@@ -339,9 +341,10 @@
       const msgs = h("ul", { class: "issues" });
       const reasons = sm.ev.rule_issues.filter((i) => i.field === f.id);
       const showIssues = (iss) => msgs.replaceChildren(...iss.map((i) => h("li", {}, (i.part ? { year: "年：", month: "月：", day: "日：" }[i.part] : "") + i.msg)));
+      const auto = C.computedField(form, f.id);
       const head = h("div", { class: "ed-head" },
         h("div", { class: "ed-title" }, f.label || f.id),
-        h("div", { class: "row tight" }, badge(st, "state " + STATE_CLS[st]), badge(f.input_type, "kind"),
+        h("div", { class: "row tight" }, auto ? badge("自動計算", "state st-confirmed") : badge(st, "state " + STATE_CLS[st]), badge(f.input_type, "kind"),
           badge(f.layer === "L2" ? "台帳の値" : "今回の点検", "kind"), f.unit ? badge(f.unit, "kind") : null),
         reasons.length ? h("div", { class: "rule" }, ...reasons.map((r) => h("div", {}, "⚠ " + r.reason))) : null);
       const body = h("div", { class: "ed-body" });
@@ -353,7 +356,13 @@
       };
       const lay = f.layout || { kind: "plain" };
 
-      if ((f.input_type === "記号" || f.input_type === "選択式") && (f.allowed || []).length) {
+      if (auto) {
+        // 自動集計の欄（合計行）：入力させず、計算した値を見せる（PDF も同じ値を描く）
+        const cv = shownValues(p, key, form)[f.id];
+        body.append(h("p", {}, "この欄は自動で計算します（", auto.reason, "）。"),
+          h("p", { class: "big" }, "いまの合計：", h("b", {}, cv || "空欄（数の入った行が無い）")));
+        actions.append(h("button", { class: "btn primary", onclick: () => move(1) }, "次へ"));
+      } else if ((f.input_type === "記号" || f.input_type === "選択式") && (f.allowed || []).length) {
         const opts = h("div", { class: "seg" + ((f.allowed || []).length > 6 ? " seg-list" : "") });
         for (const a of f.allowed) {
           opts.append(h("button", { class: "seg-btn" + (v0 === a ? " on" : ""), "aria-pressed": v0 === a ? "true" : "false",
@@ -374,6 +383,23 @@
               if (await tryCommit(v)) move(1);
             } }, "入れる")));
         }
+      } else if (lay.kind === "options") {
+        // 印字された選択肢に○を付ける欄（その2 の「内容」など）。複数を選べる。値は「差動・定温」の形（印字の順）
+        const toks = lay.tokens.map((t) => t.text);
+        const sel = new Set((v0 && C.matchOptions(lay.tokens, v0) || []).map((t) => t.text));
+        const opts = h("div", { class: "seg" });
+        for (const t of toks) {
+          const b = h("button", { class: "seg-btn" + (sel.has(t) ? " on" : ""), "aria-pressed": sel.has(t) ? "true" : "false", onclick: () => {
+            if (sel.has(t)) sel.delete(t); else sel.add(t);
+            b.classList.toggle("on", sel.has(t));
+            b.setAttribute("aria-pressed", sel.has(t) ? "true" : "false");
+          } }, t);
+          opts.append(b);
+        }
+        body.append(h("p", { class: "small" }, "該当するものを選ぶ（複数可）。帳票では印字に○が付きます。"), opts);
+        actions.append(h("button", { class: "btn primary", onclick: async () => {
+          if (await tryCommit(toks.filter((t) => sel.has(t)).join("・"))) move(1);
+        } }, "確定"));
       } else if (f.input_type === "日付" && lay.kind === "slots" && lay.slots[0].part) {
         const parts = lay.slots.map((s) => s.part);
         const cur3 = (v0 && C.splitParts(v0, parts)) || parts.map(() => "");
@@ -450,7 +476,7 @@
     const sh = p && p.sheets.find((s) => s.key === key);
     if (!sh) return go(`#/p/${pid}`);
     const form = formById(sh.form_id);
-    const vals = plainValues(p, key);
+    const vals = shownValues(p, key, form);
     let mode = "filled";
     const stage = h("div", { class: "stage preview" });
     const draw = () => {

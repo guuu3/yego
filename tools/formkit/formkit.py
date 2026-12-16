@@ -192,6 +192,42 @@ def is_count(field: dict, value: str) -> bool:
 JUDGE_CLASS = {"○": "合格", "×": "不良", "／": "該当なし", "△": "要確認"}
 
 
+def computed_values(defn: dict, values: dict) -> tuple[dict, list]:
+    """自動集計の欄（ルール sum_of）の値と、集計できない理由（バトン 3(a)、2026-12-16）。
+
+    合計＝各行の欄のうち、数（半角数字だけ）が入ったものの和。全部空欄なら合計も空欄（0 と書かない）。
+    数でない値の行があれば、合計は空欄にしてその行に理由を付ける（推測で数えない）。
+    合計の欄に値が渡されて計算と違えば、合計の欄に理由を付ける（描くのは計算した値。完了・共有には進めない）。
+    """
+    out, issues = {}, []
+    for r in defn.get("rules", []):
+        if r.get("kind") != "sum_of":
+            continue
+        nums, bad = [], []
+        for x in r["of"]:
+            v = values.get(x, "")
+            v = "" if v is None else str(v)
+            if v == "":
+                continue
+            if re.fullmatch(r"[0-9]+", v):
+                nums.append(int(v))
+            else:
+                bad.append(x)
+        given = values.get(r["field"], "")
+        given = "" if given is None else str(given)
+        if bad:
+            out[r["field"]] = ""
+            for x in bad:
+                issues.append({"rule": r.get("id"), "field": x, "reason": f"{r['reason']}：数でない値があるため合計できない（{values.get(x)!s}）"})
+            continue
+        total = str(sum(nums)) if nums else ""
+        out[r["field"]] = total
+        if given and given != total:
+            issues.append({"rule": r.get("id"), "field": r["field"],
+                           "reason": f"{r['reason']}：渡された合計 {given} が各行の合計 {total or '空欄'} と違う"})
+    return out, issues
+
+
 def evaluate_rules(defn: dict, values: dict) -> dict:
     """連動ルールの評価と判定の集計（機能側。UI は結果と理由を表示するだけ：議題1 Q2 の合意）。
 
@@ -200,8 +236,11 @@ def evaluate_rules(defn: dict, values: dict) -> dict:
     """
     issues, unconfirmed = [], set()
     fields = {f["id"]: f for f in defn["fields"]}
+    issues += computed_values(defn, values)[1]
     for r in defn.get("rules", []):
         k = r["kind"]
+        if k == "sum_of":
+            continue   # computed_values で評価済み
         if k == "required_if":
             v = values.get(r["if"]["field"], "")
             hit = v in r["if"].get("in", []) or (r["if"].get("count") and is_count(fields[r["if"]["field"]], v))
@@ -713,6 +752,9 @@ def generate(defn: dict, data: dict, out_path: str, ttf: str = DEFAULT_TTF, log:
         if isinstance(v, dict) and f.get("parts"):
             v = "".join(str(v.get(p, "")) + {"year": "年", "month": "月", "day": "日"}.get(p, "") for p in f["parts"])
         values[f["id"]] = "" if v is None else str(v)
+    given = dict(values)   # ルールの評価は渡された値で行う（合計の食い違いを見つけるため）
+    for k, v in computed_values(defn, values)[0].items():   # 自動集計の欄は計算した値を描く
+        values[k] = raw[k] = v
     ef = EmbeddedFont(writer, ttf, "".join(values.values()))
     annots = ArrayObject()
     fields = ArrayObject()
@@ -804,7 +846,7 @@ def generate(defn: dict, data: dict, out_path: str, ttf: str = DEFAULT_TTF, log:
     writer.add_metadata({"/Title": defn.get("title", ""), "/Subject": f"form={defn.get('form_id')} version={defn.get('version')} lineage={defn.get('lineage')}"})
     with open(out_path, "wb") as fh:
         writer.write(fh)
-    ev = evaluate_rules(defn, {k: v for k, v in values.items()})
+    ev = evaluate_rules(defn, given)
     report.update(ev)
     # 完了・共有に進めるか：保留・ルール違反・入れられなかった値・作れなかった欄が無いこと（未確認は件数を示し、合格に数えない）
     report["finalizable"] = not (report["holds"] or ev["rule_issues"] or report["value_issues"] or report["fields_skipped"])
@@ -973,7 +1015,7 @@ def validate_definition(defn: dict) -> list[str]:
         for ref in refs:
             if ref and ref not in ids:
                 errs.append(f"ルール {r.get('id')}: 存在しない欄 {ref}")
-        if r.get("kind") not in ("required_if", "unconfirmed_if", "sum_equals"):
+        if r.get("kind") not in ("required_if", "unconfirmed_if", "sum_equals", "sum_of"):
             errs.append(f"ルール {r.get('id')}: 未知の種別 {r.get('kind')!r}")
         if not r.get("reason"):
             errs.append(f"ルール {r.get('id')}: 理由の文言 reason が無い（UI は JSON の文言を表示する）")

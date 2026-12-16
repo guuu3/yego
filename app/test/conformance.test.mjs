@@ -29,7 +29,9 @@ let rfail = 0;
 for (const c of vec.rule_cases) {
   const ev = core.evaluateRules(forms[c.form], c.values);
   const fields = ev.rule_issues.map((i) => i.field || "").sort();
-  const ok = JSON.stringify(ev.judgments) === JSON.stringify(c.judgments) && JSON.stringify(fields) === JSON.stringify(c.rule_fields);
+  const comp = core.computedValues(forms[c.form], c.values).values;
+  const ok = JSON.stringify(ev.judgments) === JSON.stringify(c.judgments) && JSON.stringify(fields) === JSON.stringify(c.rule_fields)
+    && JSON.stringify(comp) === JSON.stringify(c.computed);
   if (!ok) {
     rfail++;
     if (show.length < 30) show.push(`ルール ${c.form} ${c.case}: formkit ${JSON.stringify([c.judgments, c.rule_fields])} app ${JSON.stringify([ev.judgments, fields])}`);

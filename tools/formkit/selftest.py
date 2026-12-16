@@ -390,6 +390,30 @@ def run_layout(outdir: str, rows: list):
     _run_case("K4 × は使わない", "種別欄・判定欄とも × は許容値外として入れない", f"{bad}",
               "body_kind_A" in bad and "body_judge" in bad, rows)
 
+    # G1〜G4: 合計行の自動集計（sum_of。バトン 3(a)）
+    bs = fk.load(lat["JIHOKAI-BESSHI"])
+    bdata = {k: v for k, v in fk.load(os.path.join(REPO, "forms", "data", "test", "JIHOKAI-BESSHI.dummy.json")).items()
+             if not k.startswith("$") and not k.startswith("total_")}
+    r = fk.generate(bs, bdata, p("t1.pdf"))
+    w = widgets(p("t1.pdf"))
+    tv = {k: str(w[k].get("/V", "")) for k in ("total_diff_spot", "total_bell", "total_air")}
+    _run_case("G1 合計行を計算して描く", "差動スポット 30・地区音響 3、全行空欄の列は空欄（0 と書かない）、ルール違反なし",
+              f"{tv} rules {r['rule_issues']}",
+              tv == {"total_diff_spot": "30", "total_bell": "3", "total_air": ""} and not r["rule_issues"], rows)
+    r = fk.generate(bs, dict(bdata, total_bell="4"), p("t2.pdf"))
+    w = widgets(p("t2.pdf"))
+    _run_case("G2 渡された合計が計算と違う", "計算した値（3）を描き、合計の欄にルール違反、完了不可",
+              f"V {str(w['total_bell'].get('/V'))!r} {[i['field'] for i in r['rule_issues']]} finalizable {r['finalizable']}",
+              str(w["total_bell"]["/V"]) == "3" and [i["field"] for i in r["rule_issues"]] == ["total_bell"] and not r["finalizable"], rows)
+    r = fk.generate(bs, dict(bdata, zone2_diff_spot="十"), p("t3.pdf"))
+    w = widgets(p("t3.pdf"))
+    _run_case("G3 数でない値の行がある", "合計は空欄（推測で数えない）、その行にルール違反",
+              f"V {str(w['total_diff_spot'].get('/V'))!r} {[i['field'] for i in r['rule_issues']]}",
+              str(w["total_diff_spot"].get("/V", "")) == "" and [i["field"] for i in r["rule_issues"]] == ["zone2_diff_spot"], rows)
+    bad_def = copy.deepcopy(bs); bad_def["rules"][0]["of"].append("zone99_air")
+    _run_case("G4 存在しない欄を集計する定義", "validate_definition が止める", f"{fk.validate_definition(bad_def)}",
+              any("zone99_air" in e for e in fk.validate_definition(bad_def)), rows)
+
     # E1: 全型で全欄が編集可能（ReadOnly を立てない。lock: true の明示が無い限り）
     res = []
     for fid, path in lat.items():
