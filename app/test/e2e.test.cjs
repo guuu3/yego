@@ -268,6 +268,21 @@ async function run() {
   const pv2 = await tp.evaluate(async () => (await YegoStore.get("pld")).values["bekki-3"]);
   check("氏名を選び直すと、前の人の未確認の値は消え、次の人の値に置き換わる",
     !pv2.b1_g_k1_issue_no && pv2.b1_g_k4_issue_no && pv2.b1_g_k4_issue_no.v === "00999", Object.keys(pv2).join(","));
+  await tp.getByRole("button", { name: "元に戻す" }).click();
+  await tp.waitForTimeout(300);
+  const pv3 = await tp.evaluate(async () => (await YegoStore.get("pld")).values["bekki-3"]);
+  check("氏名の入力を「元に戻す」と、台帳の値も前の人に戻る（次の人の未確認の値を残さない）",
+    pv3.b1_inspector_name.v === "試験 太郎" && !pv3.b1_g_k4_issue_no && pv3.b1_g_k1_issue_no && pv3.b1_g_k1_issue_no.v === "00211", Object.keys(pv3).join(","));
+  // 台帳を入れる前に作った物件：まだ開いていない帳票の会社の欄も、帳票一覧を開いた時点で「引き継ぎ」になる（確認せずに PDF に入らない）
+  await tp.evaluate(async () => {
+    await YegoStore.put({ id: "pold", name: "台帳前の物件（ダミー）", address: "", created: "", status: "入力中",
+      sheets: [{ key: "kokuji-01-1", form_id: "KOKUJI-01-1", version: "0.4", series: null }], values: {}, history: [] });
+  });
+  await tp.goto(`${base}#/p/pold`);
+  await tp.waitForSelector(".sheets");
+  const po = await tp.evaluate(async () => (await YegoStore.get("pold")).values["kokuji-01-1"] || {});
+  check("台帳の取り込み前に作った物件も、帳票一覧で会社の欄が「引き継ぎ（未確認）」になる",
+    po.company_name && po.company_name.v === "架空防災株式会社" && po.company_name.state === "引き継ぎ", JSON.stringify(po).slice(0, 120));
   await tctx.close();
 
   check("画面のエラーなし", errors.length === 0, errors.slice(0, 3).join(" | "));

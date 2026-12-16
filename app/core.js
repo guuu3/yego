@@ -184,7 +184,7 @@
       draws.push({ part: null, rect: r, text: value, align: s ? s.align : null, pad: s ? s.pad : null, baseline: s ? s.baseline : null });
     } else {
       issues.push(...checkValue(font, field, value));
-      const shapes = (lay.marks || {})[value];   // 記号を図形で描く型（symbol_marks、3(c)）：文字は描かない
+      const shapes = lay.marks && Object.prototype.hasOwnProperty.call(lay.marks, value) ? lay.marks[value] : null;   // 記号を図形で描く型（symbol_marks、3(c)）：文字は描かない
       if (shapes) ellipses = shapes;
       draws.push({ part: null, rect: field.rect, text: shapes ? "" : value, align: null, pad: null, baseline: null });
     }

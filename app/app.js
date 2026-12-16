@@ -211,6 +211,7 @@
   async function s2(pid) {
     const p = await S.get(pid);
     if (!p) return go("#/");
+    await syncLedger(p);
     const list = h("div", { class: "sheets" });
     let lastEq = null;
     const seriesN = {};
@@ -324,7 +325,8 @@
       drawBottom(sm);
       drawPanel(sm);
     }
-    async function save() { await S.put(p); }
+    // 保存のたびに台帳の値を合わせ直す（氏名を「元に戻す」「消す」で変えたときも、前の人の未確認の値を残さない）
+    async function save() { fillFromLedger(p, key, form); await S.put(p); }
     function pick(id) {
       cur = id;
       history.replaceState(null, "", `#/p/${pid}/s/${key}?f=${encodeURIComponent(id)}`);
@@ -560,9 +562,17 @@
   }
 
   // ------------------------------------------------------------ S5 共有・保存
+  /** 台帳の値を、まだ開いていない帳票にも「引き継ぎ」で置く（確認せずに PDF に入ることを防ぐ） */
+  async function syncLedger(p) {
+    let n = 0;
+    for (const sh of p.sheets) { const f = formById(sh.form_id); if (f) n += fillFromLedger(p, sh.key, f); }
+    if (n) await S.put(p);
+  }
+
   async function s5(pid) {
     const p = await S.get(pid);
     if (!p) return go("#/");
+    await syncLedger(p);
     const rows = p.sheets.map((sh) => ({ sh, sm: sheetSummary(p, sh) }));
     const blockers = [];
     for (const { sh, sm } of rows) {

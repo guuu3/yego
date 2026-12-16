@@ -26,7 +26,14 @@
           // 設定（点検者台帳など）。台帳は個人情報なので端末の中だけに置く
           if (!d.objectStoreNames.contains(SETTINGS)) d.createObjectStore(SETTINGS, { keyPath: "key" });
         };
-        req.onsuccess = () => { db = req.result; resolve(true); };
+        req.onsuccess = () => {
+          db = req.result;
+          // 新しい版のアプリが別のタブで開いたら、この接続を閉じて更新を妨げない（閉じたあとはメモリに置かず、開き直しを促す）
+          db.onversionchange = () => { db.close(); };
+          resolve(true);
+        };
+        // 古い版のアプリが別のタブで開いていて更新できないとき、黙って止まらずメモリに置く（保存されないことは画面に出る）
+        req.onblocked = () => { memory = new Map(); memSettings = new Map(); resolve(false); };
         req.onerror = () => { memory = new Map(); memSettings = new Map(); resolve(false); };
       } catch (e) {
         memory = new Map();
