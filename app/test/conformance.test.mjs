@@ -72,6 +72,26 @@ const unit = [
   unit.push(["記号 ○ は図形", JSON.stringify(a1.ellipses) === JSON.stringify(circ) && a1.draws[0].text === ""]);
   unit.push(["記号の個数は文字", a2.ellipses.length === 0 && a2.draws[0].text === "3"]);
 }
+// 仮 A-2・B-2（試用中の仮の決定。docs/decisions-pending.md）
+{
+  const P = core.parseJpDate;
+  unit.push(["和暦 R7年3月31日", P("R7年3月31日") === 20250331]);
+  unit.push(["和暦 令和元年5月1日", P("令和元年5月1日") === 20190501]);
+  unit.push(["西暦 2026年12月16日", P("2026年12月16日") === 20261216]);
+  unit.push(["年月だけは月末扱い", P("H31年3月") === 20190331]);
+  unit.push(["読めない日付は null", P("来年") === null && P("") === null]);
+  const k = core.kanriSummary([{ r1_kind: "粉末", r1_judge: "○", r2_kind: "粉末", r2_judge: "×", r3_kind: "強化液", r3_judge: "○", r4_kind: "粉末" }], 34);
+  unit.push(["A-2 器種別集計（未点検・不良は合格に入れない）", JSON.stringify(k.values) === JSON.stringify({
+    sum1_name: "粉末", sum1_installed: "3", sum1_inspected: "2", sum1_passed: "1",
+    sum2_name: "強化液", sum2_installed: "1", sum2_inspected: "1", sum2_passed: "1" }) && k.error === null]);
+  const many = {}; ["A", "B", "C", "D", "E", "F", "G"].forEach((x, i) => { many[`r${i + 1}_kind`] = x; });
+  const k7 = core.kanriSummary([many], 34);
+  unit.push(["A-2 7 器種は作らず理由", k7.error && Object.keys(k7.values).length === 0]);
+  const hanako = { name: "花子", qualifications: { k_d1: { expiry: "R7年3月31日" }, s_4: { expiry: "R1年1月1日" } } };
+  unit.push(["B-2 期限切れで止める（k_ のみ）", core.expiryIssues(hanako, "2026年12月16日").length === 1]);
+  unit.push(["B-2 期限内は通す", core.expiryIssues(hanako, "R7年3月31日").length === 0]);
+  unit.push(["B-2 点検日が読めなければ止める", core.expiryIssues(hanako, "").length === 1]);
+}
 const ufail = unit.filter(([, ok]) => !ok);
 console.log(show.join("\n"));
 console.log(`値の確かめ ${vOk}/${vec.value_cases.length} 一致、判定・ルール ${vec.rule_cases.length - rfail}/${vec.rule_cases.length} 一致、台帳 ${ln - lfail}/${ln} 一致、単体 ${unit.length - ufail.length}/${unit.length}`);

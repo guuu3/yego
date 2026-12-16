@@ -1,0 +1,137 @@
+{
+ "steps": [
+  {
+   "step": "名簿 → 台帳（ledger_import.py）",
+   "result": "3 人の台帳 → /tmp/yego-trial-eZwga9/inspectors.json（アプリの「点検者台帳」から取り込む）"
+  },
+  {
+   "step": "物件の作成",
+   "result": "帳票 10 枚：BEKKI-1・BEKKI-2・BEKKI-3・JIHOKAI-BESSHI・KOKUJI-11-1・KOKUJI-11-2・KOKUJI-11-3・KOKUJI-01-1・KOKUJI-01-2・SHOKAKI-KANRI"
+  },
+  {
+   "step": "仮 A-2 器種別集計（管理票 12 本から）",
+   "result": "粉末 / 9 / 9 / 8 / 強化液 / 3 / 3"
+  },
+  {
+   "step": "完了・PDF",
+   "result": "yego-試用ビル（架空）-2026-12-16.pdf・10 ページ・欄 1656・994 KB・設備行のリンク 2 件"
+  }
+ ],
+ "sheets": [
+  {
+   "sheet": "kokuji-01-1",
+   "form": "KOKUJI-01-1",
+   "taps": 52,
+   "typed": 0,
+   "sec": 7.3
+  },
+  {
+   "sheet": "shokaki-kanri",
+   "form": "SHOKAKI-KANRI",
+   "taps": 96,
+   "typed": 36,
+   "sec": 9.1
+  },
+  {
+   "sheet": "kokuji-01-2",
+   "form": "KOKUJI-01-2",
+   "taps": 58,
+   "typed": 0,
+   "sec": 8.2
+  },
+  {
+   "sheet": "kokuji-11-1",
+   "form": "KOKUJI-11-1",
+   "taps": 68,
+   "typed": 0,
+   "sec": 9.2
+  },
+  {
+   "sheet": "kokuji-11-2",
+   "form": "KOKUJI-11-2",
+   "taps": 50,
+   "typed": 0,
+   "sec": 6.7
+  },
+  {
+   "sheet": "kokuji-11-3",
+   "form": "KOKUJI-11-3",
+   "taps": 22,
+   "typed": 0,
+   "sec": 2.9
+  },
+  {
+   "sheet": "jihokai-besshi",
+   "form": "JIHOKAI-BESSHI",
+   "taps": 30,
+   "typed": 12,
+   "sec": 3.3
+  },
+  {
+   "sheet": "bekki-1",
+   "form": "BEKKI-1",
+   "taps": 9,
+   "typed": 0,
+   "sec": 1
+  },
+  {
+   "sheet": "bekki-2",
+   "form": "BEKKI-2",
+   "taps": 12,
+   "typed": 0,
+   "sec": 1.6
+  },
+  {
+   "sheet": "bekki-3",
+   "form": "BEKKI-3",
+   "taps": 22,
+   "typed": 0,
+   "sec": 5.5
+  },
+  {
+   "sheet": "kokuji-01-1（点検者の替え）",
+   "taps": 2,
+   "typed": 0,
+   "sec": 0.2
+  },
+  {
+   "sheet": "bekki-3（点検者の替え）",
+   "taps": 12,
+   "typed": 0,
+   "sec": 4.5
+  }
+ ],
+ "findings": [
+  {
+   "kind": "残り",
+   "text": "SHOKAKI-KANRI に残り 1（片づける）"
+  },
+  {
+   "kind": "入らない",
+   "text": "5行目 備考：「不良内容の記入（試用）」が入らない（欄の幅に入りません（106.6pt ＞ 64.9pt））→「変形」で入れ直した"
+  }
+ ],
+ "blockers": [
+  {
+   "when": "1 回目（花子を選んだまま）",
+   "items": [
+    "仮 B-2：試験 花子：点検資格者（k_d1）の有効期限 R7年3月31日 が点検日 2026年12月16日 より前"
+   ]
+  },
+  {
+   "when": "2 回目（太郎に替えた後）",
+   "items": []
+  }
+ ],
+ "total": {
+  "taps": 444,
+  "typed": 52,
+  "sec": 64,
+  "errors": []
+ },
+ "fields_with_value": 213,
+ "states": {
+  "確認済み": 31,
+  "入力済み": 182
+ }
+}

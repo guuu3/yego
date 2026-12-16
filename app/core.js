@@ -336,6 +336,66 @@
     return { form: f2, data: d2, info };
   }
 
+  // ---------------------------------------------------------------- 仮の決定（試用。docs/decisions-pending.md、2026-12-16）
+  // 決定前の案を試すためのもの。帳票定義と PDF の作り方は変えず、値（引き継ぎ）と完了の止め方だけに効く。決まったら定義・formkit へ移す
+
+  /** 和暦・西暦の日付を比べられる数（年*10000+月*100+日）にする。読めなければ null。「R10年3月31日」「H31年3月18日」「2026年12月16日」「8年12月16日」(令和) */
+  const ERA = { M: 1867, T: 1911, S: 1925, H: 1988, R: 2018, 明: 1867, 大: 1911, 昭: 1925, 平: 1988, 令: 2018 };
+  function parseJpDate(s, defaultEra) {
+    if (!s) return null;
+    const m = String(s).replace(/\s/g, "").match(/^(?:(令和|平成|昭和|[MTSHR明大昭平令])元?)?(\d{1,4}|元)年(\d{1,2})月(?:(\d{1,2})日)?$/);
+    if (!m) return null;
+    let y = m[2] === "元" ? 1 : parseInt(m[2], 10);
+    const era = m[1] ? ERA[m[1][0]] : (y < 100 ? ERA[defaultEra || "R"] : 0);
+    y += era;
+    return y * 10000 + parseInt(m[3], 10) * 100 + (m[4] ? parseInt(m[4], 10) : 31);   // 年月だけなら月末
+  }
+
+  /**
+   * 仮 A-2：消火器管理票の行から、その２ の器種別集計表の値を作る。
+   * 器種＝管理票の「種別」ごと（出てきた順）、設置数＝種別の入った行数、点検数＝判定の入った行数、合格数＝判定が ○ の行数。
+   * 未確認・不良・空欄は合格数に入れない。要修理数・廃棄数は作らない（手入力）。6 器種を超えたら作らずに理由を返す
+   */
+  function kanriSummary(kanriValuesList, rowsPerSheet) {
+    const order = [], acc = {};
+    for (const vals of kanriValuesList) {
+      for (let i = 1; i <= rowsPerSheet; i++) {
+        const kind = String(vals[`r${i}_kind`] || "").trim();
+        if (!kind) continue;
+        if (!acc[kind]) { acc[kind] = { installed: 0, inspected: 0, passed: 0 }; order.push(kind); }
+        const j = String(vals[`r${i}_judge`] || "").trim();
+        acc[kind].installed++;
+        if (j) acc[kind].inspected++;
+        if (j === "○") acc[kind].passed++;
+      }
+    }
+    if (order.length > 6) return { values: {}, error: `器種が ${order.length} 種類あり、集計表の 6 行に入らない（${order.join("・")}）` };
+    const values = {};
+    order.forEach((k, n) => {
+      values[`sum${n + 1}_name`] = k;
+      values[`sum${n + 1}_installed`] = String(acc[k].installed);
+      values[`sum${n + 1}_inspected`] = String(acc[k].inspected);
+      values[`sum${n + 1}_passed`] = String(acc[k].passed);
+    });
+    return { values, error: null };
+  }
+
+  /**
+   * 仮 B-2：点検資格者（k_*）の有効期限が点検日より前なら止める理由を返す。消防設備士の講習期限は数え方が複雑なので照らさない。
+   * 期限・点検日が読めなければ「確かめられない」として止める（推測で通さない）
+   */
+  function expiryIssues(person, inspectDate) {
+    const out = [];
+    const d = parseJpDate(inspectDate);
+    for (const [q, a] of Object.entries((person && person.qualifications) || {})) {
+      if (!q.startsWith("k_") || !a || !a.expiry) continue;
+      const e = parseJpDate(a.expiry);
+      if (d === null || e === null) out.push(`${person.name}：${q} の有効期限（${a.expiry}）と点検日（${inspectDate || "空欄"}）を比べられない`);
+      else if (e < d) out.push(`${person.name}：点検資格者（${q}）の有効期限 ${a.expiry} が点検日 ${inspectDate} より前`);
+    }
+    return out;
+  }
+
   /** 円数字に直す（テンキーで打った本数 → ③）。50 を超えると null */
   function toCircled(n) {
     if (n >= 1 && n <= 20) return String.fromCodePoint(0x2460 + n - 1);
@@ -344,7 +404,7 @@
     return null;
   }
 
-  const api = { makeFont, checkValue, planField, splitParts, matchOptions, evaluateRules, computedValues, computedField, validateLedger, applyLedgers, ledgerTemplate, countValue, isCount,
+  const api = { parseJpDate, kanriSummary, expiryIssues, makeFont, checkValue, planField, splitParts, matchOptions, evaluateRules, computedValues, computedField, validateLedger, applyLedgers, ledgerTemplate, countValue, isCount,
     circledNumber, toCircled, fsize, fpad, fcap, flead, isMultiline, DATE_LABELS, JUDGE_CLASS };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.YegoCore = api;

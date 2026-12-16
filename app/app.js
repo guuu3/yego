@@ -106,10 +106,13 @@
     const ev = C.evaluateRules(form, vals);
     const required = new Set(ev.rule_issues.map((i) => i.field).filter(Boolean));
     let carried = 0, todo = new Set();
+    // 行のある帳票（管理票の r1_…、別紙の zone1_…）は、何か書いた行の判定だけを残りに数える（使わない行を埋めさせない。試用で判明）
+    const rowOf = (id) => { const m = id.match(/^((?:r|zone)\d+)_/); return m ? m[1] : null; };
+    const usedRows = new Set(Object.keys(vals).filter((k) => vals[k] && rowOf(k)).map(rowOf));
     for (const f of form.fields) {
       const st = stateOf(p, sh.key, f.id);
       if (st === "引き継ぎ") { carried++; todo.add(f.id); }
-      if (f.judgment && !vals[f.id]) todo.add(f.id);
+      if (f.judgment && !vals[f.id] && (!rowOf(f.id) || usedRows.has(rowOf(f.id)))) todo.add(f.id);
     }
     for (const id of required) todo.add(id);
     const unconfirmedCoord = form.fields.filter((f) => f.coord_status !== "確定" || !f.rect).length;
@@ -163,7 +166,7 @@
     };
     q.addEventListener("input", draw);
     draw();
-    $app.replaceChildren(header("物件一覧"), h("main", { class: "wrap" },
+    $app.replaceChildren(header("物件一覧"), h("main", { class: "wrap" }, provBadge(),
       h("div", { class: "row" }, q, h("button", { class: "btn primary", onclick: newProperty }, "＋ 新しい物件")), list,
       h("div", { class: "row" }, h("a", { class: "btn", href: "#/ledger" }, hasLedger() ? `点検者台帳（${(LEDGERS.inspectors.inspectors || []).filter((x) => x.active !== false).length} 人）` : "点検者台帳（未登録）"))));
   }
@@ -284,7 +287,7 @@
     const sh = p && p.sheets.find((s) => s.key === key);
     if (!sh) return go(`#/p/${pid}`);
     const form = formById(sh.form_id);
-    if (fillFromLedger(p, key, form)) await S.put(p);
+    if (fillFromLedger(p, key, form) + fillKanriSummary(p)) await S.put(p);
     const order = form.fields.filter((f) => f.rect && f.coord_status === "確定")
       .sort((a, b) => (b.rect[3] - a.rect[3]) || (a.rect[0] - b.rect[0]));
     let cur = focusId && order.find((f) => f.id === focusId) ? focusId : null;
@@ -566,7 +569,78 @@
   async function syncLedger(p) {
     let n = 0;
     for (const sh of p.sheets) { const f = formById(sh.form_id); if (f) n += fillFromLedger(p, sh.key, f); }
+    n += fillKanriSummary(p);
     if (n) await S.put(p);
+  }
+
+  // ------------------------------------------------------------ 仮の決定（試用。docs/decisions-pending.md）
+  // 決定前の案で試すもの。画面に「仮」と出す。決まったら定義・formkit へ移し、ここから外す
+  const PROVISIONAL = [
+    { id: "A-2", text: "器種別集計表（消火器具その２）を消火器管理票から数えて「引き継ぎ」で置く" },
+    { id: "B-2", text: "点検資格者の有効期限が点検日より前なら完了できない" },
+  ];
+  const provBadge = () => h("div", { class: "block prov" }, h("b", {}, "仮の決定で試用中："),
+    ...PROVISIONAL.map((x) => h("div", { class: "small" }, `${x.id} ${x.text}`)));
+
+  /** 仮 A-2：管理票の行から器種別集計表の値を作り、空欄か未確認の欄に「引き継ぎ」で置く。確認・入力済みで違う値は S5 で止める */
+  function kanriSummaryOf(p) {
+    const kanri = p.sheets.filter((x) => x.form_id === "SHOKAKI-KANRI");
+    if (!kanri.length) return null;
+    const kf = formById("SHOKAKI-KANRI");
+    const rowsN = kf.fields.filter((f) => /^r\d+_kind$/.test(f.id)).length;
+    return C.kanriSummary(kanri.map((x) => plainValues(p, x.key)), rowsN);
+  }
+  function fillKanriSummary(p) {
+    const sum = kanriSummaryOf(p);
+    if (!sum || sum.error) return 0;
+    let n = 0;
+    for (const sh of p.sheets.filter((x) => x.form_id === "KOKUJI-01-2")) {
+      const sv = sheetVals(p, sh.key);
+      const form = formById(sh.form_id);
+      for (const f of form.fields.filter((x) => /^sum\d+_(name|installed|inspected|passed)$/.test(x.id))) {
+        const want = sum.values[f.id] || "";
+        const cur = sv[f.id];
+        if (cur && cur.state !== "引き継ぎ") continue;   // 確認・入力した値は変えない（違えば S5 で止める）
+        if (!want && cur) { delete sv[f.id]; n++; }
+        else if (want && (!cur || cur.v !== want)) { sv[f.id] = { v: want, state: "引き継ぎ" }; n++; }
+      }
+    }
+    return n;
+  }
+  function provisionalBlockers(p) {
+    const out = [];
+    const sum = kanriSummaryOf(p);
+    if (sum && sum.error) out.push(`仮 A-2：${sum.error}`);
+    if (sum && !sum.error) {
+      for (const sh of p.sheets.filter((x) => x.form_id === "KOKUJI-01-2")) {
+        const sv = sheetVals(p, sh.key);
+        const form = formById(sh.form_id);
+        for (const f of form.fields.filter((x) => /^sum\d+_(name|installed|inspected|passed)$/.test(x.id))) {
+          const want = sum.values[f.id] || "", cur = sv[f.id];
+          if (cur && cur.state !== "引き継ぎ" && cur.v !== want) out.push(`仮 A-2：${f.label} が管理票からの集計（${want || "空欄"}）と違う（${cur.v}）`);
+        }
+      }
+    }
+    // 仮 B-2：点検日は点検票（その１）の点検年月日（至、無ければ自）
+    if (hasLedger()) {
+      let date = "";
+      for (const sh of p.sheets) {
+        const v = plainValues(p, sh.key);
+        if (!date && (v.inspect_to || v.inspect_from)) date = v.inspect_to || v.inspect_from;
+      }
+      const byName = new Map((LEDGERS.inspectors.inspectors || []).map((x) => [x.name, x]));
+      const seen = new Set();
+      for (const sh of p.sheets) {
+        const form = formById(sh.form_id);
+        const v = plainValues(p, sh.key);
+        for (const f of form.fields.filter((x) => x.allowed_from && v[x.id])) {
+          if (seen.has(v[f.id])) continue;
+          seen.add(v[f.id]);
+          for (const m of C.expiryIssues(byName.get(v[f.id]), date)) out.push(`仮 B-2：${m}`);
+        }
+      }
+    }
+    return out;
   }
 
   async function s5(pid) {
@@ -581,6 +655,7 @@
       if (sm.ev.rule_issues.length) blockers.push(`${name}：連動ルール ${sm.ev.rule_issues.length} 件（${sm.ev.rule_issues[0].reason}）`);
       if (sm.carried) blockers.push(`${name}：引き継ぎのまま未確認 ${sm.carried} 欄`);
     }
+    blockers.push(...provisionalBlockers(p));
     const notCounted = rows.reduce((a, { sm }) => a + sm.ev.judgments["未入力"] + sm.ev.judgments["未確認"] + sm.ev.judgments["要確認"], 0);
     const ack = h("input", { type: "checkbox", id: "ack" });
     const out = h("div", { class: "pdf-out" });
@@ -597,6 +672,7 @@
     const draftBtn = h("button", { class: "btn", onclick: () => makePdf(p, out, true) }, "確認用の PDF を作る（途中・送らない）");
     $app.replaceChildren(header("共有・保存：" + p.name, `#/p/${pid}`), h("main", { class: "wrap" },
       h("div", { class: "card-top" }, stBadge),
+      provBadge(),
       h("h2", {}, "送るもの"),
       h("p", {}, "送るのは「編集版」の PDF です。帳票の定義から端末の中で新しく作ります（原本は使わず、書き換えません）。電波が無くても作れます。"),
       h("table", { class: "tbl" }, h("tr", {}, h("th", {}, "帳票"), h("th", {}, "状態"), h("th", {}, "判定")),
