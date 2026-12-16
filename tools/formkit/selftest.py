@@ -449,6 +449,28 @@ def run_layout(outdir: str, rows: list):
     _run_case("I5 台帳の形が違う（同姓同名・知らない資格）", "台帳の確かめで止め、パッケージを作らない", f"{errs[:2]} 停止 {stopped}",
               any("氏名の重複" in e for e in errs) and any("x_9" in e for e in errs) and stopped, rows)
 
+    # W1〜W2: measure の要約を人が読める表にまとめる（バトン 3(d)）
+    import measure_report as mr
+    rdir = os.path.join(outdir, "r-tmp"); os.makedirs(rdir, exist_ok=True)
+    import shutil
+    shutil.copy(p("baseline-measure.csv"), os.path.join(rdir, "base.csv"))
+    sm = json.load(open(p("baseline-summary.json"), encoding="utf-8"))["measure"]
+    json.dump(sm, open(os.path.join(rdir, "base-summary.json"), "w", encoding="utf-8"))
+    sm2 = copy.deepcopy(sm); sm2["lines"]["matched"] += 1; sm2["chars"]["x"]["max_pt"] = 0.5
+    json.dump(sm2, open(os.path.join(rdir, "bad-summary.json"), "w", encoding="utf-8"))
+    shutil.copy(p("baseline-measure.csv"), os.path.join(rdir, "bad.csv"))
+    rows_r, det, _ = mr.build([rdir])
+    md = mr.render(rows_r, det, [])
+    keys = [k for k in det if k.endswith("/base")] + [k for k in det if k.endswith("/bad")]
+    rows_r = sorted(rows_r, key=lambda r: r["name"] != "base")
+    _run_case("W1 要約と明細から表を作る", "1行ずつ数が入り、合否の語を付けない",
+              f"{[(r['name'], r['lines_matched'], r['chars_matched']) for r in rows_r]}",
+              len(rows_r) == 2 and rows_r[0]["lines_matched"] == sm["lines"]["matched"] and "合格" not in md.replace("合否は付けていない", "")
+              and not det[keys[0]]["mismatch"], rows)
+    _run_case("W2 明細と要約が合わない", "合わないことを表に出す（明細を黙って使わない）", f"{det[keys[1]]['mismatch']}",
+              len(det[keys[1]]["mismatch"]) == 2 and "明細と要約が合わない" in md, rows)
+    shutil.rmtree(rdir)
+
     # E1: 全型で全欄が編集可能（ReadOnly を立てない。lock: true の明示が無い限り）
     res = []
     for fid, path in lat.items():
