@@ -1,0 +1,49 @@
+// app/core.js の判定が formkit（Python）と一致するかの試験。
+// 前提: python3 tools/formkit/export_app.py で app/data/forms.json と app/test/vectors.json を書き出してあること
+//   実行: node app/test/conformance.test.mjs   （まとめて: sh app/test/run.sh）
+import { createRequire } from "node:module";
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const require = createRequire(import.meta.url);
+const core = require(join(here, "..", "core.js"));
+const data = JSON.parse(readFileSync(join(here, "..", "data", "forms.json"), "utf8"));
+const vec = JSON.parse(readFileSync(join(here, "vectors.json"), "utf8"));
+const font = core.makeFont(data.font);
+const forms = Object.fromEntries(data.forms.map((f) => [f.form_id, f]));
+
+let fail = 0;
+const show = [];
+for (const c of vec.value_cases) {
+  const f = forms[c.form].fields.find((x) => x.id === c.field);
+  const got = [...new Set(core.planField(font, f, c.value).issues.map((i) => i.kind))].sort();
+  if (JSON.stringify(got) !== JSON.stringify(c.kinds)) {
+    fail++;
+    if (show.length < 15) show.push(`値 ${c.form}.${c.field} ${JSON.stringify(c.value)}: formkit ${JSON.stringify(c.kinds)} app ${JSON.stringify(got)}`);
+  }
+}
+const vOk = vec.value_cases.length - fail;
+let rfail = 0;
+for (const c of vec.rule_cases) {
+  const ev = core.evaluateRules(forms[c.form], c.values);
+  const fields = ev.rule_issues.map((i) => i.field || "").sort();
+  const ok = JSON.stringify(ev.judgments) === JSON.stringify(c.judgments) && JSON.stringify(fields) === JSON.stringify(c.rule_fields);
+  if (!ok) {
+    rfail++;
+    if (show.length < 30) show.push(`ルール ${c.form} ${c.case}: formkit ${JSON.stringify([c.judgments, c.rule_fields])} app ${JSON.stringify([ev.judgments, fields])}`);
+  }
+}
+// 補助関数の単体
+const unit = [
+  ["丸数字 ③→3", core.circledNumber("③") === 3],
+  ["丸数字 ㊿→50", core.circledNumber("㊿") === 50],
+  ["toCircled 21→㉑", core.toCircled(21) === "㉑"],
+  ["toCircled 51→null", core.toCircled(51) === null],
+];
+const ufail = unit.filter(([, ok]) => !ok);
+console.log(show.join("\n"));
+console.log(`値の確かめ ${vOk}/${vec.value_cases.length} 一致、判定・ルール ${vec.rule_cases.length - rfail}/${vec.rule_cases.length} 一致、単体 ${unit.length - ufail.length}/${unit.length}`);
+for (const [n] of ufail) console.log("FAIL", n);
+process.exit(fail || rfail || ufail.length ? 1 : 0);

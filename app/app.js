@@ -1,0 +1,586 @@
+/*
+ * yEgo 現場アプリ（S1〜S5）。操作設計は design/ui-design-v1.md・v2.md（もち）に従う。
+ * 設計に無い・食い違う点は勝手に決めず、docs/app/README.md の「design への確認事項」と円卓に残している。
+ *
+ *   S1 物件一覧 → S2 帳票一覧 → S3 点検入力 → S4 確認プレビュー → S5 共有・保存
+ *   ルーティングは URL の # 以降：#/ ・ #/p/<物件> ・ #/p/<物件>/s/<シート> ・ …/preview ・ #/p/<物件>/share
+ */
+(function () {
+  "use strict";
+  const C = YegoCore, R = YegoRender, S = YegoStore;
+  const $app = document.getElementById("app");
+  let FORMS = null, FONT = null;
+  const formById = (id) => FORMS.forms.find((f) => f.form_id === id);
+
+  // ------------------------------------------------------------ 表示名（design v2 §4：用途名＋様式名で呼ぶ。番号だけで呼ばない）
+  function shortName(form) {
+    let t = form.title.replace("消防用設備等（特殊消防用設備等）", "");
+    const m = form.form_id.match(/^BEKKI-(\d+)$/);
+    if (m) t += `（様式第${m[1]}）`;
+    return t;
+  }
+  const EQUIP_FORMS = () => {
+    const groups = { 共通様式: [] };
+    for (const f of FORMS.forms) {
+      const k = f.equipment || "共通様式";
+      (groups[k] = groups[k] || []).push(f);
+    }
+    return groups;
+  };
+  const isLedger = (form) => !!(form.sheet_counter || form.repeat);
+
+  // ------------------------------------------------------------ 小道具
+  function h(tag, attrs, ...kids) {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (v === null || v === undefined || v === false) continue;
+      if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+      else if (k === "class") e.className = v;
+      else if (k === "html") e.innerHTML = v;
+      else e.setAttribute(k, v === true ? "" : v);
+    }
+    for (const k of kids.flat()) if (k !== null && k !== undefined && k !== false) e.append(k.nodeType ? k : String(k));
+    return e;
+  }
+  const badge = (label, cls) => h("span", { class: "badge " + cls }, label);
+  const STATE_CLS = { 未入力: "st-none", 引き継ぎ: "st-carried", 確認済み: "st-confirmed", 入力済み: "st-entered", 変更済み: "st-changed" };
+  const go = (hash) => { location.hash = hash; };
+  function toast(msg) {
+    const t = h("div", { class: "toast", role: "status" }, msg);
+    document.body.append(t);
+    setTimeout(() => t.remove(), 2600);
+  }
+  function syncBadge() {
+    return S.persistent() ? badge("端末内に保存（同期先なし）", "sync-local") : badge("保存されません（この端末では保存できない設定）", "sync-warn");
+  }
+  function header(title, back, extra) {
+    return h("header", { class: "bar" },
+      back ? h("a", { class: "back", href: back, "aria-label": "戻る" }, "‹ 戻る") : h("span", { class: "brand" }, "yEgo"),
+      h("h1", {}, title), h("div", { class: "bar-right" }, extra || "", syncBadge()));
+  }
+
+  // ------------------------------------------------------------ 値・状態・集計
+  const sheetVals = (p, key) => (p.values[key] = p.values[key] || {});
+  const plainValues = (p, key) => Object.fromEntries(Object.entries(sheetVals(p, key)).map(([k, x]) => [k, x.v]));
+  const stateOf = (p, key, id) => (sheetVals(p, key)[id] ? sheetVals(p, key)[id].state : "未入力");
+
+  /** シートの集計。残り＝判定欄の未入力＋連動ルールで必須の未入力＋引き継ぎのまま未確認（design v2 §5「未入力＋未確認」） */
+  function sheetSummary(p, sh) {
+    const form = formById(sh.form_id);
+    const vals = plainValues(p, sh.key);
+    const ev = C.evaluateRules(form, vals);
+    const required = new Set(ev.rule_issues.map((i) => i.field).filter(Boolean));
+    let carried = 0, todo = new Set();
+    for (const f of form.fields) {
+      const st = stateOf(p, sh.key, f.id);
+      if (st === "引き継ぎ") { carried++; todo.add(f.id); }
+      if (f.judgment && !vals[f.id]) todo.add(f.id);
+    }
+    for (const id of required) todo.add(id);
+    const unconfirmedCoord = form.fields.filter((f) => f.coord_status !== "確定" || !f.rect).length;
+    const warnings = form.fields.filter((f) => f.layout && f.layout.warning).length;
+    let usable = "利用可", reason = "";
+    if (sh.version !== form.version) { usable = "判定保留"; reason = `定義の版が違う（物件 v${sh.version}／アプリ v${form.version}）`; }
+    else if (unconfirmedCoord) { usable = "判定保留"; reason = `座標未確定の欄 ${unconfirmedCoord}（その欄は入力できない）`; }
+    else if (warnings) { usable = "判定保留"; reason = `配置を決められない欄 ${warnings}`; }
+    return { form, ev, todo, carried, usable, reason, filled: Object.keys(vals).length };
+  }
+
+  function setValue(p, key, id, v, state) {
+    const sv = sheetVals(p, key);
+    const prev = sv[id] || null;
+    let next = null;
+    if (v !== "" && v !== null && v !== undefined) {
+      let st = state;
+      if (!st) st = prev && (prev.state === "引き継ぎ" || prev.state === "確認済み" || prev.state === "変更済み") && prev.v !== v ? "変更済み" : (prev && prev.v === v ? prev.state : "入力済み");
+      next = { v, state: st };
+    }
+    if (JSON.stringify(prev) === JSON.stringify(next)) return false;
+    if (next) sv[id] = next; else delete sv[id];
+    p.history.push({ t: new Date().toISOString(), sheet: key, field: id, from: prev, to: next });
+    p.status = "入力中";
+    return true;
+  }
+  function undo(p) {
+    const last = p.history.pop();
+    if (!last) return null;
+    const sv = sheetVals(p, last.sheet);
+    if (last.from) sv[last.field] = last.from; else delete sv[last.field];
+    return last;
+  }
+
+  // ------------------------------------------------------------ S1 物件一覧
+  async function s1() {
+    const all = (await S.all()).sort((a, b) => (b.updated || "").localeCompare(a.updated || ""));
+    const q = h("input", { type: "search", class: "search", placeholder: "物件名・住所で探す", "aria-label": "物件を探す" });
+    const list = h("div", { class: "cards" });
+    const draw = () => {
+      list.replaceChildren();
+      const term = q.value.trim();
+      const hits = all.filter((p) => !term || (p.name + " " + (p.address || "")).includes(term));
+      if (!hits.length) list.append(h("p", { class: "empty" }, all.length ? "見つかりません" : "物件がまだありません。「新しい物件」から始めます"));
+      for (const p of hits) {
+        const st = p.status === "完了" ? badge("完了（共有待ち）", "doc-done") : badge("入力中", "doc-work");
+        list.append(h("a", { class: "card", href: `#/p/${p.id}` }, h("div", { class: "card-top" }, st),
+          h("div", { class: "card-title" }, p.name), h("div", { class: "card-sub" }, p.address || ""),
+          h("div", { class: "card-sub" }, `帳票 ${p.sheets.length} 枚・更新 ${(p.updated || "").slice(0, 16).replace("T", " ")}`)));
+      }
+    };
+    q.addEventListener("input", draw);
+    draw();
+    $app.replaceChildren(header("物件一覧"), h("main", { class: "wrap" },
+      h("div", { class: "row" }, q, h("button", { class: "btn primary", onclick: newProperty }, "＋ 新しい物件")), list));
+  }
+
+  function newProperty() {
+    const groups = EQUIP_FORMS();
+    const name = h("input", { class: "inp", placeholder: "物件名", required: true, "aria-label": "物件名" });
+    const addr = h("input", { class: "inp", placeholder: "所在地", "aria-label": "所在地" });
+    const checks = Object.keys(groups).map((g) => h("label", { class: "check" },
+      h("input", { type: "checkbox", value: g, checked: g === "共通様式" ? true : null, disabled: g === "共通様式" ? true : null }),
+      ` ${g}（${groups[g].map(shortName).join("・")}）`));
+    const dlg = h("dialog", { class: "dlg" }, h("form", { method: "dialog" },
+      h("h2", {}, "新しい物件"), name, addr, h("p", { class: "hint" }, "点検する設備を選びます（共通様式は必ず入ります）"), ...checks,
+      h("div", { class: "row end" }, h("button", { class: "btn", value: "cancel" }, "やめる"),
+        h("button", { class: "btn primary", value: "ok" }, "作る"))));
+    document.body.append(dlg);
+    dlg.addEventListener("close", async () => {
+      dlg.remove();
+      if (dlg.returnValue !== "ok" || !name.value.trim()) return;
+      const chosen = checks.map((c) => c.querySelector("input")).filter((i) => i.checked).map((i) => i.value);
+      const p = { id: S.newId(), name: name.value.trim(), address: addr.value.trim(), created: new Date().toISOString(),
+        status: "入力中", sheets: [], values: {}, history: [] };
+      for (const g of chosen) for (const f of groups[g]) addSheet(p, f);
+      // 様式第1 の設備リストは物件の設備構成から作る（固定・自動。台帳の値として「引き継ぎ」で置き、点検者が確認する）
+      const eq = chosen.filter((g) => g !== "共通様式");
+      const cover = p.sheets.find((s) => s.form_id === "BEKKI-1");
+      if (cover && eq.length) sheetVals(p, cover.key).equipment_rows = { v: eq.join("\n"), state: "引き継ぎ" };
+      if (cover && p.name) sheetVals(p, cover.key).site_name = { v: p.name, state: "引き継ぎ" };
+      if (cover && p.address) sheetVals(p, cover.key).site_address = { v: p.address, state: "引き継ぎ" };
+      await S.put(p);
+      go(`#/p/${p.id}`);
+    });
+    dlg.showModal();
+  }
+
+  function addSheet(p, form) {
+    const same = p.sheets.filter((s) => s.form_id === form.form_id).length;
+    const key = form.form_id.toLowerCase() + (same ? "-" + (same + 1) : "");
+    p.sheets.push({ key, form_id: form.form_id, version: form.version, series: isLedger(form) ? form.form_id : null });
+    return key;
+  }
+
+  // ------------------------------------------------------------ S2 帳票一覧
+  async function s2(pid) {
+    const p = await S.get(pid);
+    if (!p) return go("#/");
+    const list = h("div", { class: "sheets" });
+    let lastEq = null;
+    const seriesN = {};
+    for (const sh of p.sheets) if (sh.series) seriesN[sh.series] = (seriesN[sh.series] || 0) + 1;
+    const seriesI = {};
+    for (const sh of p.sheets) {
+      const sm = sheetSummary(p, sh);
+      const eq = sm.form.equipment || "共通様式";
+      if (eq !== lastEq) { list.append(h("h2", { class: "group" }, eq)); lastEq = eq; }
+      let counter = "";
+      if (sh.series) { seriesI[sh.series] = (seriesI[sh.series] || 0) + 1; counter = `（${seriesI[sh.series]}/${seriesN[sh.series]}）`; }
+      const usableCls = sm.usable === "利用可" ? "ok" : sm.usable === "判定保留" ? "hold" : "stop";
+      const j = sm.ev.judgments;
+      list.append(h("div", { class: "sheet" },
+        h("div", { class: "card-top" }, badge(sm.usable, "use-" + usableCls), badge(sm.form.kind, "kind"),
+          sm.todo.size ? badge(`残り ${sm.todo.size}`, "todo") : badge("残りなし", "done")),
+        h("div", { class: "card-title" }, shortName(sm.form) + counter),
+        sm.reason ? h("div", { class: "reason" }, sm.reason) : null,
+        h("div", { class: "card-sub" }, `判定 合格 ${j["合格"]}・不良 ${j["不良"]}・該当なし ${j["該当なし"]}・要確認 ${j["要確認"]}・未確認 ${j["未確認"]}・未入力 ${j["未入力"]}`),
+        sm.ev.rule_issues.length ? h("div", { class: "reason" }, `連動ルール ${sm.ev.rule_issues.length} 件：${sm.ev.rule_issues[0].reason}`) : null,
+        h("details", { class: "meta" }, h("summary", {}, "定義"), `${sm.form.form_id} v${sm.form.version}・${sm.form.legal_basis || ""}・系統：${sm.form.lineage.slice(0, 60)}…`),
+        h("div", { class: "row" },
+          h("a", { class: "btn primary" + (sm.usable === "利用可" ? "" : " disabled"), href: sm.usable === "利用可" ? `#/p/${p.id}/s/${sh.key}` : null,
+            "aria-disabled": sm.usable === "利用可" ? null : "true" }, "入力"),
+          h("a", { class: "btn", href: `#/p/${p.id}/s/${sh.key}/preview` }, "プレビュー"),
+          sh.series ? h("button", { class: "btn", onclick: async () => { addSheet(p, sm.form); await S.put(p); s2(pid); } }, "＋ シートを足す") : null)));
+    }
+    const imp = h("input", { type: "file", accept: "application/json,.json", class: "hidden", onchange: (e) => importLedger(p, e.target.files[0]) });
+    $app.replaceChildren(header(p.name, "#/"), h("main", { class: "wrap" },
+      h("div", { class: "row" },
+        h("button", { class: "btn", onclick: () => imp.click() }, "台帳・前回の値を取り込む"), imp,
+        h("a", { class: "btn primary", href: `#/p/${p.id}/share` }, "共有・保存へ"),
+        h("button", { class: "btn danger", onclick: async () => { if (confirm(`「${p.name}」を端末から消します。元に戻せません。`)) { await S.remove(p.id); go("#/"); } } }, "物件を消す")),
+      list));
+  }
+
+  /** 台帳・前回の値の取り込み。値は「引き継ぎ（未確認）」で入る。入れられない値は黙って捨てず一覧で示す */
+  async function importLedger(p, file) {
+    if (!file) return;
+    let data;
+    try { data = JSON.parse(await file.text()); } catch (e) { return alert("JSON として読めません：" + e.message); }
+    const sheets = data.sheets || [];
+    const rejected = [];
+    let n = 0;
+    for (const s of sheets) {
+      const form = formById(s.form_id);
+      if (!form) { rejected.push(`${s.form_id}：アプリに無い様式（取り込まない）`); continue; }
+      let sh = p.sheets.find((x) => x.key === s.key && x.form_id === s.form_id) || p.sheets.find((x) => x.form_id === s.form_id && !Object.keys(sheetVals(p, x.key)).length);
+      if (!sh) { addSheet(p, form); sh = p.sheets[p.sheets.length - 1]; }
+      for (const [id, raw] of Object.entries(s.data || s.values || {})) {
+        const f = form.fields.find((x) => x.id === id);
+        const v = raw === null || raw === undefined ? "" : String(raw);
+        if (!f) { rejected.push(`${shortName(form)} ${id}：定義に無い欄`); continue; }
+        if (!v) continue;
+        const iss = C.planField(FONT, f, v).issues;
+        if (iss.length) { rejected.push(`${shortName(form)} ${f.label}「${v}」：${iss[0].msg}`); continue; }
+        sheetVals(p, sh.key)[id] = { v, state: "引き継ぎ" };
+        n++;
+      }
+    }
+    await S.put(p);
+    alert(`${n} 件を「引き継ぎ（未確認）」として取り込みました。` + (rejected.length ? `\n\n取り込めなかったもの ${rejected.length} 件：\n` + rejected.slice(0, 20).join("\n") : ""));
+    s2(p.id);
+  }
+
+  // ------------------------------------------------------------ S3 点検入力
+  let zoom = 1;
+  async function s3(pid, key, focusId) {
+    const p = await S.get(pid);
+    const sh = p && p.sheets.find((s) => s.key === key);
+    if (!sh) return go(`#/p/${pid}`);
+    const form = formById(sh.form_id);
+    const order = form.fields.filter((f) => f.rect && f.coord_status === "確定")
+      .sort((a, b) => (b.rect[3] - a.rect[3]) || (a.rect[0] - b.rect[0]));
+    let cur = focusId && order.find((f) => f.id === focusId) ? focusId : null;
+
+    const stage = h("div", { class: "stage" });
+    const panel = h("section", { class: "panel", "aria-live": "polite" });
+    const bottom = h("nav", { class: "bottom" });
+    let boxes = {};
+
+    function states() {
+      const out = {};
+      for (const f of order) out[f.id] = STATE_CLS[stateOf(p, key, f.id)].slice(3);
+      return out;
+    }
+    function drawPage() {
+      const svg = R.pageSvg(form);
+      const vals = plainValues(p, key);
+      for (const f of order) if (vals[f.id]) R.drawValue(svg, form, FONT, f, vals[f.id]);
+      boxes = R.fieldBoxes(svg, form, states(), (id) => pick(id));
+      const sm = sheetSummary(p, sh);
+      for (const id of sm.todo) if (boxes[id]) boxes[id].classList.add("todo");
+      if (cur && boxes[cur]) boxes[cur].classList.add("sel");
+      svg.style.width = (zoom * 100) + "%";
+      stage.replaceChildren(svg);
+      return sm;
+    }
+    function drawBottom(sm) {
+      const idx = cur ? order.findIndex((f) => f.id === cur) : -1;
+      bottom.replaceChildren(
+        h("button", { class: "btn", onclick: () => move(-1), disabled: idx <= 0 ? true : null }, "‹ 前へ"),
+        h("div", { class: "pos" }, idx >= 0 ? `${idx + 1}/${order.length}` : `${order.length} 欄`, h("br"), h("span", { class: "small" }, `残り ${sm.todo.size}`)),
+        h("button", { class: "btn", onclick: doUndo, disabled: p.history.length ? null : true }, "元に戻す"),
+        h("button", { class: "btn", onclick: nextTodo, disabled: sm.todo.size ? null : true }, "次の残り"),
+        h("button", { class: "btn primary", onclick: () => move(1), disabled: idx >= order.length - 1 ? true : null }, "次へ ›"));
+    }
+    function refresh() {
+      const sm = drawPage();
+      drawBottom(sm);
+      drawPanel(sm);
+    }
+    async function save() { await S.put(p); }
+    function pick(id) {
+      cur = id;
+      history.replaceState(null, "", `#/p/${pid}/s/${key}?f=${encodeURIComponent(id)}`);
+      refresh();
+      const b = boxes[id];
+      if (b && b.scrollIntoView) b.scrollIntoView({ block: "center", inline: "center", behavior: "smooth" });
+    }
+    function move(d) {
+      const idx = cur ? order.findIndex((f) => f.id === cur) : -1;
+      const n = Math.min(order.length - 1, Math.max(0, idx + d));
+      pick(order[n].id);
+    }
+    function nextTodo() {
+      const sm = sheetSummary(p, sh);
+      const idx = cur ? order.findIndex((f) => f.id === cur) : -1;
+      const rest = order.slice(idx + 1).concat(order.slice(0, idx + 1)).find((f) => sm.todo.has(f.id));
+      if (rest) pick(rest.id);
+    }
+    async function doUndo() {
+      const last = undo(p);
+      if (!last) return;
+      await save();
+      toast(`元に戻しました：${(form.fields.find((f) => f.id === last.field) || {}).label || last.field}`);
+      if (last.sheet === key) pick(last.field); else refresh();
+    }
+    async function commit(f, v) {
+      const iss = C.planField(FONT, f, v).issues;
+      if (iss.length) return iss;
+      if (setValue(p, key, f.id, v)) await save();
+      refresh();
+      return [];
+    }
+
+    function drawPanel(sm) {
+      if (!cur) {
+        panel.replaceChildren(h("div", { class: "panel-empty" },
+          h("p", {}, "帳票の欄を押すと、ここで入力できます。"),
+          h("p", { class: "hint" }, "色の意味："), legend(),
+          h("button", { class: "btn primary", onclick: nextTodo, disabled: sm.todo.size ? null : true }, "残りの欄から始める")));
+        return;
+      }
+      const f = form.fields.find((x) => x.id === cur);
+      panel.replaceChildren(editor(f, sm));
+    }
+
+    function editor(f, sm) {
+      const entry = sheetVals(p, key)[f.id];
+      const st = entry ? entry.state : "未入力";
+      const v0 = entry ? entry.v : "";
+      const msgs = h("ul", { class: "issues" });
+      const reasons = sm.ev.rule_issues.filter((i) => i.field === f.id);
+      const showIssues = (iss) => msgs.replaceChildren(...iss.map((i) => h("li", {}, (i.part ? { year: "年：", month: "月：", day: "日：" }[i.part] : "") + i.msg)));
+      const head = h("div", { class: "ed-head" },
+        h("div", { class: "ed-title" }, f.label || f.id),
+        h("div", { class: "row tight" }, badge(st, "state " + STATE_CLS[st]), badge(f.input_type, "kind"),
+          badge(f.layer === "L2" ? "台帳の値" : "今回の点検", "kind"), f.unit ? badge(f.unit, "kind") : null),
+        reasons.length ? h("div", { class: "rule" }, ...reasons.map((r) => h("div", {}, "⚠ " + r.reason))) : null);
+      const body = h("div", { class: "ed-body" });
+      const actions = h("div", { class: "row" });
+      const tryCommit = async (v) => {
+        const iss = await commit(f, v);
+        if (iss.length) { showIssues(iss); return false; }
+        return true;
+      };
+      const lay = f.layout || { kind: "plain" };
+
+      if ((f.input_type === "記号" || f.input_type === "選択式") && (f.allowed || []).length) {
+        const opts = h("div", { class: "seg" + ((f.allowed || []).length > 6 ? " seg-list" : "") });
+        for (const a of f.allowed) {
+          opts.append(h("button", { class: "seg-btn" + (v0 === a ? " on" : ""), "aria-pressed": v0 === a ? "true" : "false",
+            onclick: async () => { if (await tryCommit(a) && f.judgment) move(1); } }, a));
+        }
+        body.append(opts);
+        if (f.allowed_count) {
+          const circ = f.allowed_count.form === "circled";
+          const num = h("input", { class: "inp num", inputmode: "numeric", pattern: "[0-9]*", "aria-label": "本数",
+            value: C.countValue(f, v0) || "", placeholder: `${f.allowed_count.min || 1}〜${f.allowed_count.max}` });
+          body.append(h("div", { class: "count" },
+            h("label", {}, circ ? "不良の本数（丸数字で記入されます）" : "不良の個数", num),
+            h("button", { class: "btn primary", onclick: async () => {
+              const n = parseInt(num.value, 10);
+              if (!(n >= (f.allowed_count.min || 1) && n <= f.allowed_count.max)) return showIssues([{ msg: `${f.allowed_count.min || 1}〜${f.allowed_count.max} の数を入れてください` }]);
+              const v = circ ? C.toCircled(n) : String(n);
+              if (!v) return showIssues([{ msg: "丸数字は 50 までです（51 以上の書き方は未決）" }]);
+              if (await tryCommit(v)) move(1);
+            } }, "入れる")));
+        }
+      } else if (f.input_type === "日付" && lay.kind === "slots" && lay.slots[0].part) {
+        const parts = lay.slots.map((s) => s.part);
+        const cur3 = (v0 && C.splitParts(v0, parts)) || parts.map(() => "");
+        const labels = { year: "年", month: "月", day: "日" };
+        const ins = parts.map((pt, i) => h("input", { class: "inp part", value: cur3[i], inputmode: pt === "year" ? "text" : "numeric", "aria-label": labels[pt] }));
+        body.append(h("div", { class: "date" }, ...parts.map((pt, i) => h("label", {}, ins[i], labels[pt]))));
+        const today = new Date();
+        actions.append(h("button", { class: "btn", onclick: () => {
+          const t = { year: String(today.getFullYear()), month: String(today.getMonth() + 1), day: String(today.getDate()) };
+          parts.forEach((pt, i) => { ins[i].value = t[pt]; });
+        } }, "今日"));
+        actions.append(h("button", { class: "btn primary", onclick: async () => {
+          const vals = ins.map((i) => i.value.trim());
+          const v = vals.every((x) => !x) ? "" : parts.map((pt, i) => vals[i] + labels[pt]).join("");
+          if (await tryCommit(v)) move(1);
+        } }, "確定"));
+      } else {
+        const multi = f.multiline;
+        const input = multi ? h("textarea", { class: "inp", rows: Math.min(6, (C.fcap(f).max_lines || 4)), "aria-label": f.label }) :
+          h("input", { class: "inp", inputmode: f.input_type === "数値" ? "decimal" : "text", "aria-label": f.label });
+        input.value = v0;
+        const gauge = h("div", { class: "gauge" }, h("div", { class: "gauge-bar" }), h("span", { class: "gauge-txt" }));
+        const upd = () => {
+          const iss = C.planField(FONT, f, input.value).issues;
+          showIssues(iss);
+          // 容量ゲージ（design v2 §5）：欄の幅のうち、いちばん長い行が使う割合と行数
+          const r = (lay.kind === "below" ? lay.rect : lay.kind === "slots" ? lay.slots[0].rect : f.rect);
+          const pad = lay.kind === "slots" ? lay.slots[0].pad : C.fpad(f);
+          const avail = r[2] - r[0] - 2 * pad;
+          const lines = input.value.split("\n");
+          const widest = Math.max(...lines.map((l) => FONT.width(l, C.fsize(f))));
+          const pct = Math.round((widest / avail) * 100);
+          const ml = C.fcap(f).max_lines || (multi ? Math.floor((r[3] - r[1] - C.fsize(f)) / C.flead(f)) + 1 : 1);
+          gauge.firstChild.style.width = Math.min(100, pct) + "%";
+          gauge.classList.toggle("over", pct > 100 || lines.length > ml);
+          gauge.lastChild.textContent = `幅 ${pct}%・${lines.length}/${ml} 行`;
+        };
+        input.addEventListener("input", upd);
+        body.append(input, gauge);
+        upd();
+        actions.append(h("button", { class: "btn primary", onclick: async () => { if (await tryCommit(input.value)) move(1); } }, "確定"));
+        setTimeout(() => { if (window.matchMedia("(min-width: 900px)").matches) input.focus(); }, 0);
+      }
+      if (st === "引き継ぎ") {
+        actions.prepend(h("button", { class: "btn ok", onclick: async () => {
+          if (setValue(p, key, f.id, v0, "確認済み")) await save();
+          move(1);
+        } }, "このままでよい（確認）"));
+      }
+      if (entry) actions.append(h("button", { class: "btn", onclick: async () => { if (setValue(p, key, f.id, "")) await save(); refresh(); } }, "消す"));
+      return h("div", { class: "editor", "data-field": f.id }, head, body, msgs, actions,
+        v0 ? h("div", { class: "small" }, "いまの値：", h("b", {}, v0.replace(/\n/g, " ／ "))) : null);
+    }
+
+    function legend() {
+      return h("div", { class: "legend" }, ...["未入力", "引き継ぎ", "確認済み", "入力済み", "変更済み"].map((s) =>
+        h("span", { class: "lg " + STATE_CLS[s] }, s)), h("span", { class: "lg todo" }, "残り（点線）"));
+    }
+
+    const zoomBar = h("div", { class: "zoom" },
+      h("button", { class: "btn small", onclick: () => { zoom = Math.max(1, zoom - 0.5); refresh(); }, "aria-label": "縮小" }, "−"),
+      h("button", { class: "btn small", onclick: () => { zoom = 1; refresh(); } }, "全体"),
+      h("button", { class: "btn small", onclick: () => { zoom = Math.min(4, zoom + 0.5); refresh(); }, "aria-label": "拡大" }, "＋"));
+    $app.replaceChildren(
+      header(shortName(form), `#/p/${pid}`, h("a", { class: "btn small", href: `#/p/${pid}/s/${key}/preview` }, "プレビュー")),
+      h("main", { class: "s3" }, h("div", { class: "left" }, zoomBar, stage), panel), bottom);
+    refresh();
+    if (cur) pick(cur);
+  }
+
+  // ------------------------------------------------------------ S4 確認プレビュー
+  async function s4(pid, key) {
+    const p = await S.get(pid);
+    const sh = p && p.sheets.find((s) => s.key === key);
+    if (!sh) return go(`#/p/${pid}`);
+    const form = formById(sh.form_id);
+    const vals = plainValues(p, key);
+    let mode = "filled";
+    const stage = h("div", { class: "stage preview" });
+    const draw = () => {
+      const svg = R.pageSvg(form);
+      if (mode !== "blank") {
+        for (const f of form.fields) if (vals[f.id] && f.rect) R.drawValue(svg, form, FONT, f, vals[f.id], mode === "changes" && ["入力済み", "変更済み"].includes(stateOf(p, key, f.id)) ? "changed" : "");
+        if (mode === "changes") {
+          const H = form.page_size[1];
+          const g = R.el("g", { class: "hl" }, svg);
+          for (const f of form.fields) {
+            const st = stateOf(p, key, f.id);
+            if (!["入力済み", "変更済み"].includes(st) || !f.rect) continue;
+            const [x0, y0, x1, y1] = f.rect;
+            R.el("rect", { x: x0, y: H - y1, width: x1 - x0, height: y1 - y0, class: "hl-" + (st === "変更済み" ? "changed" : "entered") }, g);
+          }
+        }
+      }
+      stage.replaceChildren(svg);
+    };
+    const sm = sheetSummary(p, sh);
+    const j = sm.ev.judgments;
+    const modes = [["filled", "記入後"], ["changes", "今回の変更を強調"], ["blank", "様式だけ（見比べ）"]];
+    const seg = h("div", { class: "seg small" }, ...modes.map(([m, l]) => h("button", { class: "seg-btn" + (m === mode ? " on" : ""), onclick: (e) => {
+      mode = m; seg.querySelectorAll(".seg-btn").forEach((b) => b.classList.remove("on")); e.target.classList.add("on"); draw();
+    } }, l)));
+    $app.replaceChildren(header("確認プレビュー：" + shortName(form), `#/p/${pid}/s/${key}`), h("main", { class: "wrap" },
+      h("p", { class: "hint" }, "帳票定義の罫線・文字・欄の位置で描いた確認用の表示です。成果物の PDF は、この定義から formkit が作ります（共有・保存の画面）。端末のフォントで描くため、字の形は PDF と少し違うことがあります。"),
+      seg,
+      h("div", { class: "summary" },
+        h("div", {}, `判定：合格 ${j["合格"]}・不良 ${j["不良"]}・該当なし ${j["該当なし"]}・要確認 ${j["要確認"]}・未確認 ${j["未確認"]}・未入力 ${j["未入力"]}`),
+        h("div", { class: "small" }, "未確認・未入力・要確認は合格に数えません。"),
+        sm.ev.rule_issues.length ? h("ul", { class: "issues" }, ...sm.ev.rule_issues.map((i) => h("li", {}, i.reason))) : h("div", { class: "ok-line" }, "連動ルールの問題なし"),
+        sm.carried ? h("div", { class: "reason" }, `引き継ぎのまま未確認の欄 ${sm.carried}`) : null),
+      stage));
+    draw();
+  }
+
+  // ------------------------------------------------------------ S5 共有・保存
+  async function s5(pid) {
+    const p = await S.get(pid);
+    if (!p) return go("#/");
+    const rows = p.sheets.map((sh) => ({ sh, sm: sheetSummary(p, sh) }));
+    const blockers = [];
+    for (const { sh, sm } of rows) {
+      const name = shortName(sm.form) + (p.sheets.filter((x) => x.form_id === sh.form_id).length > 1 ? `（${sh.key}）` : "");
+      if (sm.usable !== "利用可") blockers.push(`${name}：${sm.usable}（${sm.reason}）`);
+      if (sm.ev.rule_issues.length) blockers.push(`${name}：連動ルール ${sm.ev.rule_issues.length} 件（${sm.ev.rule_issues[0].reason}）`);
+      if (sm.carried) blockers.push(`${name}：引き継ぎのまま未確認 ${sm.carried} 欄`);
+    }
+    const notCounted = rows.reduce((a, { sm }) => a + sm.ev.judgments["未入力"] + sm.ev.judgments["未確認"] + sm.ev.judgments["要確認"], 0);
+    const ack = h("input", { type: "checkbox", id: "ack" });
+    const doneBtn = h("button", { class: "btn primary", disabled: blockers.length ? true : null, onclick: async () => {
+      if (notCounted && !ack.checked) return alert("未入力・未確認・要確認の判定が合格に数えられないことを確認してください。");
+      p.status = "完了";
+      await S.put(p);
+      download(p);
+      toast("完了にしました。書き出したファイルから PDF を作ります。");
+      s5(pid);
+    } }, "完了にして書き出す");
+    $app.replaceChildren(header("共有・保存：" + p.name, `#/p/${pid}`), h("main", { class: "wrap" },
+      h("div", { class: "card-top" }, p.status === "完了" ? badge("完了（共有待ち）", "doc-done") : badge("入力中", "doc-work")),
+      h("h2", {}, "送るもの"),
+      h("p", {}, "送るのは「編集版」です。原本は読み取り専用の基準として別に保管され、このアプリでは書き換えません。"),
+      h("table", { class: "tbl" }, h("tr", {}, h("th", {}, "帳票"), h("th", {}, "状態"), h("th", {}, "判定")),
+        ...rows.map(({ sh, sm }) => h("tr", {}, h("td", {}, shortName(sm.form), h("div", { class: "small" }, `${sm.form.form_id} v${sm.form.version}`)),
+          h("td", {}, sm.usable, sm.todo.size ? `・残り ${sm.todo.size}` : ""),
+          h("td", { class: "small" }, Object.entries(sm.ev.judgments).filter(([, n]) => n).map(([k, n]) => `${k} ${n}`).join("・"))))),
+      blockers.length ? h("div", { class: "block" }, h("h3", {}, "完了にできない理由"), h("ul", {}, ...blockers.map((b) => h("li", {}, b)))) : null,
+      notCounted ? h("label", { class: "check" }, ack, ` 未入力・未確認・要確認の判定 ${notCounted} 件は合格に数えないことを確認した`) : null,
+      h("div", { class: "row" }, doneBtn, h("button", { class: "btn", onclick: () => download(p) }, "途中の状態を書き出す（バックアップ）")),
+      h("h2", {}, "PDF の作り方（いまの段階）"),
+      h("p", {}, "このアプリはまだ端末の中で PDF を作りません。書き出したファイル（パッケージ仕様）をリポジトリの直下に置き、次を実行すると、帳票定義から編集可能な PDF を作ります："),
+      h("pre", {}, "python3 tools/formkit/package.py <書き出したファイル>.json -o <物件>.pdf"),
+      h("p", { class: "small" }, "端末の中で PDF を作る方法は docs/app/README.md の未決事項に記載しています。")));
+  }
+
+  /** formkit の package.py が読めるパッケージ仕様として書き出す（値は確定済みのものだけ） */
+  function exportSpec(p) {
+    const seriesN = {};
+    return {
+      $comment: "yEgo アプリから書き出したパッケージ仕様。リポジトリの直下に置いて tools/formkit/package.py で PDF を作る",
+      package_id: p.id,
+      property: { name: p.name, address: p.address, status: p.status, exported: new Date().toISOString() },
+      sheets: p.sheets.map((sh) => {
+        const form = formById(sh.form_id);
+        if (sh.series) seriesN[sh.series] = (seriesN[sh.series] || 0) + 1;
+        return { key: sh.key, definition: form.definition_path, data: plainValues(p, sh.key), equipment: form.equipment || null,
+          series: sh.series, form_version: sh.version,
+          field_states: Object.fromEntries(Object.entries(sheetVals(p, sh.key)).map(([k, x]) => [k, x.state])) };
+      }),
+      links: [],
+      history: p.history,
+    };
+  }
+  function download(p) {
+    const blob = new Blob([JSON.stringify(exportSpec(p), null, 1)], { type: "application/json" });
+    const a = h("a", { href: URL.createObjectURL(blob), download: `yego-${p.name.replace(/[\\/:*?"<>|\s]+/g, "_")}-${new Date().toISOString().slice(0, 10)}.json` });
+    document.body.append(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+
+  // ------------------------------------------------------------ ルーター
+  async function route() {
+    const [path, query] = location.hash.replace(/^#/, "").split("?");
+    const parts = path.split("/").filter(Boolean);
+    const qs = new URLSearchParams(query || "");
+    window.scrollTo(0, 0);
+    if (parts[0] === "p" && parts[2] === "s" && parts[4] === "preview") return s4(parts[1], parts[3]);
+    if (parts[0] === "p" && parts[2] === "s") return s3(parts[1], parts[3], qs.get("f"));
+    if (parts[0] === "p" && parts[2] === "share") return s5(parts[1]);
+    if (parts[0] === "p") return s2(parts[1]);
+    return s1();
+  }
+
+  async function boot() {
+    await S.open();
+    try {
+      FORMS = await (await fetch("data/forms.json")).json();
+    } catch (e) {
+      $app.replaceChildren(h("main", { class: "wrap" }, h("h1", {}, "様式を読み込めません"), h("p", {}, String(e))));
+      return;
+    }
+    FONT = C.makeFont(FORMS.font);
+    window.addEventListener("hashchange", route);
+    route();
+    if ("serviceWorker" in navigator && location.protocol !== "file:") {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    }
+  }
+  window.YegoApp = { exportSpec, setValue, undo, sheetSummary };
+  boot();
+})();

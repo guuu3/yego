@@ -1,0 +1,245 @@
+/*
+ * yEgo アプリの判定ロジック（値を入れられるか・判定の集計・連動ルール）。
+ *
+ * 正本は tools/formkit/formkit.py（check_value / plan_field / evaluate_rules）。ここはその写しで、
+ * 一致は app/test/conformance.test.mjs が formkit の結果（app/test/vectors.json）と突き合わせて保証する。
+ * 規則を変えるときは formkit 側を直し、export_app.py で書き出し直してから、ここを合わせること。
+ * UI はこの結果と理由の文言を表示するだけで、別の計算を持たない（円卓 議題1 Q2 の合意）。
+ */
+(function (root) {
+  "use strict";
+
+  const DATE_LABELS = { 年: "year", 月: "month", 日: "day" };
+
+  function inRanges(cp, ranges) {
+    let lo = 0, hi = ranges.length - 1;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      const [a, b] = ranges[mid];
+      if (cp < a) hi = mid - 1;
+      else if (cp > b) lo = mid + 1;
+      else return true;
+    }
+    return false;
+  }
+
+  /** 字幅と字の有無（formkit の EmbeddedFont と同じ表。export_app.py が書き出す） */
+  function makeFont(table) {
+    return {
+      table,
+      has(ch) { return inRanges(ch.codePointAt(0), table.covered); },
+      adv(ch) {
+        const cp = ch.codePointAt(0);
+        if (!inRanges(cp, table.covered)) return 1000;
+        return inRanges(cp, table.half) ? 500 : 1000;
+      },
+      width(s, size) {
+        let w = 0;
+        for (const ch of s) w += this.adv(ch);
+        return (w * size) / 1000;
+      },
+    };
+  }
+
+  const chars = (s) => Array.from(s);
+  const fsize = (f) => f.font_size || 9;
+  const fpad = (f) => (f.padding === null || f.padding === undefined ? 1.5 : f.padding);
+  const fcap = (f) => {
+    const out = {};
+    for (const [k, v] of Object.entries(f.capacity || {})) if (v !== null && v !== undefined) out[k] = v;
+    return out;
+  };
+  const flead = (f) => f.lead || f.line_height || fsize(f) * 1.25;
+  /** formkit.is_multiline と同じ。max_lines があればそれ、無ければ値を書く範囲の高さで決める */
+  function isMultiline(f, rect) {
+    const ml = fcap(f).max_lines;
+    if (ml) return ml > 1;
+    const r = rect || f.rect;
+    return !!r && r[3] - r[1] >= fsize(f) + flead(f);
+  }
+
+  function circledNumber(v) {
+    if (typeof v !== "string" || chars(v).length !== 1) return null;
+    const o = v.codePointAt(0);
+    for (const [start, first, last] of [[0x2460, 1, 20], [0x3251, 21, 35], [0x32b1, 36, 50]]) {
+      if (o >= start && o <= start + last - first) return first + o - start;
+    }
+    return null;
+  }
+
+  /** 記号欄に記入された個数（不良個数など）。個数でなければ null */
+  function countValue(field, value) {
+    const ac = field.allowed_count;
+    if (!ac || value === null || value === undefined || value === "") return null;
+    let n;
+    if (ac.form === "circled") n = circledNumber(String(value));
+    else n = /^[0-9]+$/.test(String(value)) ? parseInt(value, 10) : null;
+    const min = ac.min === undefined ? 1 : ac.min, max = ac.max === undefined ? 9999 : ac.max;
+    if (n === null || !(min <= n && n <= max)) return null;
+    return n;
+  }
+  const isCount = (f, v) => countValue(f, v) !== null;
+
+  const issue = (kind, msg) => ({ kind, msg });
+
+  /** formkit.check_value と同じ。値が欄に収まらない・許されない理由（黙って縮小しない） */
+  function checkValue(font, field, value, rect, pad, sizeCheck = true) {
+    const out = [];
+    if (value === null || value === undefined || value === "") return out;
+    const t = field.input_type;
+    const allowed = field.allowed;
+    if ((field.allowed_pending || []).includes(value)) {
+      return [issue("判定保留", `判定保留: 表示値が暫定のため選べない（原本の書き方を確認）: ${value}`)];
+    }
+    if ((t === "記号" || t === "選択式") && allowed && allowed.length && !allowed.includes(value) && !isCount(field, value)) {
+      out.push(issue("許容値外", `選べる値ではありません（${allowed.join("・")}${field.allowed_count ? "、または個数" : ""}）`));
+    }
+    const cap = fcap(field);
+    const lines = String(value).split("\n");
+    if (cap.max_lines && lines.length > cap.max_lines) out.push(issue("行数超過", `行数が多すぎます（${lines.length} 行 ＞ ${cap.max_lines} 行）`));
+    if (lines.length > 1 && !isMultiline(field, rect)) out.push(issue("1行の欄に改行", "1行の欄です。改行を入れられません"));
+    if (cap.max_chars_per_line) {
+      const over = lines.map((l) => chars(l).length).filter((n) => n > cap.max_chars_per_line);
+      if (over.length) out.push(issue("1行の文字数超過", `1行の文字数が多すぎます（${Math.max(...over)} 字 ＞ ${cap.max_chars_per_line} 字）`));
+    }
+    const missing = [...new Set(chars(value).filter((c) => c !== "\n" && c !== "\r" && !font.has(c)))];
+    if (missing.length) out.push(issue("フォントに無い字", `使えない字があります：${missing.join(" ")}`));
+    const r = rect || field.rect;
+    if (r && t !== "記号" && sizeCheck) {
+      const size = fsize(field);
+      const avail = r[2] - r[0] - 2 * (pad === null || pad === undefined ? fpad(field) : pad);
+      const widest = Math.max(...lines.map((l) => font.width(l, size)));
+      const needH = flead(field) * (lines.length - 1) + size;
+      if (needH > r[3] - r[1] + 0.01) out.push(issue("欄の高さ超過", `欄の高さに入りません（${needH.toFixed(1)}pt ＞ ${(r[3] - r[1]).toFixed(1)}pt）`));
+      if (widest > avail + 0.01) out.push(issue("欄幅超過", `欄の幅に入りません（${widest.toFixed(1)}pt ＞ ${avail.toFixed(1)}pt）`));
+    }
+    return out;
+  }
+
+  function pyStrip(s, set) {
+    const a = chars(s);
+    let i = 0, j = a.length;
+    while (i < j && set.includes(a[i])) i++;
+    while (j > i && set.includes(a[j - 1])) j--;
+    return a.slice(i, j).join("");
+  }
+
+  /** formkit.split_parts と同じ。日付を部分に分ける */
+  function splitParts(value, parts) {
+    const bits = String(value).trim().split(/[年月日/／.．\-－\s]+/).filter((b) => b);
+    return bits.length === parts.length ? bits : null;
+  }
+
+  /** formkit._match_options と同じ。値（・区切りで複数可）を印字の語に対応付ける */
+  function matchOptions(tokens, value) {
+    const hit = [];
+    const vs = value.replace(/、/g, "・").split("・").filter((s) => s.trim());
+    for (let v of vs) {
+      v = pyStrip(v.trim(), ["（", "）", "(", ")"]);
+      const exact = tokens.filter((t) => t.text === v);
+      const pref = tokens.filter((t) => t.text.startsWith(v));
+      if (exact.length === 1) hit.push(exact[0]);
+      else if (!exact.length && pref.length === 1) hit.push(pref[0]);
+      else return null;
+    }
+    return hit.length ? hit : null;
+  }
+
+  /**
+   * formkit.plan_field と同じ。欄1つの値を描く単位と、入れられない理由にする。
+   * 戻り値: { issues: [{kind,msg,part?}], draws: [{part, rect, text, align, pad, baseline}], ellipses: [[cx,cy,rx,ry]] }
+   */
+  function planField(font, field, value) {
+    const lay = field.layout || { kind: "plain" };
+    const issues = [], draws = [];
+    let ellipses = [];
+    if (lay.kind === "options") {
+      if (value) {
+        issues.push(...checkValue(font, field, value, null, null, false));   // 印字に○を付けるので字の幅は確かめない
+        const hit = matchOptions(lay.tokens, value);
+        if (!hit && !issues.length) {
+          issues.push(issue("印字された選択肢に無い値", `印字された選択肢に無い値です（${lay.tokens.map((t) => t.text).join("・")}）`));
+        }
+        if (hit) ellipses = hit.flatMap((t) => t.ellipses);
+      }
+    } else if (lay.kind === "slots" && lay.slots[0].part) {
+      const parts = lay.slots.map((s) => s.part);
+      let pv = parts.map(() => "");
+      if (value) {
+        const sp = splitParts(value, parts);
+        if (!sp) issues.push(issue("日付を", `日付を ${parts.map((p) => ({ year: "年", month: "月", day: "日" })[p]).join("・")} に分けられません`));
+        else pv = sp;
+      }
+      lay.slots.forEach((s, i) => {
+        for (const x of checkValue(font, field, pv[i], s.rect, s.pad)) issues.push({ ...x, part: s.part });
+        draws.push({ part: s.part, rect: s.rect, text: pv[i], align: s.align, pad: s.pad, baseline: s.baseline });
+      });
+    } else if (lay.kind === "slots" || lay.kind === "below") {
+      const s = lay.kind === "slots" ? lay.slots[0] : null;
+      const r = s ? s.rect : lay.rect;
+      issues.push(...checkValue(font, field, value, r, s ? s.pad : null));
+      draws.push({ part: null, rect: r, text: value, align: s ? s.align : null, pad: s ? s.pad : null, baseline: s ? s.baseline : null });
+    } else {
+      issues.push(...checkValue(font, field, value));
+      draws.push({ part: null, rect: field.rect, text: value, align: null, pad: null, baseline: null });
+    }
+    if (issues.length) for (const d of draws) d.text = "";
+    return { issues, draws, ellipses: issues.length ? [] : ellipses };
+  }
+
+  const JUDGE_CLASS = { "○": "合格", "×": "不良", "／": "該当なし", "△": "要確認" };
+
+  /** formkit.evaluate_rules と同じ。連動ルールの評価と判定の集計（未確認・未入力・要確認は合格に数えない） */
+  function evaluateRules(form, values) {
+    const get = (k) => (values[k] === undefined || values[k] === null ? "" : String(values[k]));
+    const fields = Object.fromEntries(form.fields.map((f) => [f.id, f]));
+    const issues = [];
+    const unconfirmed = new Set();
+    for (const r of form.rules || []) {
+      const k = r.kind;
+      if (k === "required_if") {
+        const v = get(r.if.field);
+        const hit = (r.if.in || []).includes(v) || (r.if.count && isCount(fields[r.if.field], v));
+        if (hit && !get(r.then)) issues.push({ rule: r.id, field: r.then, reason: r.reason });
+      } else if (k === "unconfirmed_if") {
+        if (get(r.marker_field).includes(r.contains)) {
+          unconfirmed.add(r.field);
+          if (get(r.field)) issues.push({ rule: r.id, field: r.field, reason: r.conflict_reason || "未確認なのに判定が入っている" });
+        }
+      } else if (k === "sum_equals") {
+        const jv = get(r.field);
+        let total = 0;
+        for (const x of r.of) total += countValue(fields[x], get(x)) || 0;
+        const jn = countValue(fields[r.field], jv);
+        if ((jn !== null && jn !== total) || (jn === null && total > 0)) {
+          issues.push({ rule: r.id, field: r.field, reason: `${r.reason}（判定 ${jv || "空欄"}、種別の合計 ${total}）` });
+        }
+      } else {
+        issues.push({ rule: r.id, field: null, reason: `未知のルール種別 ${k}（評価できないため停止）` });
+      }
+    }
+    const counts = { 合格: 0, 不良: 0, 該当なし: 0, 要確認: 0, 未確認: 0, 未入力: 0 };
+    for (const f of form.fields) {
+      if (!f.judgment) continue;
+      const v = get(f.id);
+      if (unconfirmed.has(f.id) && !v) counts["未確認"] += 1;
+      else if (!v) counts["未入力"] += 1;
+      else if (isCount(f, v)) counts["不良"] += 1;
+      else counts[JUDGE_CLASS[v] || "要確認"] += 1;
+    }
+    return { rule_issues: issues, judgments: counts };
+  }
+
+  /** 円数字に直す（テンキーで打った本数 → ③）。50 を超えると null */
+  function toCircled(n) {
+    if (n >= 1 && n <= 20) return String.fromCodePoint(0x2460 + n - 1);
+    if (n >= 21 && n <= 35) return String.fromCodePoint(0x3251 + n - 21);
+    if (n >= 36 && n <= 50) return String.fromCodePoint(0x32b1 + n - 36);
+    return null;
+  }
+
+  const api = { makeFont, checkValue, planField, splitParts, matchOptions, evaluateRules, countValue, isCount,
+    circledNumber, toCircled, fsize, fpad, fcap, flead, isMultiline, DATE_LABELS, JUDGE_CLASS };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  root.YegoCore = api;
+})(typeof globalThis !== "undefined" ? globalThis : this);

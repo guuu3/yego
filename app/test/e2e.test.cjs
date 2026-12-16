@@ -1,0 +1,189 @@
+// 画面の通し試験（Playwright）。アプリを手元で配信し、スマホとタブレットの大きさで S1〜S5 をたどる。
+// 実行: node app/test/e2e.test.cjs   （スクリーンショットは SHOTS=<フォルダ> を渡したときだけ保存）
+const { chromium, devices } = require("playwright");
+const http = require("http");
+const fs = require("fs");
+const path = require("path");
+
+const ROOT = path.join(__dirname, "..");
+const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json",
+  ".svg": "image/svg+xml", ".webmanifest": "application/manifest+json" };
+const server = http.createServer((req, res) => {
+  let p = decodeURIComponent(req.url.split("?")[0]);
+  if (p.endsWith("/")) p += "index.html";
+  const f = path.join(ROOT, p);
+  if (!f.startsWith(ROOT) || !fs.existsSync(f) || f.includes(`${path.sep}test${path.sep}`)) { res.writeHead(404); return res.end(); }
+  res.writeHead(200, { "content-type": TYPES[path.extname(f)] || "application/octet-stream" });
+  fs.createReadStream(f).pipe(res);
+});
+
+const results = [];
+function check(name, ok, obs) { results.push({ name, ok: !!ok }); console.log(`[${ok ? "PASS" : "FAIL"}] ${name}${obs ? "：" + obs : ""}`); }
+const SHOTS = process.env.SHOTS;
+async function openField(page, base, pid, sheet, field, inner) {
+  // 直前の操作（確定後に次の欄へ進む）が終わってから開く。同じ URL への移動は画面を描き直さないため、帳票一覧を挟む
+  await page.waitForTimeout(150);
+  await page.goto(`${base}#/p/${pid}`);
+  await page.waitForSelector(".sheet");
+  await page.goto(`${base}#/p/${pid}/s/${sheet}?f=${field}`);
+  try {
+    await page.waitForSelector(`.editor[data-field="${field}"]${inner || ""}`, { timeout: 8000 });
+  } catch (e) {
+    const st = await page.evaluate(() => [location.hash, [...document.querySelectorAll(".editor")].map((x) => x.dataset.field), document.querySelector(".panel") && document.querySelector(".panel").textContent.slice(0, 80)]);
+    throw new Error(`欄 ${field} を開けない: ${JSON.stringify(st)}`);
+  }
+}
+async function shot(page, name) { if (SHOTS) await page.screenshot({ path: path.join(SHOTS, name + ".png") }); }
+
+async function run() {
+  await new Promise((r) => server.listen(0, r));
+  const base = `http://127.0.0.1:${server.address().port}/`;
+  const browser = await chromium.launch();
+  const errors = [];
+
+  // ---------------------------------------------------------------- スマホ
+  const ctx = await browser.newContext({ ...devices["iPhone 13"] });
+  const page = await ctx.newPage();
+  page.on("pageerror", (e) => errors.push(String(e)));
+  page.on("dialog", (d) => d.accept());
+  await page.goto(base);
+  await page.getByRole("button", { name: "＋ 新しい物件" }).click();
+  await page.getByLabel("物件名").fill("試験ビル（ダミー）");
+  await page.getByLabel("所在地").fill("架空県架空市1-2-3");
+  await page.locator("dialog label.check", { hasText: "消火器具" }).locator("input").check();
+  await shot(page, "s1-new");
+  await page.getByRole("button", { name: "作る" }).click();
+  await page.waitForSelector(".sheet");
+  const titles = await page.locator(".sheet .card-title").allTextContents();
+  check("S1→S2 物件を作ると共通様式＋消火器具の帳票が並ぶ", titles.length === 6 && titles.some((t) => t.includes("点検結果報告書（様式第1）")) && titles.some((t) => t.includes("消火器管理票（1/1）")), titles.join(" / "));
+  await shot(page, "s2");
+  const pid = (await page.evaluate(() => location.hash)).split("/")[2];
+
+  // S3：消火器具点検票（その１）の本体容器 種別A に不良 3 本（丸数字）、判定に 3
+  await openField(page, base, pid, "kokuji-01-1", "body_kind_A", "");
+  await page.getByLabel("本数").fill("3");
+  await page.getByRole("button", { name: "入れる" }).click();
+  await openField(page, base, pid, "kokuji-01-1", "body_judge", "");
+  let rule = await page.locator(".editor .rule").count();
+  check("S3 種別に ③ を入れ判定が空だと、判定欄に連動ルールの理由が出る", rule === 1, await page.locator(".editor .rule").allTextContents().then((x) => x.join()));
+  await page.getByRole("button", { name: "○" }).click();
+  await openField(page, base, pid, "kokuji-01-1", "body_judge", "");
+  const r2 = await page.locator(".editor .rule").allTextContents();
+  check("S3 種別 ③ のまま判定 ○ は止まる（合格に数えない）", r2.some((t) => t.includes("種別の合計 3")), r2.join());
+  await page.getByLabel("本数").fill("3");
+  await page.getByRole("button", { name: "入れる" }).click();
+  await openField(page, base, pid, "kokuji-01-1", "body_judge", "");
+  check("S3 判定 3（種別の合計と一致）で理由が消える", (await page.locator(".editor .rule").count()) === 0);
+  await shot(page, "s3-phone");
+
+  // 日付（年・月・日の印字の間）
+  await openField(page, base, pid, "kokuji-01-1", "inspect_from", " .date");
+  await page.getByLabel("年", { exact: true }).fill("2026");
+  await page.getByLabel("月", { exact: true }).fill("11");
+  await page.getByLabel("日", { exact: true }).fill("13");
+  await page.getByRole("button", { name: "確定" }).click();
+  const stored = await page.evaluate(async (pid) => (await YegoStore.get(pid)).values["kokuji-01-1"], pid);
+  check("S3 日付は部分ごとに入れ、値は「2026年11月13日」で保存", stored.inspect_from && stored.inspect_from.v === "2026年11月13日" && stored.inspect_from.state === "入力済み",
+    JSON.stringify(stored.inspect_from));
+  const svgText = await page.locator(".stage svg .value text").allTextContents();
+  check("S3 日付は年・月・日の3か所に描かれる", ["2026", "11", "13"].every((x) => svgText.includes(x)), svgText.join(","));
+
+  // 入りきらない値は入れない（黙って縮小しない）
+  await openField(page, base, pid, "kokuji-01-1", "company_tel", " input.inp");
+  await page.locator(".editor input.inp").fill("0".repeat(40));
+  const over = await page.locator(".editor .issues li").allTextContents();
+  await page.getByRole("button", { name: "確定" }).click();
+  const st2 = await page.evaluate(async (pid) => (await YegoStore.get(pid)).values["kokuji-01-1"].company_tel || null, pid);
+  check("S3 入りきらない値はその場で知らせ、保存しない", over.some((t) => t.includes("欄の幅に入りません")) && st2 === null, over.join());
+
+  // 元に戻す
+  const before = await page.evaluate(async (pid) => (await YegoStore.get(pid)).history.length, pid);
+  await page.getByRole("button", { name: "元に戻す" }).click();
+  await page.waitForTimeout(200);
+  const after = await page.evaluate(async (pid) => { const p = await YegoStore.get(pid); return [p.history.length, p.values["kokuji-01-1"].inspect_from || null]; }, pid);
+  check("S3 元に戻すで直前の入力（日付）が戻る", after[0] === before - 1 && after[1] === null, JSON.stringify(after));
+
+  // S2 の引き継ぎ（様式第1 の設備リスト）
+  await openField(page, base, pid, "bekki-1", "equipment_rows", "");
+  const stBadge = await page.locator(".editor .state").textContent();
+  check("S3 設備リストは物件の設備から「引き継ぎ」で入る", stBadge === "引き継ぎ", stBadge);
+  await shot(page, "s3-bekki1-phone");
+
+  // S5：引き継ぎ未確認が残ると完了にできない → 確認すると進める
+  await page.goto(`${base}#/p/${pid}/share`);
+  await page.waitForSelector(".tbl");
+  const blocked = await page.getByRole("button", { name: "完了にして書き出す" }).isDisabled();
+  const why = await page.locator(".block li").allTextContents();
+  check("S5 引き継ぎのまま未確認が残ると完了にできない", blocked && why.some((t) => t.includes("引き継ぎのまま未確認")), why.join(" / "));
+  await shot(page, "s5");
+  check("S5 判定に不良個数があり不良内容が空だと、連動ルールで止まる", why.some((t) => t.includes("不良内容が必須")), "");
+  await openField(page, base, pid, "kokuji-01-1", "body_defect", " input.inp");
+  await page.locator(".editor input.inp").fill("変形（ダミー）");
+  await page.getByRole("button", { name: "確定" }).click();
+  for (const id of ["equipment_rows", "site_name", "site_address"]) {
+    await openField(page, base, pid, "bekki-1", id, "");
+    await page.getByRole("button", { name: "このままでよい（確認）" }).click();
+  }
+  await page.goto(`${base}#/p/${pid}/share`);
+  await page.waitForSelector(".tbl");
+  check("S5 確認すると完了にできる（未入力の判定は合格に数えない確認つき）", !(await page.getByRole("button", { name: "完了にして書き出す" }).isDisabled())
+    && (await page.locator("#ack").count()) === 1);
+  const spec = await page.evaluate(async (pid) => YegoApp.exportSpec(await YegoStore.get(pid)), pid);
+  const k1 = spec.sheets.find((s) => s.key === "kokuji-01-1");
+  check("S5 書き出しは package.py の形（定義のパス・値・状態）", k1 && k1.definition.endsWith("KOKUJI-01-1.v0.3.json") && k1.data.body_kind_A === "③" && k1.data.body_judge === "3"
+    && spec.sheets.find((s) => s.key === "bekki-1").field_states.equipment_rows === "確認済み", JSON.stringify(k1 && k1.data));
+  fs.writeFileSync(path.join(require("os").tmpdir(), "yego-e2e-spec.json"), JSON.stringify(spec));
+
+  // S4 プレビュー
+  await page.goto(`${base}#/p/${pid}/s/kokuji-01-1/preview`);
+  await page.waitForSelector(".preview svg");
+  const ell = await page.locator(".preview svg ellipse").count();
+  check("S4 プレビューが描ける", (await page.locator(".preview svg .fixed text").count()) > 100, `固定文字 ${await page.locator(".preview svg .fixed text").count()}・○ ${ell}`);
+  await shot(page, "s4");
+
+  // オフライン：Service Worker が様式とアプリを持ち、圏外で開き直せる
+  await page.goto(base);
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.reload();
+  await page.waitForSelector(".card");
+  await ctx.setOffline(true);
+  await page.reload();
+  await page.waitForSelector(".card", { timeout: 5000 }).catch(() => {});
+  const offlineCards = await page.locator(".card").count();
+  check("オフラインで開き直しても物件と様式が出る", offlineCards === 1, `物件 ${offlineCards}`);
+  await page.goto(`${base}#/p/${pid}/s/kokuji-01-1?f=body_judge`);
+  await page.waitForSelector(".stage svg", { timeout: 5000 }).catch(() => {});
+  check("オフラインで点検入力の画面が開く", (await page.locator(".stage svg .fixed text").count()) > 100);
+  await ctx.setOffline(false);
+  await ctx.close();
+
+  // ---------------------------------------------------------------- タブレット（横・2ペイン）
+  const tctx = await browser.newContext({ ...devices["iPad (gen 7) landscape"] });
+  const tp = await tctx.newPage();
+  tp.on("pageerror", (e) => errors.push(String(e)));
+  await tp.goto(base);
+  await tp.evaluate(async () => {
+    await YegoStore.open();
+    await YegoStore.put({ id: "ptab", name: "タブレット試験（ダミー）", address: "", created: "", status: "入力中",
+      sheets: [{ key: "bekki-2", form_id: "BEKKI-2", version: "0.2", series: null }], values: {}, history: [] });
+  });
+  await tp.goto(`${base}#/p/ptab/s/bekki-2?f=row1_judge`);
+  await tp.waitForSelector(".editor");
+  await tp.getByRole("button", { name: "不良", exact: true }).click();
+  await tp.waitForTimeout(200);
+  const ellT = await tp.locator(".stage svg .value ellipse").count();
+  const box = await tp.locator(".panel").boundingBox();
+  const left = await tp.locator(".left").boundingBox();
+  check("タブレット：帳票と入力が横に並ぶ（2ペイン）", box && left && box.x > left.x + left.width - 2, JSON.stringify([left, box]));
+  check("タブレット：印字の「良・不良」に○が付く", ellT === 1, `○ ${ellT}`);
+  await shot(tp, "s3-tablet");
+  await tctx.close();
+
+  check("画面のエラーなし", errors.length === 0, errors.slice(0, 3).join(" | "));
+  await browser.close();
+  server.close();
+  const fail = results.filter((r) => !r.ok).length;
+  console.log(`\n${results.length - fail}/${results.length} PASS`);
+  process.exit(fail ? 1 : 0);
+}
+run().catch((e) => { console.error(e); server.close(); process.exit(1); });

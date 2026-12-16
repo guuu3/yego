@@ -1,0 +1,11 @@
+{
+ "name": "yEgo 点検入力",
+ "short_name": "yEgo",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f5f6f8",
+ "theme_color": "#1f4e8c",
+ "lang": "ja",
+ "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]
+}

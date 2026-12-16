@@ -18,6 +18,7 @@ import csv
 import json
 import math
 import os
+import re
 import statistics
 import sys
 from dataclasses import dataclass, asdict
@@ -176,7 +177,8 @@ def count_value(field: dict, value: str) -> int | None:
     if ac.get("form") == "circled":
         n = circled_number(str(value))
     else:
-        n = int(value) if str(value).isdigit() else None
+        # isdigit() は ③ なども真になるので半角数字だけを数として読む（③ を判定欄に入れると例外になっていた）
+        n = int(value) if re.fullmatch(r"[0-9]+", str(value)) else None
     if n is None or not (ac.get("min", 1) <= n <= ac.get("max", 9999)):
         return None
     return n
@@ -259,12 +261,13 @@ def flead(f: dict) -> float:
     return f.get("line_height") or fsize(f) * 1.25
 
 
-def is_multiline(f: dict) -> bool:
-    """max_lines があればそれに従う。無ければ欄の高さで決める（2行が入る高さなら複数行の欄）"""
+def is_multiline(f: dict, rect: list | None = None) -> bool:
+    """max_lines があればそれに従う。無ければ値を書く範囲の高さで決める（2行が入る高さなら複数行の欄）。
+    rect: 値を書く範囲（欄内の見出しの下など）。省略時は欄の矩形"""
     ml = fcap(f).get("max_lines")
     if ml:
         return ml > 1
-    r = f.get("rect")
+    r = rect or f.get("rect")
     return bool(r) and (r[3] - r[1]) >= fsize(f) + flead(f)
 
 
@@ -411,7 +414,8 @@ def split_parts(value, parts: list[str]) -> list[str] | None:
     return bits if len(bits) == len(parts) else None
 
 
-def check_value(field: dict, value: str, ef=None, rect: list | None = None, pad: float | None = None) -> list[str]:
+def check_value(field: dict, value: str, ef=None, rect: list | None = None, pad: float | None = None,
+                size_check: bool = True) -> list[str]:
     """値が欄の容量・許容値に収まるか。収まらない場合は理由を返す（黙って縮小しない）。
     rect: 実際に値を描く範囲（欄内ラベルを避けた範囲）。省略時は欄の矩形。"""
     issues = []
@@ -428,7 +432,7 @@ def check_value(field: dict, value: str, ef=None, rect: list | None = None, pad:
     lines = str(value).split("\n")
     if cap.get("max_lines") and len(lines) > cap["max_lines"]:
         issues.append(f"行数超過: {len(lines)} > {cap['max_lines']}")
-    if len(lines) > 1 and not is_multiline(field):
+    if len(lines) > 1 and not is_multiline(field, rect):
         issues.append(f"1行の欄に改行を含む値（{len(lines)}行）")
     if cap.get("max_chars_per_line"):
         over = [len(l) for l in lines if len(l) > cap["max_chars_per_line"]]
@@ -438,7 +442,7 @@ def check_value(field: dict, value: str, ef=None, rect: list | None = None, pad:
         issues.append(f"フォントに無い字: {sorted(set(c for c in value if c in ef.missing))}")
     # 実寸でも確かめる（欄幅 − 余白 にフォントサイズで収まるか）
     r = rect or field.get("rect")
-    if r and t != "記号":
+    if r and t != "記号" and size_check:
         size = fsize(field)
         avail = r[2] - r[0] - 2 * (fpad(field) if pad is None else pad)
         widest = max((ef.width(l, size) if ef else pdfmetrics.stringWidth(l, FIELD_FONT, size)) for l in lines)
@@ -597,7 +601,7 @@ def _appearance(writer: PdfWriter, field: dict, value: str, ef: "EmbeddedFont", 
     lines = value.split("\n") if value else []
     lead = flead(field)
     # 複数行の欄は上詰め（中央寄せだと大きな欄で値が浮く）。valign で明示もできる
-    valign = field.get("valign") or ("top" if is_multiline(field) else "middle")
+    valign = field.get("valign") or ("top" if is_multiline(field, rect) else "middle")
     align = align or field.get("align") or ("center" if field["input_type"] == "記号" else "left")
     block = lead * (len(lines) - 1) + size
     for i, line in enumerate(lines):
@@ -627,6 +631,42 @@ def _appearance(writer: PdfWriter, field: dict, value: str, ef: "EmbeddedFont", 
         NameObject("/Resources"): DictionaryObject({NameObject("/Font"): DictionaryObject({NameObject("/FE"): ef.ref})}),
     })
     return writer._add_object(st)
+
+
+def plan_field(f: dict, lay: dict, value: str, raw_value, ef, name: str) -> tuple[list, list]:
+    """欄1つの値を、描く単位（specs）と入れられない理由（issues）にする。generate とアプリ向けの試験ベクトルで共用。
+    specs: [(欄名, 矩形, 値, 揃え, ○, スロット)]。issues があれば呼び出し側は値を入れない"""
+    # 描くもの: (欄名, 矩形, 値, 揃え, ○, スロット)
+    specs, issues = [], []
+    if lay["kind"] == "options":
+        hit = None
+        if value:
+            issues = check_value(f, value, ef, size_check=False)   # 印字に○を付けるので、字の幅は確かめない
+            hit = _match_options(lay["tokens"], value)
+            if hit is None and not issues:
+                issues.append(f"印字された選択肢に無い値: {value!r}（印字: {[t['text'] for t in lay['tokens']]}）")
+        specs.append((name, f["rect"], value, None, option_ellipses(hit) if hit else None, None))
+    elif lay["kind"] == "slots" and lay["slots"][0]["part"]:
+        parts = [s["part"] for s in lay["slots"]]
+        pv = [""] * len(parts)
+        if value:
+            pv = split_parts(raw_value, parts)
+            if pv is None:
+                issues.append(f"日付を {parts} に分けられない: {value!r}")
+                pv = [""] * len(parts)
+        for s, v in zip(lay["slots"], pv):
+            issues += [f"{s['part']}: {i}" for i in check_value(f, v, ef, rect=s["rect"], pad=s["pad"])]
+            specs.append((f"{name}.{s['part']}", s["rect"], v, s["align"], None, s))
+    elif lay["kind"] in ("slots", "below"):
+        r = lay["slots"][0]["rect"] if lay["kind"] == "slots" else lay["rect"]
+        al = lay["slots"][0]["align"] if lay["kind"] == "slots" else None
+        sp = lay["slots"][0] if lay["kind"] == "slots" else None
+        issues = check_value(f, value, ef, rect=r, pad=sp and sp["pad"])
+        specs.append((name, r, value, al, None, sp))
+    else:
+        issues = check_value(f, value, ef)
+        specs.append((name, f["rect"], value, None, None, None))
+    return specs, issues
 
 
 def _cid_font(writer: PdfWriter):
@@ -685,8 +725,8 @@ def generate(defn: dict, data: dict, out_path: str, ttf: str = DEFAULT_TTF, log:
         flags = 0
         if f.get("lock"):
             flags |= 1  # ReadOnly は定義で lock: true を明示した欄だけ（要件：各欄が編集可能。2026-11-13 通し確認）
-        if is_multiline(f):
-            flags |= 1 << 12  # Multiline
+        if is_multiline(f, rect):
+            flags |= 1 << 12  # Multiline（値を書く範囲の高さで決める）
         widget = DictionaryObject({
             NameObject("/Type"): NameObject("/Annot"), NameObject("/Subtype"): NameObject("/Widget"),
             NameObject("/T"): TextStringObject(name), NameObject("/TU"): TextStringObject(f.get("label", "")),
@@ -729,36 +769,7 @@ def generate(defn: dict, data: dict, out_path: str, ttf: str = DEFAULT_TTF, log:
         report["layouts"][f["id"]] = lay["kind"]
         if lay.get("warning"):
             report["layout_warnings"].append({"id": f["id"], "warning": lay["warning"]})
-        # 描くもの: (欄名, 矩形, 値, 揃え, ○, スロット)
-        specs, issues = [], []
-        if lay["kind"] == "options":
-            hit = None
-            if value:
-                issues = [i for i in check_value(f, value, ef, rect=[0, 0, 1e6, 1e6])]
-                hit = _match_options(lay["tokens"], value)
-                if hit is None and not issues:
-                    issues.append(f"印字された選択肢に無い値: {value!r}（印字: {[t['text'] for t in lay['tokens']]}）")
-            specs.append((name, f["rect"], value, None, option_ellipses(hit) if hit else None, None))
-        elif lay["kind"] == "slots" and lay["slots"][0]["part"]:
-            parts = [s["part"] for s in lay["slots"]]
-            pv = [""] * len(parts)
-            if value:
-                pv = split_parts(raw[f["id"]], parts)
-                if pv is None:
-                    issues.append(f"日付を {parts} に分けられない: {value!r}")
-                    pv = [""] * len(parts)
-            for s, v in zip(lay["slots"], pv):
-                issues += [f"{s['part']}: {i}" for i in check_value(f, v, ef, rect=s["rect"], pad=s["pad"])]
-                specs.append((f"{name}.{s['part']}", s["rect"], v, s["align"], None, s))
-        elif lay["kind"] in ("slots", "below"):
-            r = lay["slots"][0]["rect"] if lay["kind"] == "slots" else lay["rect"]
-            al = lay["slots"][0]["align"] if lay["kind"] == "slots" else None
-            sp = lay["slots"][0] if lay["kind"] == "slots" else None
-            issues = check_value(f, value, ef, rect=r, pad=sp and sp["pad"])
-            specs.append((name, r, value, al, None, sp))
-        else:
-            issues = check_value(f, value, ef)
-            specs.append((name, f["rect"], value, None, None, None))
+        specs, issues = plan_field(f, lay, value, raw[f["id"]], ef, name)
         if issues and issues[0].startswith("判定保留"):
             report["holds"].append({"id": f["id"], "reason": issues[0]})
         elif issues:
