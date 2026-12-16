@@ -70,6 +70,10 @@ X1 記号を図形で描く（確定の symbol_marks）,○ は円（曲線、�
 X2 形が暫定,図形にせず文字で描く（測っていない形で描かない）,Tj 1 drawn 0,PASS
 X3 原本の円・斜線を測って形の案を出す,大きさ・線幅を測り直せる（案は暫定）,"{'○': {'kind': 'circle', 'size': 0.7, 'line_width': 0.5}, '／': {'kind': 'slash', 'inset': 0.1, 'line_width': 0.5}} 暫定",PASS
 X4 形の指定の誤り,validate_definition が止める,"['symbol_marks ○: line_width が数でない', 'symbol_marks ○: size は欄の短い辺に対する割合（0〜1.2）']",PASS
+Y1 名簿（Shift_JIS の CSV）から台帳,対応表の列だけ読み、退職は active: false、資格は入れ子、使わない列は記録,"[{'id': 'E01', 'name': '架空 一郎', 'active': True, 'qualifications': {'g_k1': {'issue_no': '00123', 'class': '甲'}}}, {'id': 'E02', 'name': '架空 二郎', 'active': False}] unused ['メモ'] errors []",PASS
+Y2 対応表の列が名簿に無い,止めて台帳を書き出さない（一部だけの台帳を作らない）,rc 1 書き出し False,PASS
+Y3 出力先がリポジトリの中,個人情報なので書き出さずに止める,rc 2 書き出し False,PASS
+Y4 同姓同名・知らない項目,台帳の確かめで止める,"['氏名の重複: 架空 一郎（氏名で選ぶため、同姓同名は区別の書き方を決める必要がある）'] ['対応表の列「x」: 知らない台帳の項目 qualifications.g_k9.issue_no', '対応表: 氏名（name）の列が無い']",PASS
 W1 要約と明細から表を作る,1行ずつ数が入り、合否の語を付けない,"[('base', 18, 66), ('bad', 19, 66)]",PASS
 W2 明細と要約が合わない,合わないことを表に出す（明細を黙って使わない）,"['対応した罫線：要約 19・明細 18', '文字 x の最大：要約 0.5pt・明細 0.0pt']",PASS
 E1 全欄が編集可能,読み取り専用 0（全型）。lock: true を明示した欄だけ読み取り専用,"[('BEKKI-1', 0), ('BEKKI-2', 0), ('BEKKI-3', 0), ('JIHOKAI-BESSHI', 0), ('KOKUJI-01-1', 0), ('KOKUJI-01-2', 0), ('KOKUJI-11-1', 0), ('KOKUJI-11-2', 0), ('KOKUJI-11-3', 0), ('SHOKAKI-KANRI', 0)] lock→1",PASS

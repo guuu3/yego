@@ -9,6 +9,7 @@ import copy
 import csv
 import json
 import os
+import shutil
 
 from pypdf import PdfReader
 
@@ -504,10 +505,39 @@ def run_layout(outdir: str, rows: list):
     errs = fk.validate_definition(dm3)
     _run_case("X4 形の指定の誤り", "validate_definition が止める", f"{errs}", any("size" in e for e in errs) and any("line_width" in e for e in errs), rows)
 
+    # Y1〜Y4: 名簿（CSV）から点検者台帳を作る（ledger_import.py）。架空の名簿
+    import ledger_import as li
+    import tempfile as _tf
+    ydir = _tf.mkdtemp(prefix="yego-ledger-")   # リポジトリの外（台帳の出力先の制限に合わせる）
+    roster = "社員番号,氏名,在籍,甲1 番号,甲1 別,メモ\nE01,架空 一郎,在籍,00123,甲,x\nE02,架空 二郎,退職,,,\n,,,,,\n"
+    open(os.path.join(ydir, "r.csv"), "wb").write(roster.encode("cp932"))
+    ymap = {"company": {"name": "架空防災"}, "columns": {"社員番号": "id", "氏名": "name", "在籍": "active",
+            "甲1 番号": "qualifications.g_k1.issue_no", "甲1 別": "qualifications.g_k1.class"}}
+    led, rep = li.convert(li.read_rows(os.path.join(ydir, "r.csv")), ymap)
+    pp = {x["name"]: x for x in led["inspectors"]}
+    _run_case("Y1 名簿（Shift_JIS の CSV）から台帳", "対応表の列だけ読み、退職は active: false、資格は入れ子、使わない列は記録",
+              f"{led['inspectors']} unused {rep['unused_columns']} errors {rep['errors']}",
+              not rep["errors"] and pp["架空 一郎"]["qualifications"]["g_k1"] == {"issue_no": "00123", "class": "甲"}
+              and pp["架空 二郎"]["active"] is False and pp["架空 一郎"]["id"] == "E01" and rep["unused_columns"] == ["メモ"], rows)
+    bad = dict(ymap, columns=dict(ymap["columns"], **{"乙6 番号": "qualifications.g_o6.issue_no"}))
+    json.dump(bad, open(os.path.join(ydir, "bad.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    rc = li.main([os.path.join(ydir, "r.csv"), "--map", os.path.join(ydir, "bad.json"), "-o", os.path.join(ydir, "out.json")])
+    _run_case("Y2 対応表の列が名簿に無い", "止めて台帳を書き出さない（一部だけの台帳を作らない）", f"rc {rc} 書き出し {os.path.exists(os.path.join(ydir, 'out.json'))}",
+              rc == 1 and not os.path.exists(os.path.join(ydir, "out.json")), rows)
+    json.dump(ymap, open(os.path.join(ydir, "m.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    rc = li.main([os.path.join(ydir, "r.csv"), "--map", os.path.join(ydir, "m.json"), "-o", os.path.join(REPO, "docs", "inspectors.json")])
+    _run_case("Y3 出力先がリポジトリの中", "個人情報なので書き出さずに止める", f"rc {rc} 書き出し {os.path.exists(os.path.join(REPO, 'docs', 'inspectors.json'))}",
+              rc == 2 and not os.path.exists(os.path.join(REPO, "docs", "inspectors.json")), rows)
+    dup = "氏名\n架空 一郎\n架空 一郎\n"
+    open(os.path.join(ydir, "d.csv"), "w", encoding="utf-8").write(dup)
+    led, rep = li.convert(li.read_rows(os.path.join(ydir, "d.csv")), {"columns": {"氏名": "name"}})
+    _run_case("Y4 同姓同名・知らない項目", "台帳の確かめで止める", f"{rep['errors']} {li.check_map({'columns': {'x': 'qualifications.g_k9.issue_no'}})}",
+              any("氏名の重複" in e for e in rep["errors"]) and li.check_map({"columns": {"x": "qualifications.g_k9.issue_no"}}), rows)
+    shutil.rmtree(ydir)
+
     # W1〜W2: measure の要約を人が読める表にまとめる（バトン 3(d)）
     import measure_report as mr
     rdir = os.path.join(outdir, "r-tmp"); os.makedirs(rdir, exist_ok=True)
-    import shutil
     shutil.copy(p("baseline-measure.csv"), os.path.join(rdir, "base.csv"))
     sm = json.load(open(p("baseline-summary.json"), encoding="utf-8"))["measure"]
     json.dump(sm, open(os.path.join(rdir, "base-summary.json"), "w", encoding="utf-8"))

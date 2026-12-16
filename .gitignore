@@ -2,3 +2,8 @@ __pycache__/
 *.pyc
 *.static.pdf
 app/test/vectors.json
+# 点検者台帳・名簿は個人情報（リポジトリに入れない。架空のダミーは forms/data/test/INSPECTORS.dummy.json）
+*.xlsx
+*.xlsm
+**/inspectors*.json
+**/名簿*
