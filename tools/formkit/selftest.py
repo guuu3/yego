@@ -163,7 +163,14 @@ def run_package(outdir: str, rows: list):
     _run_case("P10 リンク元の欄が座標未確定", "リンクを作らず未解決として記録", f"{rr['links'][0]['status']}", rr["links"][0]["status"].startswith("未解決"), rows)
     sp = copy.deepcopy(spec); sp["links"] = [{"from": "cover", "field": "remarks", "to_equipment": "消火器具"}]
     rr = pk.assemble(sp, p("p11.pdf"), base)
-    _run_case("P11 編集できる欄にリンク", "作成するが注意を記録（欄の編集を優先）", f"{rr['links'][0]['status']}", "注意" in rr["links"][0]["status"], rows)
+    l11 = rr["links"][0]
+    rr11 = PdfReader(p("p11.pdf")); an = [a.get_object() for a in rr11.pages[0]["/Annots"]]
+    fr = next([float(v) for v in a["/Rect"]] for a in an if a.get("/T") == "cover.remarks")
+    lk11 = l11.get("rect") or [0, 0, 0, 0]
+    _run_case("P11 編集できる欄にリンク", "リンクは最前面・文字本体だけ（欄の空白部分で編集できる）・編集可能を記録",
+              f"{l11.get('status')} editable {l11.get('field_editable')} 最前面 {an[-1].get('/Subtype')} 欄幅 {fr[2]-fr[0]:.0f} リンク幅 {lk11[2]-lk11[0]:.0f}",
+              l11.get("status") == "作成" and l11.get("field_editable") and an[-1].get("/Subtype") == "/Link"
+              and (lk11[2] - lk11[0]) < (fr[2] - fr[0]) - 20, rows)
 
 
 def latest_definitions(include_test: bool = False) -> dict:
@@ -244,6 +251,125 @@ def run_rules(outdir: str, rows: list, d2: dict, data: dict):
         res.append((fid, rr["fields_created"], len(dd["fields"]), len(rr["fields_skipped"])))
     _run_case("C1 確定済みの全型で全欄がフィールドになる", "作られなかった欄 0（全型）", f"{res}",
               res and all(c == t and sk_n == 0 for _, c, t, sk_n in res), rows)
+
+
+def _ap_ops(widget) -> str:
+    return widget["/AP"]["/N"].get_object().get_data().decode("latin-1")
+
+
+def run_layout(outdir: str, rows: list):
+    """バトン 1(a)：実データ対応（複数行・欄内ラベル・字の大きさ・編集可否・null の既定値）"""
+    p = lambda n: os.path.join(outdir, n)
+    lat = latest_definitions()
+    widgets = lambda path: {str(a.get_object()["/T"]): a.get_object() for a in PdfReader(path).pages[0]["/Annots"]
+                            if a.get_object().get("/Subtype") == "/Widget"}
+
+    # M1: 複数行の値（設備リスト）が落ちない。改行は「フォントに無い字」ではない
+    b1 = fk.load(lat["BEKKI-1"])
+    val = "消火器具\n自動火災報知設備\n誘導灯及び誘導標識"
+    r = fk.generate(b1, {"equipment_rows": val}, p("m1.pdf"))
+    w = widgets(p("m1.pdf"))["equipment_rows"]
+    _run_case("M1 複数行の値（設備リスト3行）", "値が入り、3行とも描かれる・value_issues なし",
+              f"V={str(w.get('/V'))!r} Tj {_ap_ops(w).count(' Tj')} issues {r['value_issues']} missing {r['appearance_font']['missing_glyphs']}",
+              str(w.get("/V")) == val and _ap_ops(w).count(" Tj") == 3 and not r["value_issues"], rows)
+    # M2: 行間は定義の line_height（BEKKI-1 v0.5 は 11pt）
+    ys = [float(l.split()[1]) for l in _ap_ops(w).split("\n") if l.endswith(" Td")]
+    _run_case("M2 設備リストの行間（line_height）", "行送り 11.0pt（原本の実測 ≒11pt）", f"y {ys}",
+              len(ys) == 3 and all(abs((a - b) - 11.0) < 0.01 for a, b in zip(ys, ys[1:])), rows)
+    # M3: 1行の欄に改行を含む値は記録して入れない（黙って1行にしない）
+    r = fk.generate(b1, {"site_name": "A\nB"} if any(f["id"] == "site_name" for f in b1["fields"]) else {"usage": "A\nB"}, p("m3.pdf"))
+    _run_case("M3 1行の欄に改行", "値を入れず理由を記録", f"{r['value_issues']}", any("改行" in i for v in r["value_issues"] for i in v["issues"]), rows)
+    # M4: 複数行の欄は上詰め（valign 既定）
+    t = fk.load(DUMMY_DEF)
+    f = next(x for x in t["fields"] if x["id"] == "remarks")
+    fk.generate(t, {"remarks": "一行目\n二行目"}, p("m4.pdf"))
+    w = widgets(p("m4.pdf"))["remarks"]
+    h = f["rect"][3] - f["rect"][1]
+    y0 = float([l for l in _ap_ops(w).split("\n") if l.endswith(" Td")][0].split()[1])
+    _run_case("M4 複数行の欄は上詰め", "1行目が欄の上端付近（中央寄せでない）", f"欄高 {h:.1f} 1行目の基準線 {y0:.1f}",
+              is_top := (h - y0) < fk.fsize(f) * 1.5, rows)
+
+    # N1: 定義のキーが null（capacity の各値・padding・font_size）でも落ちない
+    d = copy.deepcopy(t)
+    for x in d["fields"]:
+        x["capacity"] = {"max_lines": None, "max_chars_per_line": None}
+        x["padding"] = None
+        x["font_size"] = None
+    try:
+        r = fk.generate(d, fk.load(DUMMY_DATA), p("n1.pdf")); obs, ok = f"created {r['fields_created']}", r["fields_created"] == len(d["fields"])
+    except Exception as e:  # noqa: BLE001
+        obs, ok = f"{type(e).__name__}: {e}", False
+    _run_case("N1 capacity・padding・font_size が null", "TypeError にならず全欄を作る（既定値を使う）", obs, ok, rows)
+
+    # L1: 点検年月日（年・月・日の印字の間に値）
+    k1 = fk.load(lat["KOKUJI-01-1"])
+    r = fk.generate(k1, {"inspect_from": "2026年11月13日", "company_name": "架空防災株式会社"}, p("l1.pdf"))
+    ws = widgets(p("l1.pdf"))
+    labels = {c["t"]: c["x"] for c in fk.chars_in_rect(k1, next(x for x in k1["fields"] if x["id"] == "inspect_from"))}
+    parts = {n: ([float(v) for v in ws[n]["/Rect"]], str(ws[n]["/V"])) for n in ws if n.startswith("inspect_from.")}
+    ok = set(parts) == {"inspect_from.year", "inspect_from.month", "inspect_from.day"} \
+        and [parts[f"inspect_from.{k}"][1] for k in ("year", "month", "day")] == ["2026", "11", "13"] \
+        and all(parts[f"inspect_from.{k}"][0][2] <= labels[c] for k, c in (("year", "年"), ("month", "月"), ("day", "日")))
+    _run_case("L1 点検年月日（年・月・日の印字の間）", "年・月・日の3欄に分かれ、各欄はラベルの手前で終わる",
+              f"{ {k: (v[1], round(v[0][0], 1), round(v[0][2], 1)) for k, v in parts.items()} } labels {labels}", ok, rows)
+    # L2: 2段構造（上段に印字の見出し、下段に値）
+    wr = [float(v) for v in ws["company_name"]["/Rect"]]
+    lab = fk.chars_in_rect(k1, next(x for x in k1["fields"] if x["id"] == "company_name"))
+    _run_case("L2 2段構造の欄（社名）", "値の欄は見出しの下（見出しと重ならない）", f"欄 {wr} 見出しの基準線 {lab[0]['y']}",
+              wr[3] <= min(c["y"] for c in lab) and str(ws["company_name"]["/V"]) == "架空防災株式会社", rows)
+    # L3: 日付を分けられない値は入れずに記録
+    r = fk.generate(k1, {"inspect_from": "来週"}, p("l3.pdf"))
+    _run_case("L3 日付を部分に分けられない値", "値を入れず理由を記録", f"{r['value_issues']}",
+              any("分けられない" in i for v in r["value_issues"] for i in v["issues"]), rows)
+    # L4: 印字の選択肢に○（良・不良の「不良」）
+    b2 = fk.load(lat["BEKKI-2"])
+    fk.generate(b2, {"row1_judge": "不良"}, p("l4.pdf"))
+    w = widgets(p("l4.pdf"))["row1_judge"]
+    ops = _ap_ops(w)
+    fr = next(x for x in b2["fields"] if x["id"] == "row1_judge")
+    cs = sorted(fk.chars_in_rect(b2, fr), key=lambda c: c["x"])
+    cx = float(ops.split("\n")[ops.split("\n").index("0.6 w") + 1].split()[0]) - next(
+        float(l.split()[0]) for l in ops.split("\n") if l.endswith(" m")) * 0  # 楕円の始点（中心＋半径）
+    ell = [l for l in ops.split("\n") if l.endswith(" c")]
+    xs = [float(v) for l in ell for v in l.split()[0:6:2]]
+    cxp = (min(xs) + max(xs)) / 2 + fr["rect"][0]
+    fu = next(c for c in cs if c["t"] == "不")
+    _run_case("L4 印字の選択肢に○（良・不良）", "○は「不良」を囲む（「良」ではない）・文字は描かない・値は「不良」",
+              f"○中心x {cxp:.1f} 不@{fu['x']} Tj {ops.count(' Tj')} V {str(w.get('/V'))!r}",
+              len(ell) == 4 and fu["x"] < cxp < fu["x"] + 2 * fu["size"] and ops.count(" Tj") == 0 and str(w.get("/V")) == "不良", rows)
+    # L5: 印字に無い選択肢は入れずに記録
+    k112 = fk.load(lat["KOKUJI-11-2"])
+    r = fk.generate(k112, {"det_heat_spot_content": "光電"}, p("l5.pdf"))
+    _run_case("L5 印字に無い選択肢", "値を入れず理由を記録", f"{r['value_issues']}",
+              any("印字された選択肢に無い" in i for v in r["value_issues"] for i in v["issues"]), rows)
+    # L6: 「第（値）号」は印字の間に置く
+    b3 = fk.load(lat["BEKKI-3"])
+    fk.generate(b3, {"b1_g_k1_issue_no": "00211"}, p("l6.pdf"))
+    w = widgets(p("l6.pdf"))["b1_g_k1_issue_no"]
+    lab = {c["t"]: c["x"] for c in fk.chars_in_rect(b3, next(x for x in b3["fields"] if x["id"] == "b1_g_k1_issue_no"))}
+    wr = [float(v) for v in w["/Rect"]]
+    _run_case("L6 第（値）号", "値の欄は「第」と「号」の間", f"欄 {[round(v, 1) for v in wr]} 第@{lab['第']} 号@{lab['号']} V {str(w['/V'])!r}",
+              wr[0] >= lab["第"] and wr[2] <= lab["号"] and str(w["/V"]) == "00211", rows)
+
+    # F1: 管理票の列ごとの字の大きさ（メーカー 8.7・製造番号 6.87・他 9.69）
+    kr = fk.load(lat["SHOKAKI-KANRI"])
+    fs = {x["id"]: x["font_size"] for x in kr["fields"]}
+    _run_case("F1 管理票の列ごとの字の大きさ", "maker 8.7 / serial 6.87 / place 9.69（原本の実測）",
+              f"v{kr['version']} maker {fs['r1_maker']} serial {fs['r1_serial']} place {fs['r1_place']}",
+              (fs["r1_maker"], fs["r1_serial"], fs["r1_place"]) == (8.7, 6.87, 9.69), rows)
+
+    # E1: 全型で全欄が編集可能（ReadOnly を立てない。lock: true の明示が無い限り）
+    res = []
+    for fid, path in lat.items():
+        dd = fk.load(path)
+        fk.generate(dd, {}, p("e1.pdf"))
+        ro = [n for n, wd in widgets(p("e1.pdf")).items() if int(wd.get("/Ff", 0)) & 1]
+        res.append((fid, len(ro)))
+    d = copy.deepcopy(t); d["fields"][0]["lock"] = True
+    fk.generate(d, {}, p("e1b.pdf"))
+    locked = int(widgets(p("e1b.pdf"))[d["fields"][0]["id"]].get("/Ff", 0)) & 1
+    _run_case("E1 全欄が編集可能", "読み取り専用 0（全型）。lock: true を明示した欄だけ読み取り専用", f"{res} lock→{locked}",
+              all(n == 0 for _, n in res) and locked == 1, rows)
 
 
 def run(outdir: str) -> int:
@@ -344,6 +470,7 @@ def run(outdir: str) -> int:
 
     run_package(outdir, rows)
     run_rules(outdir, rows, d2, data)
+    run_layout(outdir, rows)
 
     with open(p("selftest-results.csv"), "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=["case", "expect", "observed", "result"]); w.writeheader(); w.writerows(rows)

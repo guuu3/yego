@@ -56,7 +56,8 @@ def main():
             "shown": f"{len(shown)}/{len(with_value)}", "finalizable": rep["finalizable"], "error": "",
         })
         details[fid] = {"value_issues": rep["value_issues"][:8], "not_shown": sorted(set(with_value) - set(shown))[:8],
-                        "judgments": rep["judgments"]}
+                        "judgments": rep["judgments"], "layouts": dict(collections.Counter(rep["layouts"].values())),
+                        "layout_warnings": rep["layout_warnings"]}
         os.remove(pdf)
     keys = ["form_id", "version", "fields", "created", "skipped", "data_values", "value_dropped", "drop_kinds",
             "holds", "rule_issues", "readonly", "shown", "finalizable", "error"]

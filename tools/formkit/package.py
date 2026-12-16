@@ -135,16 +135,13 @@ def assemble(spec: dict, out_path: str, base_dir: str = ".", ttf: str = fk.DEFAU
                 NameObject("/H"): NameObject("/N"),  # 押したときも見た目を変えない（見える要素を足さない：追記7）
                 NameObject("/Dest"): ArrayObject([writer.pages[target].indirect_reference, NameObject("/Fit")]),
             }))
-            # 注釈は後ろにあるものほど上に重なり、クリックを受ける。
-            # 読み取り専用の欄（設備行＝固定・自動）ではリンクを上に置き、クリックで移動できるようにする。
-            # 編集できる欄と重なる場合は欄を上にし（編集を妨げない）、リンクが効かない可能性を記録する
-            if readonly:
-                page[NameObject("/Annots")] = ArrayObject(list(page["/Annots"]) + [link])
-                row.update(status="作成", from_page=pno + 1, to_page=target + 1, rect=[round(v, 3) for v in rect])
-            else:
-                page[NameObject("/Annots")] = ArrayObject([link] + list(page["/Annots"]))
-                row.update(status="作成（注意：編集できる欄と重なり、クリックでは移動しない可能性）",
-                           from_page=pno + 1, to_page=target + 1)
+            # 注釈は後ろにあるものほど上に重なり、クリックを受ける。リンクは常に上に置く。
+            # 全欄が編集可能（2026-11-13 通し確認の要件）になったため、設備行も編集できる欄だが、
+            # リンク領域は設備名の文字本体だけ（追記8）なので、欄の空白部分のクリックや Tab で編集に入れる
+            page[NameObject("/Annots")] = ArrayObject(list(page["/Annots"]) + [link])
+            row.update(status="作成", from_page=pno + 1, to_page=target + 1, rect=[round(v, 3) for v in rect],
+                       field_editable=not readonly,
+                       note=None if readonly else "欄は編集可能。文字の上はリンク、欄の空白部分か Tab で編集")
         report["links"].append(row)
 
     font_ref = fk._cid_font(writer)

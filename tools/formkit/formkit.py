@@ -207,8 +207,181 @@ def evaluate_rules(defn: dict, values: dict) -> dict:
     return {"rule_issues": issues, "judgments": counts}
 
 
-def check_value(field: dict, value: str, ef=None) -> list[str]:
-    """値が欄の容量・許容値に収まるか。収まらない場合は理由を返す（黙って縮小しない）。"""
+# ---------------------------------------------------------------- field helpers
+# 定義のキーが null でも落ちないよう、既定値の取り出しはここに集める（capacity null の TypeError の根本対応）
+def fsize(f: dict) -> float:
+    return f.get("font_size") or 9
+
+
+def fpad(f: dict) -> float:
+    v = f.get("padding")
+    return 1.5 if v is None else v
+
+
+def fcap(f: dict) -> dict:
+    return {k: v for k, v in (f.get("capacity") or {}).items() if v is not None}
+
+
+def flead(f: dict) -> float:
+    """行送り（pt）。原本の行間を line_height で持てる（設備リストなど）。既定は字の大きさ×1.25"""
+    return f.get("line_height") or fsize(f) * 1.25
+
+
+def is_multiline(f: dict) -> bool:
+    """max_lines があればそれに従う。無ければ欄の高さで決める（2行が入る高さなら複数行の欄）"""
+    ml = fcap(f).get("max_lines")
+    if ml:
+        return ml > 1
+    r = f.get("rect")
+    return bool(r) and (r[3] - r[1]) >= fsize(f) + flead(f)
+
+
+# ---------------------------------------------------------------- in-field labels（欄内の印字文字）
+# 欄の矩形の中に固定文字（年・月・日、社名、第・号、良・不良 …）がある欄は、値を描く場所を
+# 固定文字の座標から割り出す。種類は4つ（定義の layout で明示もできる）:
+#   plain   … 欄内に固定文字が無い。矩形全体に描く
+#   slots   … 固定文字の間に値を差し込む（点検年月日「（値）年（値）月（値）日」、「第（値）号」、「（値）Ｖ」）
+#   below   … 上段に見出し、下段に値の2段構造（社名・TEL・住所・氏名）
+#   options … 印字された選択肢に○を付す（良・不良、甲・乙種、機器点検・総合点検 …）
+SEPARATORS = set("・()（）、,/／")
+DATE_LABELS = {"年": "year", "月": "month", "日": "day"}
+SLOT_PAD = 0.5   # 印字の間の値の余白（印字からは 0.5pt 離して区切るので、合わせて 1pt 空く）
+
+
+def _char_w(ch: dict) -> float:
+    o = ord(ch["t"])
+    half = o < 0x2E80 or 0xFF61 <= o <= 0xFF9F
+    return ch["size"] * (0.5 if half else 1.0)
+
+
+def chars_in_rect(defn: dict, f: dict) -> list[dict]:
+    x0, y0, x1, y1 = f["rect"]
+    return [c for c in defn.get("chars", []) if x0 - 0.5 <= c["x"] < x1 - 0.01 and y0 - 0.5 <= c["y"] < y1]
+
+
+def _lines_of(chars: list[dict]) -> list[list[dict]]:
+    """固定文字を行（ベースライン）ごとにまとめる。上の行から"""
+    rows: list[list[dict]] = []
+    for c in sorted(chars, key=lambda c: (-c["y"], c["x"])):
+        if rows and abs(rows[-1][0]["y"] - c["y"]) <= 1.0:
+            rows[-1].append(c)
+        else:
+            rows.append([c])
+    return [sorted(r, key=lambda c: c["x"]) for r in rows]
+
+
+def _groups(row: list[dict]) -> list[list[dict]]:
+    """1行の固定文字を、字間の空きで語（ラベルのまとまり）に分ける"""
+    out: list[list[dict]] = []
+    for c in row:
+        if out:
+            p = out[-1][-1]
+            if c["x"] - (p["x"] + _char_w(p)) <= 0.3 * c["size"]:
+                out[-1].append(c)
+                continue
+        out.append([c])
+    return out
+
+
+def _option_tokens(chars: list[dict]) -> list[dict]:
+    """印字された選択肢の語。区切り（・ 括弧）か字間の空きで切る。行末が区切りでなければ次の行へ続く"""
+    tokens, cur, prev = [], [], None
+    for row in _lines_of(chars):
+        for c in row:
+            gap = prev is not None and abs(prev["y"] - c["y"]) <= 1.0 and c["x"] - (prev["x"] + _char_w(prev)) > 0.3 * c["size"]
+            if c["t"] in SEPARATORS or gap:
+                if cur:
+                    tokens.append(cur)
+                cur = []
+            if c["t"] not in SEPARATORS:
+                cur.append(c)
+            prev = c
+    if cur:
+        tokens.append(cur)
+    return [{"text": "".join(c["t"] for c in t), "chars": t} for t in tokens]
+
+
+def _match_options(tokens: list[dict], value: str) -> list[dict] | None:
+    """値（「・」区切りで複数可）を印字された語に対応付ける。完全一致を優先し、無ければ前方一致が1つだけの語"""
+    hit = []
+    for v in [s for s in value.replace("、", "・").split("・") if s.strip()]:
+        v = v.strip().strip("（）()")
+        exact = [t for t in tokens if t["text"] == v]
+        pref = [t for t in tokens if t["text"].startswith(v)]
+        if len(exact) == 1:
+            hit.append(exact[0])
+        elif not exact and len(pref) == 1:
+            hit.append(pref[0])
+        else:
+            return None
+    return hit or None
+
+
+def field_layout(defn: dict, f: dict) -> dict:
+    """欄の描画のしかた。{"kind", ...}。slots は [{"part", "rect", "align"}]"""
+    if not f.get("rect"):
+        return {"kind": "plain"}
+    chars = chars_in_rect(defn, f) if f.get("layout") != "plain" else []
+    want = f.get("layout")
+    if not chars or want == "plain":
+        return {"kind": "plain"}
+    x0, y0, x1, y1 = f["rect"]
+    size, pad = fsize(f), fpad(f)
+    tokens = _option_tokens(chars)
+    allowed = [a for a in (f.get("allowed") or [])]
+    if want == "options" or (want is None and allowed and all(_match_options(tokens, a) for a in allowed)):
+        return {"kind": "options", "tokens": tokens}
+    rows = _lines_of(chars)
+    top = max(c["y"] + c["size"] * 0.88 for c in rows[0])
+    bottom = min(c["y"] - c["size"] * 0.12 for c in rows[-1])
+    parts = f.get("parts")
+    if not parts and f.get("input_type") == "日付" and len(rows) == 1 and all(c["t"] in DATE_LABELS for c in rows[0]):
+        parts = [DATE_LABELS[c["t"]] for c in rows[0]]
+    near_top = y1 - top <= 0.35 * size
+    if want == "below" or (want is None and not parts and near_top and bottom - y0 >= size + 1):
+        return {"kind": "below", "rect": [x0, y0, x1, round(bottom, 3)]}
+    if len(rows) != 1:
+        return {"kind": "plain", "warning": "欄内の固定文字が複数行で配置を決められない（layout で明示すること）"}
+    base = round(statistics.median(c["y"] for c in rows[0]), 3)   # 値は印字と同じ基準線に置く
+    # 日付は 年・月・日 を1字ずつのまとまりにする（「日～」のように隣の印字と続いていても切り分ける）
+    groups = [[c] for c in rows[0]] if parts else _groups(rows[0])
+    edges = [x0] + [e for g in groups for e in (g[0]["x"] - 0.5, g[-1]["x"] + _char_w(g[-1]) + 0.5)] + [x1]
+    gaps = [(edges[2 * i], edges[2 * i + 1]) for i in range(len(groups) + 1)]  # gaps[i] は groups[i] の手前
+    # 許容値の無い欄でも、印字の語が2つ以上あり、値を書く空きが無ければ「印字に○」の欄とみなす（差動・定温 …）
+    if want is None and not parts and f.get("input_type") in ("文字", "選択式") and len(tokens) >= 2 \
+            and max(b - a for a, b in gaps) - 2 * pad < 2 * size:
+        return {"kind": "options", "tokens": tokens}
+    if parts:
+        labels = [g for g in groups if len(g) == 1 and g[0]["t"] in DATE_LABELS]
+        if [DATE_LABELS[g[0]["t"]] for g in labels] != list(parts):
+            return {"kind": "plain", "warning": f"日付のラベル {[g[0]['t'] for g in labels]} が parts {parts} と合わない"}
+        slots = []
+        for part, g in zip(parts, labels):
+            i = groups.index(g)
+            gx0, gx1 = gaps[i]
+            slots.append({"part": part, "rect": [round(gx0, 3), y0, round(gx1, 3), y1], "align": "right", "pad": SLOT_PAD, "baseline": base})
+        return {"kind": "slots", "slots": slots}
+    i = max(range(len(gaps)), key=lambda k: gaps[k][1] - gaps[k][0])
+    gx0, gx1 = gaps[i]
+    if gx1 - gx0 - 2 * SLOT_PAD < size:
+        return {"kind": "plain", "warning": "欄内の固定文字の間に値を書く余地が無い"}
+    align = "right" if i < len(groups) and i == 0 else ("center" if 0 < i < len(groups) else "left")
+    return {"kind": "slots", "slots": [{"part": None, "rect": [round(gx0, 3), y0, round(gx1, 3), y1], "align": align, "pad": SLOT_PAD, "baseline": base}]}
+
+
+def split_parts(value, parts: list[str]) -> list[str] | None:
+    """日付の値を部分に分ける。dict（{"year":..}）か文字列（2026年11月13日 / R8.11.13 / 2026-11-13）"""
+    import re
+    if isinstance(value, dict):
+        return [str(value.get(p, "")) for p in parts]
+    s = str(value).strip()
+    bits = [b for b in re.split(r"[年月日/／.．\-－\s]+", s) if b]
+    return bits if len(bits) == len(parts) else None
+
+
+def check_value(field: dict, value: str, ef=None, rect: list | None = None, pad: float | None = None) -> list[str]:
+    """値が欄の容量・許容値に収まるか。収まらない場合は理由を返す（黙って縮小しない）。
+    rect: 実際に値を描く範囲（欄内ラベルを避けた範囲）。省略時は欄の矩形。"""
     issues = []
     if value in (None, ""):
         return issues
@@ -219,26 +392,29 @@ def check_value(field: dict, value: str, ef=None) -> list[str]:
     if t in ("記号", "選択式") and allowed and value not in allowed and not is_count(field, value):
         issues.append(f"許容値外: {value!r} not in {allowed}"
                       + (f" かつ個数 {field['allowed_count']} でもない" if field.get("allowed_count") else ""))
-    cap = field.get("capacity") or {}
+    cap = fcap(field)
     lines = str(value).split("\n")
     if cap.get("max_lines") and len(lines) > cap["max_lines"]:
         issues.append(f"行数超過: {len(lines)} > {cap['max_lines']}")
+    if len(lines) > 1 and not is_multiline(field):
+        issues.append(f"1行の欄に改行を含む値（{len(lines)}行）")
     if cap.get("max_chars_per_line"):
         over = [len(l) for l in lines if len(l) > cap["max_chars_per_line"]]
         if over:
             issues.append(f"1行の文字数超過: {max(over)} > {cap['max_chars_per_line']}")
+    if ef and any(c in ef.missing for c in value):
+        issues.append(f"フォントに無い字: {sorted(set(c for c in value if c in ef.missing))}")
     # 実寸でも確かめる（欄幅 − 余白 にフォントサイズで収まるか）
-    if field.get("rect") and t != "記号":
-        size = field.get("font_size", 9)
-        avail = field["rect"][2] - field["rect"][0] - 2 * field.get("padding", 1.5)
+    r = rect or field.get("rect")
+    if r and t != "記号":
+        size = fsize(field)
+        avail = r[2] - r[0] - 2 * (fpad(field) if pad is None else pad)
         widest = max((ef.width(l, size) if ef else pdfmetrics.stringWidth(l, FIELD_FONT, size)) for l in lines)
-        if ef and any(c in ef.missing for c in value):
-            issues.append(f"フォントに無い字: {[c for c in value if c in ef.missing]}")
-        need_h = size * 1.25 * (len(lines) - 1) + size
-        if need_h > field["rect"][3] - field["rect"][1] + 0.01:
-            issues.append(f"欄の高さ超過: {need_h:.1f}pt > {field['rect'][3] - field['rect'][1]:.1f}pt")
+        need_h = flead(field) * (len(lines) - 1) + size
+        if need_h > r[3] - r[1] + 0.01:
+            issues.append(f"欄の高さ超過: {need_h:.1f}pt > {r[3] - r[1]:.1f}pt")
         if widest > avail + 0.01:
-            issues.append(f"欄幅超過: {widest:.1f}pt > {avail:.1f}pt (size {size})")
+            issues.append(f"欄幅超過: {widest:.1f}pt > {avail:.1f}pt (size {size:g})")
     return issues
 
 
@@ -269,9 +445,9 @@ def _draw_static(defn: dict, out_path: str, ttf: str, flat_values: dict | None =
         for f in defn["fields"]:
             v = flat_values.get(f["id"])
             if v and f.get("rect"):
-                size = f.get("font_size", 9)
+                size = fsize(f)
                 c.setFont(fname, size)
-                c.drawString(f["rect"][0] + f.get("padding", 1.5), f["rect"][1] + (f["rect"][3] - f["rect"][1] - size) / 2 + 1, str(v))
+                c.drawString(f["rect"][0] + fpad(f), f["rect"][1] + (f["rect"][3] - f["rect"][1] - size) / 2 + 1, str(v))
     c.showPage()
     c.save()
 
@@ -290,7 +466,7 @@ class EmbeddedFont:
         self.font = FTFont(ttf_path)
         self.cmap = self.font.getBestCmap()
         self.upm = self.font["head"].unitsPerEm
-        chars = sorted(set(text) | {" "})
+        chars = sorted((set(text) | {" "}) - {"\n", "\r"})   # 改行は字ではない（複数行の値が落ちていた原因）
         missing = [c for c in chars if ord(c) not in self.cmap]
         self.missing = missing
         opts = subset.Options(); opts.retain_gids = True; opts.notdef_outline = True
@@ -345,22 +521,62 @@ class EmbeddedFont:
         return "".join(f"{self.gid.get(c, 0):04X}" for c in s)
 
 
-def _appearance(writer: PdfWriter, field: dict, value: str, ef: "EmbeddedFont", boxes: list | None = None) -> StreamObject:
+def _ellipse_ops(cx: float, cy: float, rx: float, ry: float) -> list[str]:
+    k = 0.5523
+    return [f"{cx + rx:.3f} {cy:.3f} m",
+            f"{cx + rx:.3f} {cy + k * ry:.3f} {cx + k * rx:.3f} {cy + ry:.3f} {cx:.3f} {cy + ry:.3f} c",
+            f"{cx - k * rx:.3f} {cy + ry:.3f} {cx - rx:.3f} {cy + k * ry:.3f} {cx - rx:.3f} {cy:.3f} c",
+            f"{cx - rx:.3f} {cy - k * ry:.3f} {cx - k * rx:.3f} {cy - ry:.3f} {cx:.3f} {cy - ry:.3f} c",
+            f"{cx + k * rx:.3f} {cy - ry:.3f} {cx + rx:.3f} {cy - k * ry:.3f} {cx + rx:.3f} {cy:.3f} c", "S"]
+
+
+def option_ellipses(tokens: list[dict]) -> list[tuple]:
+    """選んだ語（印字）を囲む楕円（ページ座標の中心・半径）。語が行をまたぐときは行ごとに1つ"""
+    out = []
+    for t in tokens:
+        for row in _lines_of(t["chars"]):
+            a, b = row[0], row[-1]
+            # 長体（字送りが字の大きさより狭い印字）では、語の中の字送りを最後の字の幅とみなす
+            steps = [q["x"] - p["x"] for p, q in zip(row, row[1:])]
+            wb = min([_char_w(b)] + ([statistics.median(steps)] if steps else []))
+            bx0, bx1 = a["x"], b["x"] + wb
+            by0 = min(c["y"] - c["size"] * 0.12 for c in row)
+            by1 = max(c["y"] + c["size"] * 0.88 for c in row)
+            out.append(((bx0 + bx1) / 2, (by0 + by1) / 2, (bx1 - bx0) / 2 + 1.5, (by1 - by0) / 2 + 1.5))
+    return out
+
+
+def _appearance(writer: PdfWriter, field: dict, value: str, ef: "EmbeddedFont", boxes: list | None = None,
+                rect: list | None = None, align: str | None = None, ellipses: list | None = None,
+                pad: float | None = None, baseline: float | None = None) -> StreamObject:
     """欄の外観を作る。boxes を渡すと、描いた文字の範囲（ページ座標の矩形、1行に1つ）を追記する。
-    設備リンクの領域＝設備名の文字本体の範囲（議題2 追記8）に使う。"""
-    x0, y0, x1, y1 = field["rect"]
+    設備リンクの領域＝設備名の文字本体の範囲（議題2 追記8）に使う。
+    rect: ウィジェットの矩形（欄内ラベルを避けた範囲）。ellipses: 文字の代わりに描く○（ページ座標）。"""
+    x0, y0, x1, y1 = rect or field["rect"]
     w, h = x1 - x0, y1 - y0
-    size = field.get("font_size", 9)
-    pad = field.get("padding", 1.5)
+    size = fsize(field)
+    pad = fpad(field) if pad is None else pad
     ops = ["/Tx BMC", "q"]
+    if ellipses:
+        ops += ["0 G", "0.6 w"]
+        for cx, cy, rx, ry in ellipses:
+            ops += _ellipse_ops(cx - x0, cy - y0, rx, ry)
+        value = ""
     lines = value.split("\n") if value else []
-    lead = size * 1.25
+    lead = flead(field)
+    # 複数行の欄は上詰め（中央寄せだと大きな欄で値が浮く）。valign で明示もできる
+    valign = field.get("valign") or ("top" if is_multiline(field) else "middle")
+    align = align or field.get("align") or ("center" if field["input_type"] == "記号" else "left")
+    block = lead * (len(lines) - 1) + size
     for i, line in enumerate(lines):
         tw = ef.width(line, size)
-        align = field.get("align", "center" if field["input_type"] == "記号" else "left")
         tx = {"left": pad, "center": (w - tw) / 2, "right": w - pad - tw}[align]
-        block = lead * (len(lines) - 1) + size
-        ty = (h + block) / 2 - size - i * lead + size * 0.12
+        if baseline is not None and len(lines) == 1:
+            ty = baseline - y0
+        elif valign == "top":
+            ty = h - pad - size * 0.88 - i * lead
+        else:
+            ty = (h + block) / 2 - size - i * lead + size * 0.12
         ops += ["BT", f"/FE {size:g} Tf", "0 g", f"{tx:.3f} {ty:.3f} Td", f"<{ef.hex(line)}> Tj", "ET"]
         if boxes is not None and line.strip():
             lead_sp = len(line) - len(line.lstrip(" 　"))   # 前後の空白は文字本体に含めない
@@ -418,13 +634,56 @@ def generate(defn: dict, data: dict, out_path: str, ttf: str = DEFAULT_TTF, log:
     page = writer.pages[0]
     font_ref = _cid_font(writer)
     values = {}
+    raw = {}
     for f in defn["fields"]:
         v = data.get(f["id"], "")
+        raw[f["id"]] = v
+        if isinstance(v, dict) and f.get("parts"):
+            v = "".join(str(v.get(p, "")) + {"year": "年", "month": "月", "day": "日"}.get(p, "") for p in f["parts"])
         values[f["id"]] = "" if v is None else str(v)
     ef = EmbeddedFont(writer, ttf, "".join(values.values()))
     annots = ArrayObject()
     fields = ArrayObject()
-    report = {"fields_created": 0, "fields_skipped": [], "value_issues": [], "holds": [], "text_boxes": {}}
+    report = {"fields_created": 0, "fields_skipped": [], "value_issues": [], "holds": [], "text_boxes": {},
+              "layouts": {}, "layout_warnings": []}
+
+    def make_widget(f, name, rect, value, align=None, ellipses=None, boxes=None, pad=None):
+        """pad: 印字の間に置く値のスロット（余白と基準線）。None なら欄の既定"""
+        t = f["input_type"]
+        flags = 0
+        if f.get("lock"):
+            flags |= 1  # ReadOnly は定義で lock: true を明示した欄だけ（要件：各欄が編集可能。2026-11-13 通し確認）
+        if is_multiline(f):
+            flags |= 1 << 12  # Multiline
+        widget = DictionaryObject({
+            NameObject("/Type"): NameObject("/Annot"), NameObject("/Subtype"): NameObject("/Widget"),
+            NameObject("/T"): TextStringObject(name), NameObject("/TU"): TextStringObject(f.get("label", "")),
+            NameObject("/Rect"): ArrayObject([FloatObject(v) for v in rect]),
+            NameObject("/F"): NumberObject(4), NameObject("/P"): page.indirect_reference,
+            NameObject("/DA"): TextStringObject(f"/FJ {fsize(f):g} Tf 0 g"),
+            NameObject("/V"): TextStringObject(value),
+            NameObject("/MK"): DictionaryObject(),
+        })
+        if align in ("center", "right"):
+            widget[NameObject("/Q")] = NumberObject(1 if align == "center" else 2)
+        if t in ("記号", "選択式") and not name.endswith(tuple("." + p for p in (f.get("parts") or []))):
+            widget[NameObject("/FT")] = NameObject("/Ch")
+            flags |= 1 << 17  # Combo
+            if f.get("allowed_count"):
+                flags |= 1 << 18  # Edit：選択肢に加えて個数を打ち込める
+            widget[NameObject("/Opt")] = ArrayObject([TextStringObject(o) for o in [""] + list(f.get("allowed", []))])
+        else:
+            widget[NameObject("/FT")] = NameObject("/Tx")
+            if fcap(f).get("max_chars") and not ellipses:
+                widget[NameObject("/MaxLen")] = NumberObject(fcap(f)["max_chars"])
+        widget[NameObject("/Ff")] = NumberObject(flags)
+        widget[NameObject("/AP")] = DictionaryObject({NameObject("/N"): _appearance(
+            writer, f, value, ef, boxes, rect=rect, align=align, ellipses=ellipses,
+            pad=pad and pad["pad"], baseline=pad and pad["baseline"])})
+        ref = writer._add_object(widget)
+        annots.append(ref)
+        fields.append(ref)
+
     for f in defn["fields"]:
         if f.get("input_type") not in INPUT_TYPES:
             report["fields_skipped"].append({"id": f["id"], "reason": f"未知の入力形式 {f.get('input_type')!r}"})
@@ -433,46 +692,53 @@ def generate(defn: dict, data: dict, out_path: str, ttf: str = DEFAULT_TTF, log:
             report["fields_skipped"].append({"id": f["id"], "reason": "座標未確定のためフィールドを作らない（編集禁止）"})
             continue
         value = values[f["id"]]
-        issues = check_value(f, value, ef)
+        name = field_prefix + f["id"]
+        lay = field_layout(defn, f)
+        report["layouts"][f["id"]] = lay["kind"]
+        if lay.get("warning"):
+            report["layout_warnings"].append({"id": f["id"], "warning": lay["warning"]})
+        # 描くもの: (欄名, 矩形, 値, 揃え, ○, スロット)
+        specs, issues = [], []
+        if lay["kind"] == "options":
+            hit = None
+            if value:
+                issues = [i for i in check_value(f, value, ef, rect=[0, 0, 1e6, 1e6])]
+                hit = _match_options(lay["tokens"], value)
+                if hit is None and not issues:
+                    issues.append(f"印字された選択肢に無い値: {value!r}（印字: {[t['text'] for t in lay['tokens']]}）")
+            specs.append((name, f["rect"], value, None, option_ellipses(hit) if hit else None, None))
+        elif lay["kind"] == "slots" and lay["slots"][0]["part"]:
+            parts = [s["part"] for s in lay["slots"]]
+            pv = [""] * len(parts)
+            if value:
+                pv = split_parts(raw[f["id"]], parts)
+                if pv is None:
+                    issues.append(f"日付を {parts} に分けられない: {value!r}")
+                    pv = [""] * len(parts)
+            for s, v in zip(lay["slots"], pv):
+                issues += [f"{s['part']}: {i}" for i in check_value(f, v, ef, rect=s["rect"], pad=s["pad"])]
+                specs.append((f"{name}.{s['part']}", s["rect"], v, s["align"], None, s))
+        elif lay["kind"] in ("slots", "below"):
+            r = lay["slots"][0]["rect"] if lay["kind"] == "slots" else lay["rect"]
+            al = lay["slots"][0]["align"] if lay["kind"] == "slots" else None
+            sp = lay["slots"][0] if lay["kind"] == "slots" else None
+            issues = check_value(f, value, ef, rect=r, pad=sp and sp["pad"])
+            specs.append((name, r, value, al, None, sp))
+        else:
+            issues = check_value(f, value, ef)
+            specs.append((name, f["rect"], value, None, None, None))
         if issues and issues[0].startswith("判定保留"):
             report["holds"].append({"id": f["id"], "reason": issues[0]})
-            value = ""  # 暫定の値は入れない。保留のまま完了・共有に進めない（議題2 追記6）
         elif issues:
             report["value_issues"].append({"id": f["id"], "value_len": len(value), "issues": issues})
-            value = ""  # 入りきらない／許容外の値は入れない（黙って縮小しない）
-        t = f["input_type"]
-        flags = 0
-        if t == "固定・自動":
-            flags |= 1  # ReadOnly
-        if (f.get("capacity") or {}).get("max_lines", 1) > 1:
-            flags |= 1 << 12  # Multiline
-        widget = DictionaryObject({
-            NameObject("/Type"): NameObject("/Annot"), NameObject("/Subtype"): NameObject("/Widget"),
-            NameObject("/T"): TextStringObject(field_prefix + f["id"]), NameObject("/TU"): TextStringObject(f.get("label", "")),
-            NameObject("/Rect"): ArrayObject([FloatObject(v) for v in f["rect"]]),
-            NameObject("/F"): NumberObject(4), NameObject("/P"): page.indirect_reference,
-            NameObject("/DA"): TextStringObject(f"/FJ {f.get('font_size', 9):g} Tf 0 g"),
-            NameObject("/V"): TextStringObject(value),
-            NameObject("/MK"): DictionaryObject(),
-        })
-        if t in ("記号", "選択式"):
-            widget[NameObject("/FT")] = NameObject("/Ch")
-            flags |= 1 << 17  # Combo
-            if f.get("allowed_count"):
-                flags |= 1 << 18  # Edit：選択肢に加えて個数を打ち込める
-            widget[NameObject("/Opt")] = ArrayObject([TextStringObject(o) for o in [""] + list(f.get("allowed", []))])
-        else:
-            widget[NameObject("/FT")] = NameObject("/Tx")
-            if (f.get("capacity") or {}).get("max_chars"):
-                widget[NameObject("/MaxLen")] = NumberObject(f["capacity"]["max_chars"])
-        widget[NameObject("/Ff")] = NumberObject(flags)
-        boxes = []
-        widget[NameObject("/AP")] = DictionaryObject({NameObject("/N"): _appearance(writer, f, value, ef, boxes)})
-        if boxes:
-            report["text_boxes"][f["id"]] = boxes
-        ref = writer._add_object(widget)
-        annots.append(ref)
-        fields.append(ref)
+        if issues:
+            # 暫定の値・入りきらない／許容外の値は入れない（黙って縮小しない。保留は完了・共有に進めない：議題2 追記6）
+            specs = [(n, r, "", al, None, sp) for n, r, _v, al, _e, sp in specs]
+        for n, r, v, al, el, sp in specs:
+            boxes = [] if lay["kind"] == "plain" else None
+            make_widget(f, n, r, v, al, el, boxes, sp)
+            if boxes:
+                report["text_boxes"][f["id"]] = boxes
         report["fields_created"] += 1
     # 内部リンク（同一 PDF 内のページへ）。パッケージ組み立て時に使う
     for ln in defn.get("links", []):
