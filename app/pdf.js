@@ -406,7 +406,7 @@
     const { values, raw, given } = sheetValues(form, data);
     const ef = ctx.ef;
     const annots = [], fields = [];
-    const report = { fields_created: 0, fields_skipped: [], value_issues: [], holds: [], text_boxes: {}, layouts: {}, layout_warnings: [] };
+    const report = { fields_created: 0, fields_skipped: [], value_issues: [], holds: [], text_boxes: {}, text_lines: {}, layouts: {}, layout_warnings: [] };
     // ページの描画（罫線・固定文字）
     const W = form.page_size[0], H = form.page_size[1];
     const content = [];
@@ -475,7 +475,10 @@
       for (const s of specs) {
         const boxes = lay.kind === "plain" ? [] : null;
         makeWidget(f, s.name, s.rect, s.value, s.align, s.ellipses, boxes, s.slot);
-        if (boxes && boxes.length) report.text_boxes[f.id] = boxes;
+        if (boxes && boxes.length) {
+          report.text_boxes[f.id] = boxes;
+          report.text_lines[f.id] = String(s.value).split("\n").filter((l) => l.trim()).map((l) => l.trim());   // formkit と同じ
+        }
       }
       report.fields_created += 1;
     }
@@ -550,33 +553,55 @@
     const pagesRef = doc.reserve();
     const pageRefs = spec.sheets.map(() => doc.reserve());
     const built = [];
-    const textBoxes = {};
+    const textBoxes = {}, textLines = {};
     spec.sheets.forEach((s, i) => {
       const b = buildSheet(doc, ctx, s.form, s.data || {}, `${s.key}.`, pageRefs[i], extra[s.key]);
       built.push(b);
       textBoxes[s.key] = b.report.text_boxes;
+      textLines[s.key] = b.report.text_lines;
       report.sheets.push({ key: s.key, page: i + 1, form_id: s.form.form_id, version: s.form.version, fields_created: b.report.fields_created,
         fields_skipped: b.report.fields_skipped.length, value_issues: b.report.value_issues, holds: b.report.holds,
         rule_issues: b.report.rule_issues, judgments: b.report.judgments,
         ledger_filled: applied[i].info.filled.length, ledger_differs: applied[i].info.differs });
     });
     const keyPage = Object.fromEntries(pl.pages.map((p) => [p.key, p.page]));
+    const addLink = (pno, rect, target) => {
+      // リンクは欄の上（注釈の最後）。押しても見た目を変えない（/H /N）
+      built[pno].annots.push(doc.add({ Type: N("Annot"), Subtype: N("Link"), Rect: rect, Border: [0, 0, 0], H: N("N"), Dest: [pageRefs[target], N("Fit")] }));
+    };
+    const r3 = (v) => Math.round(v * 1000) / 1000;
     for (const ln of spec.links || []) {
       const name = `${ln.from}.${ln.field}`;
-      const row = { from: ln.from, field: ln.field, to_equipment: ln.to_equipment };
-      const target = pl.equipment_first_page[ln.to_equipment];
+      const byRow = !!ln.by_row;
+      const row = { from: ln.from, field: ln.field, to_equipment: byRow ? "（行ごと）" : ln.to_equipment };
+      const target = byRow ? undefined : pl.equipment_first_page[ln.to_equipment];
+      const bx = (textBoxes[ln.from] || {})[ln.field];
       if (!(ln.from in keyPage)) row.status = "未解決（リンク元のシートが無い）";
       else if (!ctx.widgets[name]) row.status = "未解決（リンク元の欄が無い。座標未確定の可能性）";
-      else if (target === undefined) row.status = "未解決（リンク先の設備がパッケージに無い）";
-      else if (!(textBoxes[ln.from] || {})[ln.field]) row.status = "未解決（設備名の文字が無い。リンク領域＝文字本体の範囲を決められない）";
-      else {
+      else if (!byRow && target === undefined) row.status = "未解決（リンク先の設備がパッケージに無い）";
+      else if (!bx) row.status = "未解決（設備名の文字が無い。リンク領域＝文字本体の範囲を決められない）";
+      else if (byRow) {
+        // 複数行の設備リスト：行ごとに、その行の設備名の文字本体から、その設備の先頭ページへ（package.py と同じ）
         const pno = keyPage[ln.from];
         const readonly = ctx.widgets[name].readonly;
-        const bx = textBoxes[ln.from][ln.field];
+        textLines[ln.from][ln.field].forEach((txt, i) => {
+          if (i >= bx.length) return;
+          const r = { from: ln.from, field: ln.field, row: i + 1, to_equipment: txt };
+          const tg = pl.equipment_first_page[txt];
+          if (tg === undefined) r.status = "未解決（その行の設備がパッケージに無い。設備名は帳票の設備名と同じ書き方で照合）";
+          else {
+            addLink(pno, bx[i], tg);
+            Object.assign(r, { status: "作成", from_page: pno + 1, to_page: tg + 1, rect: bx[i].map(r3), field_editable: !readonly });
+          }
+          report.links.push(r);
+        });
+        continue;
+      } else {
+        const pno = keyPage[ln.from];
+        const readonly = ctx.widgets[name].readonly;
         const rect = [Math.min(...bx.map((b) => b[0])), Math.min(...bx.map((b) => b[1])), Math.max(...bx.map((b) => b[2])), Math.max(...bx.map((b) => b[3]))];
-        // リンクは欄の上（注釈の最後）。押しても見た目を変えない（/H /N）
-        built[pno].annots.push(doc.add({ Type: N("Annot"), Subtype: N("Link"), Rect: rect, Border: [0, 0, 0], H: N("N"), Dest: [pageRefs[target], N("Fit")] }));
-        Object.assign(row, { status: "作成", from_page: pno + 1, to_page: target + 1, rect: rect.map((v) => Math.round(v * 1000) / 1000),
+        addLink(pno, rect, target);
+        Object.assign(row, { status: "作成", from_page: pno + 1, to_page: target + 1, rect: rect.map(r3),
           field_editable: !readonly, note: readonly ? null : "欄は編集可能。文字の上はリンク、欄の空白部分か Tab で編集" });
       }
       report.links.push(row);

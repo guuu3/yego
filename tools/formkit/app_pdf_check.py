@@ -72,7 +72,9 @@ def cases():
         if fid == "SHOKAKI-KANRI":
             sheets.append({"key": "kanri2", "definition": d, "data": {}, "equipment": d.get("equipment"), "series": "kanri"})
     led = fk.load(os.path.join(REPO, "forms", "data", "test", "INSPECTORS.dummy.json"))
-    yield "ALL-DUMMY", {"package_id": "APP-PDF-ALL", "sheets": sheets, "links": [], "ledgers": {"inspectors": led}}
+    # 様式第1 の設備リストから行ごとのリンク（消火器具は作成、屋内消火栓設備はパッケージに無いので未解決）
+    yield "ALL-DUMMY", {"package_id": "APP-PDF-ALL", "sheets": sheets, "ledgers": {"inspectors": led},
+                        "links": [{"from": "bekki-1", "field": "equipment_rows", "by_row": True}]}
     # 台帳から埋める：点検者名だけ渡し、一覧表・所属会社は台帳から（台帳なしは保留になる）
     lsheets = []
     for fid in ("BEKKI-3", "KOKUJI-01-1", "KOKUJI-11-1"):

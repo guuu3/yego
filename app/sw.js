@@ -1,6 +1,6 @@
 /* オフライン用のキャッシュ。アプリ本体と様式データを端末に置き、圏外でも開けるようにする。
  * 版を上げるとき（様式データ・画面の更新）は VERSION を変える。古いキャッシュは消す。 */
-const VERSION = "yego-app-v5";
+const VERSION = "yego-app-v6";
 const FILES = ["./", "index.html", "style.css", "core.js", "pdf.js", "render.js", "store.js", "app.js", "data/forms.json",
   "manifest.webmanifest", "icon.svg", "vendor/ipag.ttf.gz", "vendor/IPA_Font_License_v1.0.txt"];   // フォントは端末内で PDF を作るため
 self.addEventListener("install", (e) => {

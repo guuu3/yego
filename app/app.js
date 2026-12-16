@@ -607,7 +607,7 @@
     out.replaceChildren(h("p", {}, "PDF を作っています…"));
     try {
       if (!FONT_BYTES) FONT_BYTES = await window.YegoPdf.loadFont();
-      const spec = { package_id: p.id, links: [], ledgers: LEDGERS, sheets: p.sheets.map((sh) => {
+      const spec = { package_id: p.id, links: equipmentLinks(p), ledgers: LEDGERS, sheets: p.sheets.map((sh) => {
         const form = formById(sh.form_id);
         return { key: sh.key, form, data: plainValues(p, sh.key), equipment: form.equipment || null, series: sh.series || null };
       }) };
@@ -645,6 +645,13 @@
         h("p", { class: "small", "data-pdf": "report" }, `${fname}・${report.pages} ページ・欄 ${report.fields_total}・${Math.round(pdf.length / 1024)} KB`),
         lost.length ? h("div", {}, h("p", {}, `入れなかった値 ${lost.length} 件（欄に入らない・許されない値は入れずに空欄にしています）`), h("ul", {}, ...lost.map((x) => h("li", {}, x)))) : null,
         report.missing_glyphs.length ? h("p", {}, `フォントに無い字：${report.missing_glyphs.join(" ")}`) : null,
+        (() => {
+          // 様式第1 の設備行のリンク（行ごとに、その設備の帳票の先頭ページへ）。付けられなかった行を知らせる
+          const made = report.links.filter((l) => l.status === "作成").length;
+          const miss = report.links.filter((l) => l.status !== "作成");
+          return report.links.length ? h("p", { class: "small", "data-pdf": "links" }, `設備行のリンク ${made} 件`,
+            miss.length ? `・付けられなかった行：${miss.map((l) => `${l.to_equipment}（${l.status.replace(/^未解決（|）$/g, "")}）`).join("、")}` : "") : null;
+        })(),
         h("div", { class: "row" }, h("button", { class: "btn", onclick: save }, "もう一度保存"), share)));
       return report;
     } catch (e) {
@@ -652,6 +659,9 @@
       return null;
     }
   }
+
+  /** 様式第1 の設備リストから、行ごとにその設備の帳票の先頭ページへのリンク（package.py の by_row と同じ） */
+  const equipmentLinks = (p) => p.sheets.filter((sh) => sh.form_id === "BEKKI-1").map((sh) => ({ from: sh.key, field: "equipment_rows", by_row: true }));
 
   /** formkit の package.py が読めるパッケージ仕様として書き出す（値は確定済みのものだけ） */
   function exportSpec(p) {
@@ -667,7 +677,7 @@
           series: sh.series, form_version: sh.version,
           field_states: Object.fromEntries(Object.entries(sheetVals(p, sh.key)).map(([k, x]) => [k, x.state])) };
       }),
-      links: [],
+      links: equipmentLinks(p),
       // 点検者台帳そのものは書き出さない（個人情報。PC 側でも各自の台帳を ledgers に指定する）
       // 台帳から置いた値は data に入っている。氏名欄を PC で確かめるには ledgers に各自の台帳ファイルを足す
       $ledgers: hasLedger() ? "端末の点検者台帳を使った（台帳は書き出さない）。PC では \"ledgers\": {\"inspectors\": \"<台帳のパス>\"} を足す" : "台帳なし",

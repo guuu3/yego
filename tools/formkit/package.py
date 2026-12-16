@@ -14,7 +14,8 @@
   "package_id": "...",
   "sheets": [{"key": "cover", "definition": "<path>", "data": "<path>" | {...},
               "equipment": "消火器具" | null, "series": "ext-ledger" | null}, ...],
-  "links":  [{"from": "cover", "field": "equip_1", "to_equipment": "消火器具"}, ...],
+  "links":  [{"from": "cover", "field": "equip_1", "to_equipment": "消火器具"},
+             {"from": "cover", "field": "equipment_rows", "by_row": true}, ...],   … by_row: 複数行の設備リストを行ごとに、行の設備名でリンク
   "ledgers": {"inspectors": "<点検者台帳のパス>" | {...}}   … 任意。点検者名の選べる値と台帳から入れる欄に使う
 }
 パスは仕様ファイルのあるフォルダからの相対。
@@ -80,6 +81,7 @@ def assemble(spec: dict, out_path: str, base_dir: str = ".", ttf: str = fk.DEFAU
     tmpdir = tempfile.mkdtemp(prefix="yego-pkg-")
     parts = []
     text_boxes: dict[str, dict] = {}
+    text_lines: dict[str, dict] = {}
     for s, pg in zip(spec["sheets"], pl["pages"]):
         defn = copy.deepcopy(_load_ref(s["definition"], base_dir))
         data = _load_ref(s.get("data") or {}, base_dir)
@@ -97,6 +99,7 @@ def assemble(spec: dict, out_path: str, base_dir: str = ".", ttf: str = fk.DEFAU
         part = os.path.join(tmpdir, f"{pg['page']:03d}.pdf")
         rep = fk.generate(defn, data, part, ttf=ttf, field_prefix=f"{s['key']}.", ledgers=ledgers)
         text_boxes[s["key"]] = rep["text_boxes"]
+        text_lines[s["key"]] = rep["text_lines"]
         report["sheets"].append({"key": s["key"], "page": pg["page"] + 1, "form_id": defn.get("form_id"),
                                  "version": defn.get("version"), "fields_created": rep["fields_created"],
                                  "fields_skipped": len(rep["fields_skipped"]), "value_issues": rep["value_issues"],
@@ -118,36 +121,54 @@ def assemble(spec: dict, out_path: str, base_dir: str = ".", ttf: str = fk.DEFAU
                 widgets[str(obj["/T"])] = (pno, [float(v) for v in obj["/Rect"]], int(obj.get("/Ff", 0)) & 1 == 1)
 
     key_page = {pg["key"]: pg["page"] for pg in pl["pages"]}
+
+    def add_link(pno, rect, target):
+        page = writer.pages[pno]
+        link = writer._add_object(DictionaryObject({
+            NameObject("/Type"): NameObject("/Annot"), NameObject("/Subtype"): NameObject("/Link"),
+            NameObject("/Rect"): ArrayObject([FloatObject(v) for v in rect]),
+            NameObject("/Border"): ArrayObject([NumberObject(0)] * 3),
+            NameObject("/H"): NameObject("/N"),  # 押したときも見た目を変えない（見える要素を足さない：追記7）
+            NameObject("/Dest"): ArrayObject([writer.pages[target].indirect_reference, NameObject("/Fit")]),
+        }))
+        # 注釈は後ろにあるものほど上に重なり、クリックを受ける。リンクは常に上に置く。
+        # 全欄が編集可能（2026-11-13 通し確認の要件）になったため、設備行も編集できる欄だが、
+        # リンク領域は設備名の文字本体だけ（追記8）なので、欄の空白部分のクリックや Tab で編集に入れる
+        page[NameObject("/Annots")] = ArrayObject(list(page["/Annots"]) + [link])
+
     for ln in spec.get("links", []):
         name = f"{ln['from']}.{ln['field']}"
-        row = {"from": ln["from"], "field": ln["field"], "to_equipment": ln["to_equipment"]}
-        target = pl["equipment_first_page"].get(ln["to_equipment"])
+        by_row = bool(ln.get("by_row"))
+        row = {"from": ln["from"], "field": ln["field"], "to_equipment": "（行ごと）" if by_row else ln["to_equipment"]}
+        target = None if by_row else pl["equipment_first_page"].get(ln["to_equipment"])
+        bx = text_boxes.get(ln["from"], {}).get(ln["field"])
         if ln["from"] not in key_page:
             row["status"] = "未解決（リンク元のシートが無い）"
         elif name not in widgets:
             row["status"] = "未解決（リンク元の欄が無い。座標未確定の可能性）"
-        elif target is None:
+        elif not by_row and target is None:
             row["status"] = "未解決（リンク先の設備がパッケージに無い）"
-        elif not text_boxes.get(ln["from"], {}).get(ln["field"]):
+        elif not bx:
             row["status"] = "未解決（設備名の文字が無い。リンク領域＝文字本体の範囲を決められない）"
+        elif by_row:
+            # 複数行の設備リスト（様式第1 の equipment_rows）：行ごとに、その行の設備名の文字本体から、その設備の先頭ページへ
+            pno, _r, readonly = widgets[name]
+            for i, (txt, b) in enumerate(zip(text_lines[ln["from"]][ln["field"]], bx)):
+                r = {"from": ln["from"], "field": ln["field"], "row": i + 1, "to_equipment": txt}
+                tg = pl["equipment_first_page"].get(txt)
+                if tg is None:
+                    r["status"] = "未解決（その行の設備がパッケージに無い。設備名は帳票の設備名と同じ書き方で照合）"
+                else:
+                    add_link(pno, b, tg)
+                    r.update(status="作成", from_page=pno + 1, to_page=tg + 1, rect=[round(v, 3) for v in b], field_editable=not readonly)
+                report["links"].append(r)
+            continue
         else:
             pno, field_rect, readonly = widgets[name]
             # リンク領域は設備名の文字本体の範囲（行全体・余白に広げない。議題2 追記8、事業側 2026-11-12）。
-            # 複数行なら各行の範囲を包む矩形（設備行は1行の想定。2行になる場合は実測後に再検討）
-            bx = text_boxes[ln["from"]][ln["field"]]
+            # 複数行なら各行の範囲を包む矩形（複数行の設備リストは by_row で行ごとにする）
             rect = [min(b[0] for b in bx), min(b[1] for b in bx), max(b[2] for b in bx), max(b[3] for b in bx)]
-            page = writer.pages[pno]
-            link = writer._add_object(DictionaryObject({
-                NameObject("/Type"): NameObject("/Annot"), NameObject("/Subtype"): NameObject("/Link"),
-                NameObject("/Rect"): ArrayObject([FloatObject(v) for v in rect]),
-                NameObject("/Border"): ArrayObject([NumberObject(0)] * 3),
-                NameObject("/H"): NameObject("/N"),  # 押したときも見た目を変えない（見える要素を足さない：追記7）
-                NameObject("/Dest"): ArrayObject([writer.pages[target].indirect_reference, NameObject("/Fit")]),
-            }))
-            # 注釈は後ろにあるものほど上に重なり、クリックを受ける。リンクは常に上に置く。
-            # 全欄が編集可能（2026-11-13 通し確認の要件）になったため、設備行も編集できる欄だが、
-            # リンク領域は設備名の文字本体だけ（追記8）なので、欄の空白部分のクリックや Tab で編集に入れる
-            page[NameObject("/Annots")] = ArrayObject(list(page["/Annots"]) + [link])
+            add_link(pno, rect, target)
             row.update(status="作成", from_page=pno + 1, to_page=target + 1, rect=[round(v, 3) for v in rect],
                        field_editable=not readonly,
                        note=None if readonly else "欄は編集可能。文字の上はリンク、欄の空白部分か Tab で編集")

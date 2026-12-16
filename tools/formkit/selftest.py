@@ -128,6 +128,25 @@ def run_package(outdir: str, rows: list):
     st = next(x["status"] for x in rr["links"] if x["field"] == "equip_2")
     _run_case("P12 設備名が空", "リンクを作らず未解決として記録", st, st.startswith("未解決（設備名の文字が無い"), rows)
 
+    # P14: 様式第1 の設備リスト（複数行の1欄）から行ごとのリンク（by_row）
+    lat = latest_definitions()
+    b1 = fk.load(lat["BEKKI-1"])
+    rows_txt = "消火器具\n屋内消火栓設備\n自動火災報知設備"
+    sp14 = {"package_id": "P14", "sheets": [
+        {"key": "cover", "definition": b1, "data": {"equipment_rows": rows_txt}},
+        {"key": "k011", "definition": fk.load(lat["KOKUJI-01-1"]), "data": {}, "equipment": "消火器具"},
+        {"key": "k111", "definition": fk.load(lat["KOKUJI-11-1"]), "data": {}, "equipment": "自動火災報知設備"}],
+        "links": [{"from": "cover", "field": "equipment_rows", "by_row": True}]}
+    rr = pk.assemble(sp14, p("p14.pdf"))
+    lk = rr["links"]
+    made = [x for x in lk if x["status"] == "作成"]
+    frect = next(f for f in b1["fields"] if f["id"] == "equipment_rows")["rect"]
+    inside = all(frect[0] <= x["rect"][0] and x["rect"][2] <= frect[2] and frect[1] <= x["rect"][1] and x["rect"][3] <= frect[3] for x in made)
+    _run_case("P14 設備リストから行ごとのリンク", "1行目→消火器具（2ページ）・3行目→自動火災報知設備（3ページ）、2行目は未解決。領域は各行の文字本体",
+              f"{[(x['row'], x['to_equipment'], x['status'][:4], x.get('to_page')) for x in lk]}",
+              [(x["row"], x.get("to_page")) for x in made] == [(1, 2), (3, 3)] and lk[1]["status"].startswith("未解決（その行")
+              and made[0]["rect"][1] > made[1]["rect"][3] and inside, rows)
+
     # P13: リンクを付けても見た目は変わらない（見える要素を足さない：追記7）。表紙を画素で比べる
     import subprocess, tempfile
     fk.generate(cov, fk.load(os.path.join(base, spec["sheets"][0]["data"])), p("p13-standalone.pdf"), field_prefix="cover.")

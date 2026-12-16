@@ -909,7 +909,7 @@ def generate(defn: dict, data: dict, out_path: str, ttf: str = DEFAULT_TTF, log:
     ef = EmbeddedFont(writer, ttf, "".join(values.values()))
     annots = ArrayObject()
     fields = ArrayObject()
-    report = {"fields_created": 0, "fields_skipped": [], "value_issues": [], "holds": [], "text_boxes": {},
+    report = {"fields_created": 0, "fields_skipped": [], "value_issues": [], "holds": [], "text_boxes": {}, "text_lines": {},
               "layouts": {}, "layout_warnings": [], "ledger": ledger_info,
               "symbol_marks": {"status": (defn.get("symbol_marks") or {}).get("coord_status", "なし（文字で描く）"), "drawn": 0}}
 
@@ -978,6 +978,8 @@ def generate(defn: dict, data: dict, out_path: str, ttf: str = DEFAULT_TTF, log:
             make_widget(f, n, r, v, al, el, boxes, sp)
             if boxes:
                 report["text_boxes"][f["id"]] = boxes
+                # 箱と同じ順の行の文字（前後の空白を除く）。設備リストの行ごとのリンクで、行の設備名を引くのに使う
+                report["text_lines"][f["id"]] = [ln.strip() for ln in v.split("\n") if ln.strip()]
         report["fields_created"] += 1
     # 内部リンク（同一 PDF 内のページへ）。パッケージ組み立て時に使う
     for ln in defn.get("links", []):

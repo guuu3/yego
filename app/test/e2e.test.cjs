@@ -130,6 +130,7 @@ async function run() {
     && (await page.locator("#ack").count()) === 1);
   const spec = await page.evaluate(async (pid) => YegoApp.exportSpec(await YegoStore.get(pid)), pid);
   const k1 = spec.sheets.find((s) => s.key === "kokuji-01-1");
+  check("S5 書き出しに様式第1 の設備リストの行ごとのリンクが入る", JSON.stringify(spec.links) === JSON.stringify([{ from: "bekki-1", field: "equipment_rows", by_row: true }]), JSON.stringify(spec.links));
   check("S5 書き出しは package.py の形（定義のパス・値・状態）", k1 && k1.definition.endsWith("KOKUJI-01-1.v0.4.json") && k1.data.body_kind_A === "③" && k1.data.body_judge === "3"
     && spec.sheets.find((s) => s.key === "bekki-1").field_states.equipment_rows === "確認済み", JSON.stringify(k1 && k1.data));
   fs.writeFileSync(path.join(require("os").tmpdir(), "yego-e2e-spec.json"), JSON.stringify(spec));
@@ -144,6 +145,8 @@ async function run() {
   const st5 = await page.evaluate(async (pid) => (await YegoStore.get(pid)).status, pid);
   check("S5 端末の中で PDF を作り、完了になる", head === "%PDF-" && /6 ページ/.test(info) && st5 === "完了" && /^yego-.+\.pdf・/.test(info),
     `${dl.suggestedFilename()}・${info}・${st5}`);
+  const linksInfo = await page.locator("[data-pdf=links]").textContent();
+  check("S5 様式第1 の設備行から消火器具の帳票へリンクが付く", /設備行のリンク 1 件/.test(linksInfo) && !/付けられなかった/.test(linksInfo), linksInfo);
   await shot(page, "s5-pdf");
 
   // S4 プレビュー
