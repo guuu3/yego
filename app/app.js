@@ -9,7 +9,7 @@
   "use strict";
   const C = YegoCore, R = YegoRender, S = YegoStore;
   const $app = document.getElementById("app");
-  let FORMS = null, FONT = null;
+  let FORMS = null, FONT = null, FONT_BYTES = null;
   const formById = (id) => FORMS.forms.find((f) => f.form_id === id);
 
   // ------------------------------------------------------------ 表示名（design v2 §4：用途名＋様式名で呼ぶ。番号だけで呼ばない）
@@ -502,29 +502,84 @@
     }
     const notCounted = rows.reduce((a, { sm }) => a + sm.ev.judgments["未入力"] + sm.ev.judgments["未確認"] + sm.ev.judgments["要確認"], 0);
     const ack = h("input", { type: "checkbox", id: "ack" });
+    const out = h("div", { class: "pdf-out" });
+    const stBadge = p.status === "完了" ? badge("完了（共有待ち）", "doc-done") : badge("入力中", "doc-work");
     const doneBtn = h("button", { class: "btn primary", disabled: blockers.length ? true : null, onclick: async () => {
       if (notCounted && !ack.checked) return alert("未入力・未確認・要確認の判定が合格に数えられないことを確認してください。");
+      const r = await makePdf(p, out, false);
+      if (!r) return;
       p.status = "完了";
       await S.put(p);
-      download(p);
-      toast("完了にしました。書き出したファイルから PDF を作ります。");
-      s5(pid);
-    } }, "完了にして書き出す");
+      stBadge.replaceWith(badge("完了（共有待ち）", "doc-done"));
+      toast("完了にしました。PDF を保存しました。");
+    } }, "完了にして PDF を作る");
+    const draftBtn = h("button", { class: "btn", onclick: () => makePdf(p, out, true) }, "確認用の PDF を作る（途中・送らない）");
     $app.replaceChildren(header("共有・保存：" + p.name, `#/p/${pid}`), h("main", { class: "wrap" },
-      h("div", { class: "card-top" }, p.status === "完了" ? badge("完了（共有待ち）", "doc-done") : badge("入力中", "doc-work")),
+      h("div", { class: "card-top" }, stBadge),
       h("h2", {}, "送るもの"),
-      h("p", {}, "送るのは「編集版」です。原本は読み取り専用の基準として別に保管され、このアプリでは書き換えません。"),
+      h("p", {}, "送るのは「編集版」の PDF です。帳票の定義から端末の中で新しく作ります（原本は使わず、書き換えません）。電波が無くても作れます。"),
       h("table", { class: "tbl" }, h("tr", {}, h("th", {}, "帳票"), h("th", {}, "状態"), h("th", {}, "判定")),
         ...rows.map(({ sh, sm }) => h("tr", {}, h("td", {}, shortName(sm.form), h("div", { class: "small" }, `${sm.form.form_id} v${sm.form.version}`)),
           h("td", {}, sm.usable, sm.todo.size ? `・残り ${sm.todo.size}` : ""),
           h("td", { class: "small" }, Object.entries(sm.ev.judgments).filter(([, n]) => n).map(([k, n]) => `${k} ${n}`).join("・"))))),
       blockers.length ? h("div", { class: "block" }, h("h3", {}, "完了にできない理由"), h("ul", {}, ...blockers.map((b) => h("li", {}, b)))) : null,
       notCounted ? h("label", { class: "check" }, ack, ` 未入力・未確認・要確認の判定 ${notCounted} 件は合格に数えないことを確認した`) : null,
-      h("div", { class: "row" }, doneBtn, h("button", { class: "btn", onclick: () => download(p) }, "途中の状態を書き出す（バックアップ）")),
-      h("h2", {}, "PDF の作り方（いまの段階）"),
-      h("p", {}, "このアプリはまだ端末の中で PDF を作りません。書き出したファイル（パッケージ仕様）をリポジトリの直下に置き、次を実行すると、帳票定義から編集可能な PDF を作ります："),
-      h("pre", {}, "python3 tools/formkit/package.py <書き出したファイル>.json -o <物件>.pdf"),
-      h("p", { class: "small" }, "端末の中で PDF を作る方法は docs/app/README.md の未決事項に記載しています。")));
+      h("div", { class: "row" }, doneBtn, draftBtn),
+      out,
+      h("h2", {}, "そのほか"),
+      h("div", { class: "row" }, h("button", { class: "btn", onclick: () => download(p) }, "入力データを書き出す（バックアップ・PC の formkit 用）")),
+      h("p", { class: "small" }, "書き出したファイル（パッケージ仕様）は、PC で python3 tools/formkit/package.py <ファイル>.json -o <物件>.pdf を実行しても同じ PDF になります。")));
+  }
+
+  /** 端末の中で PDF を作る（app/pdf.js。formkit の package.py と同じ欄・外観。一致は tools/formkit/app_pdf_check.py で確認） */
+  async function makePdf(p, out, draft) {
+    out.replaceChildren(h("p", {}, "PDF を作っています…"));
+    try {
+      if (!FONT_BYTES) FONT_BYTES = await window.YegoPdf.loadFont();
+      const spec = { package_id: p.id, links: [], sheets: p.sheets.map((sh) => {
+        const form = formById(sh.form_id);
+        return { key: sh.key, form, data: plainValues(p, sh.key), equipment: form.equipment || null, series: sh.series || null };
+      }) };
+      const { pdf, report } = await window.YegoPdf.assemble(spec, FONT_BYTES);
+      const fname = `yego-${p.name.replace(/[\\/:*?"<>|\s]+/g, "_")}-${new Date().toISOString().slice(0, 10)}${draft ? "-確認用" : ""}.pdf`;
+      const blob = new Blob([pdf], { type: "application/pdf" });
+      const save = () => {
+        const a = h("a", { href: URL.createObjectURL(blob), download: fname });
+        document.body.append(a);
+        a.click();
+        setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+      };
+      const lost = [];
+      for (const sr of report.sheets) {
+        const form = formById(p.sheets.find((x) => x.key === sr.key).form_id);
+        const label = (id) => (form.fields.find((f) => f.id === id) || {}).label || id;
+        for (const v of sr.value_issues) lost.push(`${shortName(form)}：${label(v.id)}（${v.issues[0]}）`);
+        for (const v of sr.holds) lost.push(`${shortName(form)}：${label(v.id)}（保留）`);
+      }
+      if (!draft && lost.length) {
+        // 入れられない値が残る PDF は完了版にしない（黙って空欄の完了版を作らない）
+        out.replaceChildren(h("div", { class: "block" }, h("h3", {}, "完了にできません：入れられない値があります"), h("ul", {}, ...lost.map((x) => h("li", {}, x)))));
+        return null;
+      }
+      save();
+      let share = null;
+      try {
+        const file = new File([blob], fname, { type: "application/pdf" });
+        if (!draft && navigator.canShare && navigator.canShare({ files: [file] })) {
+          share = h("button", { class: "btn", onclick: () => navigator.share({ files: [file], title: p.name }).catch(() => {}) }, "共有…");
+        }
+      } catch (e) { /* 共有に対応しない端末 */ }
+      out.replaceChildren(h("div", { class: draft ? "block" : "card" },
+        h("h3", {}, draft ? "確認用の PDF を保存しました（途中。送らないでください）" : "PDF を保存しました"),
+        h("p", { class: "small", "data-pdf": "report" }, `${fname}・${report.pages} ページ・欄 ${report.fields_total}・${Math.round(pdf.length / 1024)} KB`),
+        lost.length ? h("div", {}, h("p", {}, `入れなかった値 ${lost.length} 件（欄に入らない・許されない値は入れずに空欄にしています）`), h("ul", {}, ...lost.map((x) => h("li", {}, x)))) : null,
+        report.missing_glyphs.length ? h("p", {}, `フォントに無い字：${report.missing_glyphs.join(" ")}`) : null,
+        h("div", { class: "row" }, h("button", { class: "btn", onclick: save }, "もう一度保存"), share)));
+      return report;
+    } catch (e) {
+      out.replaceChildren(h("div", { class: "block" }, h("h3", {}, "PDF を作れませんでした"), h("p", {}, String(e && e.message ? e.message : e))));
+      return null;
+    }
   }
 
   /** formkit の package.py が読めるパッケージ仕様として書き出す（値は確定済みのものだけ） */
@@ -581,6 +636,6 @@
       navigator.serviceWorker.register("sw.js").catch(() => {});
     }
   }
-  window.YegoApp = { exportSpec, setValue, undo, sheetSummary };
+  window.YegoApp = { exportSpec, setValue, undo, sheetSummary, makePdf };
   boot();
 })();

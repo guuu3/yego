@@ -75,29 +75,32 @@ def form_name(defn):
     return defn.get("title", defn["form_id"])
 
 
+def app_form(d, path=None):
+    """定義1つを、アプリが使う形（欄の配置つき）にする。app_pdf_check.py でも使う"""
+    fields = []
+    for f in d["fields"]:
+        x = {k: f[k] for k in FIELD_KEYS if k in f}
+        x["layout"] = export_layout(d, f)
+        lay = x["layout"]
+        vr = lay["rect"] if lay["kind"] == "below" else lay["slots"][0]["rect"] if lay["kind"] == "slots" else f.get("rect")
+        x["multiline"] = fk.is_multiline(f, vr)   # 画面の入力部品（1行／複数行）。判定は core.js が値の範囲ごとに計算する
+        x["lead"] = fk.flead(f)
+        fields.append(x)
+    return {
+        "form_id": d["form_id"], "version": d["version"], "title": form_name(d),
+        "legal_basis": d.get("legal_basis", ""), "family": d.get("family", ""),
+        "kind": "社内様式" if "法定様式ではない" in d.get("legal_basis", "") else "法定様式",
+        "equipment": d.get("equipment"), "lineage": d.get("lineage", ""),
+        "page_size": d["page_size"], "lines": d["lines"], "chars": d.get("chars", []),
+        "line_style": d.get("line_style", "stroke"),
+        "fields": fields, "rules": d.get("rules", []),
+        "repeat": d.get("repeat"), "sheet_counter": d.get("sheet_counter"),
+        "definition_path": os.path.relpath(path, REPO) if path else None,
+    }
+
+
 def export_forms():
-    forms = []
-    for fid, path in sorted(latest_definitions().items()):
-        d = fk.load(path)
-        fields = []
-        for f in d["fields"]:
-            x = {k: f[k] for k in FIELD_KEYS if k in f}
-            x["layout"] = export_layout(d, f)
-            lay = x["layout"]
-            vr = lay["rect"] if lay["kind"] == "below" else lay["slots"][0]["rect"] if lay["kind"] == "slots" else f.get("rect")
-            x["multiline"] = fk.is_multiline(f, vr)   # 画面の入力部品（1行／複数行）。判定は core.js が値の範囲ごとに計算する
-            x["lead"] = fk.flead(f)
-            fields.append(x)
-        forms.append({
-            "form_id": d["form_id"], "version": d["version"], "title": form_name(d),
-            "legal_basis": d.get("legal_basis", ""), "family": d.get("family", ""),
-            "kind": "社内様式" if "法定様式ではない" in d.get("legal_basis", "") else "法定様式",
-            "equipment": d.get("equipment"), "lineage": d.get("lineage", ""),
-            "page_size": d["page_size"], "lines": d["lines"], "chars": d.get("chars", []),
-            "fields": fields, "rules": d.get("rules", []),
-            "repeat": d.get("repeat"), "sheet_counter": d.get("sheet_counter"),
-            "definition_path": os.path.relpath(path, REPO),
-        })
+    forms = [app_form(fk.load(path), path) for _fid, path in sorted(latest_definitions().items())]
     return {"generated_by": "tools/formkit/export_app.py", "font": font_table(), "forms": forms}
 
 

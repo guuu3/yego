@@ -112,7 +112,7 @@ async function run() {
   // S5：引き継ぎ未確認が残ると完了にできない → 確認すると進める
   await page.goto(`${base}#/p/${pid}/share`);
   await page.waitForSelector(".tbl");
-  const blocked = await page.getByRole("button", { name: "完了にして書き出す" }).isDisabled();
+  const blocked = await page.getByRole("button", { name: "完了にして PDF を作る" }).isDisabled();
   const why = await page.locator(".block li").allTextContents();
   check("S5 引き継ぎのまま未確認が残ると完了にできない", blocked && why.some((t) => t.includes("引き継ぎのまま未確認")), why.join(" / "));
   await shot(page, "s5");
@@ -126,13 +126,25 @@ async function run() {
   }
   await page.goto(`${base}#/p/${pid}/share`);
   await page.waitForSelector(".tbl");
-  check("S5 確認すると完了にできる（未入力の判定は合格に数えない確認つき）", !(await page.getByRole("button", { name: "完了にして書き出す" }).isDisabled())
+  check("S5 確認すると完了にできる（未入力の判定は合格に数えない確認つき）", !(await page.getByRole("button", { name: "完了にして PDF を作る" }).isDisabled())
     && (await page.locator("#ack").count()) === 1);
   const spec = await page.evaluate(async (pid) => YegoApp.exportSpec(await YegoStore.get(pid)), pid);
   const k1 = spec.sheets.find((s) => s.key === "kokuji-01-1");
   check("S5 書き出しは package.py の形（定義のパス・値・状態）", k1 && k1.definition.endsWith("KOKUJI-01-1.v0.3.json") && k1.data.body_kind_A === "③" && k1.data.body_judge === "3"
     && spec.sheets.find((s) => s.key === "bekki-1").field_states.equipment_rows === "確認済み", JSON.stringify(k1 && k1.data));
   fs.writeFileSync(path.join(require("os").tmpdir(), "yego-e2e-spec.json"), JSON.stringify(spec));
+
+  // S5：端末の中で PDF を作る（完了版）
+  await page.locator("#ack").check();
+  const [dl] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "完了にして PDF を作る" }).click()]);
+  const pdfPath = path.join(require("os").tmpdir(), "yego-e2e.pdf");
+  await dl.saveAs(pdfPath);
+  const head = fs.readFileSync(pdfPath).subarray(0, 5).toString("latin1");
+  const info = await page.locator("[data-pdf=report]").textContent();
+  const st5 = await page.evaluate(async (pid) => (await YegoStore.get(pid)).status, pid);
+  check("S5 端末の中で PDF を作り、完了になる", head === "%PDF-" && /6 ページ/.test(info) && st5 === "完了" && /^yego-.+\.pdf・/.test(info),
+    `${dl.suggestedFilename()}・${info}・${st5}`);
+  await shot(page, "s5-pdf");
 
   // S4 プレビュー
   await page.goto(`${base}#/p/${pid}/s/kokuji-01-1/preview`);
@@ -154,6 +166,13 @@ async function run() {
   await page.goto(`${base}#/p/${pid}/s/kokuji-01-1?f=body_judge`);
   await page.waitForSelector(".stage svg", { timeout: 5000 }).catch(() => {});
   check("オフラインで点検入力の画面が開く", (await page.locator(".stage svg .fixed text").count()) > 100);
+  await page.goto(`${base}#/p/${pid}/share`);
+  await page.waitForSelector(".tbl");
+  const [dl2] = await Promise.all([page.waitForEvent("download", { timeout: 20000 }), page.getByRole("button", { name: "確認用の PDF を作る（途中・送らない）" }).click()]);
+  const off = fs.readFileSync(await dl2.path());
+  // 保存名は画面の表示で見る（試験用の Chromium は日本語の保存名を "download" に置き換えるため）
+  const info2 = await page.locator("[data-pdf=report]").textContent();
+  check("オフラインでも PDF を作れる（確認用）", off.subarray(0, 5).toString("latin1") === "%PDF-" && info2.includes("-確認用.pdf"), `${info2}・${off.length} bytes`);
   await ctx.setOffline(false);
   await ctx.close();
 
