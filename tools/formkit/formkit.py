@@ -156,13 +156,35 @@ def _font(path: str) -> str:
     return _ttf_registered[path]
 
 
+def circled_number(value: str) -> int | None:
+    """丸数字 1 字（①〜⑳・㉑〜㉟・㊱〜㊿）を数にする。それ以外は None"""
+    if not isinstance(value, str) or len(value) != 1:
+        return None
+    o = ord(value)
+    for start, first, last in ((0x2460, 1, 20), (0x3251, 21, 35), (0x32B1, 36, 50)):
+        if start <= o <= start + last - first:
+            return first + o - start
+    return None
+
+
+def count_value(field: dict, value: str) -> int | None:
+    """記号欄に記入された個数（不良個数など）。個数でなければ None。
+    allowed_count.form: "digits"（既定。例：判定欄の「3」）／"circled"（丸数字。例：消火器具点検票の種別欄の「③」）"""
+    ac = field.get("allowed_count")
+    if not ac or value in (None, ""):
+        return None
+    if ac.get("form") == "circled":
+        n = circled_number(str(value))
+    else:
+        n = int(value) if str(value).isdigit() else None
+    if n is None or not (ac.get("min", 1) <= n <= ac.get("max", 9999)):
+        return None
+    return n
+
+
 def is_count(field: dict, value: str) -> bool:
     """記号欄で個数の記入を許すか（例：消火器具点検票の判定「不良の場合は不良個数を記入」）。"""
-    ac = field.get("allowed_count")
-    if not ac or not str(value).isdigit():
-        return False
-    n = int(value)
-    return ac.get("min", 1) <= n <= ac.get("max", 9999)
+    return count_value(field, value) is not None
 
 
 JUDGE_CLASS = {"○": "合格", "×": "不良", "／": "該当なし", "△": "要確認"}
@@ -189,6 +211,16 @@ def evaluate_rules(defn: dict, values: dict) -> dict:
                 if values.get(r["field"], ""):
                     issues.append({"rule": r.get("id"), "field": r["field"],
                                    "reason": r.get("conflict_reason", "未確認なのに判定が入っている")})
+        elif k == "sum_equals":
+            # 判定欄の不良個数＝種別欄の不良本数の合計（消火器具点検票。2026-11-13 ユーザー確認のルール）
+            jf, jv = fields[r["field"]], values.get(r["field"], "")
+            parts = [(x, count_value(fields[x], values.get(x, ""))) for x in r["of"]]
+            total = sum(n for _, n in parts if n)
+            jn = count_value(jf, jv)
+            # 合計が判定の個数と違う、または種別に不良があるのに判定が個数でない（○・／・空欄）
+            if (jn is not None and jn != total) or (jn is None and total > 0):
+                issues.append({"rule": r.get("id"), "field": r["field"],
+                               "reason": f"{r['reason']}（判定 {jv or '空欄'}、種別の合計 {total}）"})
         else:
             issues.append({"rule": r.get("id"), "field": None, "reason": f"未知のルール種別 {k!r}（評価できないため停止）"})
     counts = {c: 0 for c in ("合格", "不良", "該当なし", "要確認", "未確認", "未入力")}
@@ -926,11 +958,11 @@ def validate_definition(defn: dict) -> list[str]:
         if f.get("input_type") in ("記号", "選択式") and not f.get("allowed"):
             errs.append(f"{f['id']}: 許容値 allowed が無い")
     for r in defn.get("rules", []):
-        refs = [r.get("then"), r.get("field"), r.get("marker_field"), (r.get("if") or {}).get("field")]
+        refs = [r.get("then"), r.get("field"), r.get("marker_field"), (r.get("if") or {}).get("field")] + list(r.get("of") or [])
         for ref in refs:
             if ref and ref not in ids:
                 errs.append(f"ルール {r.get('id')}: 存在しない欄 {ref}")
-        if r.get("kind") not in ("required_if", "unconfirmed_if"):
+        if r.get("kind") not in ("required_if", "unconfirmed_if", "sum_equals"):
             errs.append(f"ルール {r.get('id')}: 未知の種別 {r.get('kind')!r}")
         if not r.get("reason"):
             errs.append(f"ルール {r.get('id')}: 理由の文言 reason が無い（UI は JSON の文言を表示する）")

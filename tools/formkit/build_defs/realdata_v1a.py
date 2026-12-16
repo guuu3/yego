@@ -4,6 +4,7 @@
 - SHOKAKI-KANRI v0.2 → v0.3：列ごとの字の大きさ（原本の実測値。results/package-test/report.md §5 問題2）
     メーカー 8.7pt、製造番号 6.87pt、それ以外の行の列 9.69pt（名称欄は変えない）
 - KOKUJI-01-2 v0.2 → v0.3：器種別集計表の欄（バトン 1(c)。下の kokuji_01_2_summary）
+- KOKUJI-01-1 v0.2 → v0.3、KOKUJI-01-2 v0.3 → v0.4：種別欄・判定欄の記入ルール（バトン 1(f)。kokuji_01_kind_judge）
 - BEKKI-1 v0.4 → v0.5：設備リスト（equipment_rows）の行間 11pt・縦中央寄せ
     （v0.4 の note の実測「ブロックを縦中央に置く、行間 ≒11pt」。≒ のため精密値は次の実測で確認）
 
@@ -95,8 +96,43 @@ def kokuji_01_2_summary():
     save("shokaki/KOKUJI-01-2.v0.3.json", d)
 
 
+# ---------------------------------------------------------------- バトン 1(f)
+CIRCLED_NOTE = ("2026-11-13 ユーザー確認のルール：種別欄（A〜F）は、良好なら ○、該当なしは ／、不良があれば"
+                "その種別の不良本数を丸数字（①②…）で記入。判定欄は、良好なら ○、該当なしは ／、不良があれば種別を"
+                "通じた不良の総数を数字で記入。× はどちらにも使わない（様式の備考3）。本数は物件の設置本数まで変わるため"
+                "固定の選択肢でなく記入（コンボの直接入力）で受ける")
+
+
+def kokuji_01_kind_judge(rel_in: str, rel_out: str, version: str):
+    """KOKUJI-01-1 / 01-2：種別欄に丸数字の不良本数を許し、判定＝種別の合計をルールにする。"""
+    d = copy.deepcopy(load(rel_in))
+    ids = [f["id"] for f in d["fields"]]
+    for f in d["fields"]:
+        if "_kind_" in f["id"]:
+            f["allowed"] = ["○", "／"]
+            f["allowed_count"] = {"min": 1, "max": 50, "form": "circled"}
+            f["note"] = (f.get("note", "") + " " + CIRCLED_NOTE).strip()
+        elif f["id"].endswith("_judge") and f.get("judgment"):
+            f["allowed"] = ["○", "／"]
+            f["allowed_count"] = {"min": 1, "max": 999}
+            f["note"] = (f.get("note", "") + " " + CIRCLED_NOTE).strip()
+            row = f["id"][: -len("_judge")]
+            kinds = [i for i in ids if i.startswith(row + "_kind_")]
+            if kinds:
+                d["rules"].append({"id": f"{row}-judge-sum", "kind": "sum_equals", "field": f["id"], "of": kinds,
+                                   "reason": "判定欄の不良個数は、種別欄の不良本数（丸数字）の合計と一致させる"})
+    d["version"] = version
+    d["changelog"].append({"version": version, "date": DATE, "change": (
+        "種別欄・判定欄の記入ルールを反映（バトン 1(f)、2026-11-13 ユーザー確認）：種別欄は ○・／ に加えて"
+        "丸数字の不良本数（①〜㊿）を記入できる。判定欄は ○・／・不良の総数（数字）。判定＝種別の合計をルール"
+        "（sum_equals）にした。× は使わない。座標は前版のまま")})
+    save(rel_out, d)
+
+
 if __name__ == "__main__":
     kanri()
     bekki1()
     kokuji_01_2_summary()
-    print("wrote SHOKAKI-KANRI.v0.3, BEKKI-1.v0.5, KOKUJI-01-2.v0.3")
+    kokuji_01_kind_judge("shokaki/KOKUJI-01-1.v0.2.json", "shokaki/KOKUJI-01-1.v0.3.json", "0.3")
+    kokuji_01_kind_judge("shokaki/KOKUJI-01-2.v0.3.json", "shokaki/KOKUJI-01-2.v0.4.json", "0.4")
+    print("wrote SHOKAKI-KANRI.v0.3, BEKKI-1.v0.5, KOKUJI-01-2.v0.3, KOKUJI-01-1.v0.3, KOKUJI-01-2.v0.4")

@@ -368,6 +368,28 @@ def run_layout(outdir: str, rows: list):
               len(sums) == 36 and not any(fk.chars_in_rect(k12, x) for x in sums) and str(ws["sum1_installed"]["/V"]) == "12"
               and str(ws["sum1_name"]["/V"]) == "粉末（ダミー）" and not r["value_issues"], rows)
 
+    # K1〜K4: 消火器具点検票の種別欄・判定欄（バトン 1(f)、2026-11-13 ユーザー確認のルール）
+    k1v = fk.load(lat["KOKUJI-01-1"])
+    kinds = [x["id"] for x in k1v["fields"] if x["id"].startswith("body_kind_")]
+    base = {k: "／" for k in kinds}
+    r = fk.generate(k1v, dict(base, body_kind_A="③", body_kind_C="①", body_judge="4", body_defect="変形（ダミー）"), p("k1.pdf"))
+    w = widgets(p("k1.pdf"))
+    ff = int(w["body_kind_A"].get("/Ff", 0))
+    _run_case("K1 種別欄に丸数字・判定＝合計", "③と①が入り、判定 4 と合計が一致（ルール違反なし）、不良として数える、種別欄は直接入力できる",
+              f"A={str(w['body_kind_A'].get('/V'))!r} issues {r['value_issues']} rules {r['rule_issues']} 不良 {r['judgments']['不良']} Combo+Edit {bool(ff & (1 << 17)) and bool(ff & (1 << 18))}",
+              str(w["body_kind_A"]["/V"]) == "③" and not r["value_issues"] and not r["rule_issues"]
+              and r["judgments"]["不良"] == 1 and ff & (1 << 17) and ff & (1 << 18), rows)
+    r = fk.generate(k1v, dict(base, body_kind_A="③", body_judge="2", body_defect="変形（ダミー）"), p("k2.pdf"))
+    _run_case("K2 判定の個数と種別の合計が違う", "ルール違反を記録し完了不可", f"{r['rule_issues']} finalizable {r['finalizable']}",
+              any(i["field"] == "body_judge" for i in r["rule_issues"]) and not r["finalizable"], rows)
+    r = fk.generate(k1v, dict(base, body_kind_A="②", body_judge="○"), p("k3.pdf"))
+    _run_case("K3 種別に不良があるのに判定が○", "ルール違反を記録（○を合格に数えたまま通さない）", f"{r['rule_issues']}",
+              any(i["field"] == "body_judge" for i in r["rule_issues"]) and not r["finalizable"], rows)
+    r = fk.generate(k1v, dict(base, body_kind_A="×", body_judge="×"), p("k4.pdf"))
+    bad = sorted(v["id"] for v in r["value_issues"])
+    _run_case("K4 × は使わない", "種別欄・判定欄とも × は許容値外として入れない", f"{bad}",
+              "body_kind_A" in bad and "body_judge" in bad, rows)
+
     # E1: 全型で全欄が編集可能（ReadOnly を立てない。lock: true の明示が無い限り）
     res = []
     for fid, path in lat.items():
