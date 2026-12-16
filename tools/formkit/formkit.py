@@ -491,7 +491,47 @@ def _match_options(tokens: list[dict], value: str) -> list[dict] | None:
     return hit or None
 
 
+# ---------------------------------------------------------------- 記号の図形（バトン 3(c)、2026-12-16）
+# 原本の判定「○」はベクタの円、「／」は斜線（results/shokaki・jihokai の report.md）。D7 の「記号は楕円・斜線をベクターで描く」。
+# 定義の symbol_marks に形を書いた型だけ、記号欄の ○・／・× を文字でなく図形で描く。値（/V）は文字のまま。
+# 大きさは欄の短い辺に対する割合で持つ（欄ごとに大きさが違うため）。原本からの測り方は marks_measure。
+MARK_KINDS = {"circle": ("size", "line_width"), "slash": ("inset", "line_width"), "cross": ("inset", "line_width")}
+
+
+def mark_shapes(spec: dict, rect: list) -> list:
+    """形の指定 1つを、ページ座標の図形にする。["E", cx, cy, rx, ry, 線幅] か ["L", x0, y0, x1, y1, 線幅]"""
+    x0, y0, x1, y1 = rect
+    m = min(x1 - x0, y1 - y0)
+    lw = spec["line_width"]
+    r3 = lambda v: round(v, 3)
+    if spec["kind"] == "circle":
+        rad = spec["size"] * m / 2
+        return [["E", r3((x0 + x1) / 2), r3((y0 + y1) / 2), r3(rad), r3(rad), lw]]
+    i = spec["inset"] * m
+    out = [["L", r3(x0 + i), r3(y0 + i), r3(x1 - i), r3(y1 - i), lw]]   # ／ は左下から右上
+    if spec["kind"] == "cross":
+        out.append(["L", r3(x0 + i), r3(y1 - i), r3(x1 - i), r3(y0 + i), lw])
+    return out
+
+
+def symbol_marks_of(defn: dict) -> dict | None:
+    """座標確定の symbol_marks だけを使う（暫定なら文字で描く）"""
+    sm = defn.get("symbol_marks")
+    return sm["marks"] if sm and sm.get("coord_status") == "確定" else None
+
+
 def field_layout(defn: dict, f: dict) -> dict:
+    """欄の描画のしかた。{"kind", ...}。記号欄で symbol_marks があれば plain に marks（値→図形）を足す"""
+    lay = _field_layout(defn, f)
+    marks = symbol_marks_of(defn)
+    if marks and lay["kind"] == "plain" and f.get("input_type") == "記号" and f.get("rect") and f.get("symbol_marks") is not False:
+        got = {v: mark_shapes(marks[v], f["rect"]) for v in (f.get("allowed") or []) if v in marks}
+        if got:
+            lay = dict(lay, marks=got)
+    return lay
+
+
+def _field_layout(defn: dict, f: dict) -> dict:
     """欄の描画のしかた。{"kind", ...}。slots は [{"part", "rect", "align"}]"""
     if not f.get("rect"):
         return {"kind": "plain"}
@@ -736,8 +776,14 @@ def _appearance(writer: PdfWriter, field: dict, value: str, ef: "EmbeddedFont", 
     ops = ["/Tx BMC", "q"]
     if ellipses:
         ops += ["0 G", "0.6 w"]
-        for cx, cy, rx, ry in ellipses:
-            ops += _ellipse_ops(cx - x0, cy - y0, rx, ry)
+        for e in ellipses:
+            if e[0] == "E":     # 記号の円（線幅は形の指定から）
+                ops += [f"{e[5]:g} w"] + _ellipse_ops(e[1] - x0, e[2] - y0, e[3], e[4])
+            elif e[0] == "L":   # 記号の斜線
+                ops += [f"{e[5]:g} w", f"{e[1] - x0:.3f} {e[2] - y0:.3f} m", f"{e[3] - x0:.3f} {e[4] - y0:.3f} l", "S"]
+            else:               # 印字の選択肢を囲む楕円
+                cx, cy, rx, ry = e
+                ops += _ellipse_ops(cx - x0, cy - y0, rx, ry)
         value = ""
     lines = value.split("\n") if value else []
     lead = flead(field)
@@ -806,7 +852,8 @@ def plan_field(f: dict, lay: dict, value: str, raw_value, ef, name: str) -> tupl
         specs.append((name, r, value, al, None, sp))
     else:
         issues = check_value(f, value, ef)
-        specs.append((name, f["rect"], value, None, None, None))
+        shapes = (lay.get("marks") or {}).get(value)   # 記号を図形で描く型（symbol_marks）
+        specs.append((name, f["rect"], value, None, shapes, None))
     return specs, issues
 
 
@@ -863,7 +910,8 @@ def generate(defn: dict, data: dict, out_path: str, ttf: str = DEFAULT_TTF, log:
     annots = ArrayObject()
     fields = ArrayObject()
     report = {"fields_created": 0, "fields_skipped": [], "value_issues": [], "holds": [], "text_boxes": {},
-              "layouts": {}, "layout_warnings": [], "ledger": ledger_info}
+              "layouts": {}, "layout_warnings": [], "ledger": ledger_info,
+              "symbol_marks": {"status": (defn.get("symbol_marks") or {}).get("coord_status", "なし（文字で描く）"), "drawn": 0}}
 
     def make_widget(f, name, rect, value, align=None, ellipses=None, boxes=None, pad=None):
         """pad: 印字の間に置く値のスロット（余白と基準線）。None なら欄の既定"""
@@ -924,6 +972,8 @@ def generate(defn: dict, data: dict, out_path: str, ttf: str = DEFAULT_TTF, log:
             # 暫定の値・入りきらない／許容外の値は入れない（黙って縮小しない。保留は完了・共有に進めない：議題2 追記6）
             specs = [(n, r, "", al, None, sp) for n, r, _v, al, _e, sp in specs]
         for n, r, v, al, el, sp in specs:
+            if el and isinstance(el[0][0], str):
+                report["symbol_marks"]["drawn"] += 1
             boxes = [] if lay["kind"] == "plain" else None
             make_widget(f, n, r, v, al, el, boxes, sp)
             if boxes:
@@ -1098,6 +1148,49 @@ def load(path):
         return json.load(fh)
 
 
+def marks_measure(pdf_path: str, defn: dict, page: int = 1) -> dict:
+    """原本の記号欄に描かれた円・斜線を測り、symbol_marks の案を出す（原本はローカルで渡す。リポジトリには入れない）。
+    欄ごとの明細（rows）と、中央値による案（proposal、coord_status は暫定。人が確かめてから確定にする）を返す"""
+    with pdfplumber.open(pdf_path) as pdf:
+        pg = pdf.pages[page - 1]
+        H = float(pg.height)
+        curves, diags = list(pg.curves), [l for l in pg.lines if abs(l["x1"] - l["x0"]) > 1 and abs(l["bottom"] - l["top"]) > 1]
+    rows = []
+    for f in defn["fields"]:
+        if f.get("input_type") != "記号" or not f.get("rect"):
+            continue
+        x0, y0, x1, y1 = f["rect"]
+        m = min(x1 - x0, y1 - y0)
+        inside = lambda o: x0 - 1 <= (o["x0"] + o["x1"]) / 2 <= x1 + 1 and y0 - 1 <= H - (o["top"] + o["bottom"]) / 2 <= y1 + 1
+        for c in curves:
+            if inside(c):
+                d = ((c["x1"] - c["x0"]) + (c["bottom"] - c["top"])) / 2
+                rows.append({"field": f["id"], "kind": "circle", "size": round(d / m, 4), "d_pt": round(d, 3),
+                             "dx": round((c["x0"] + c["x1"]) / 2 - (x0 + x1) / 2, 3),
+                             "dy": round(H - (c["top"] + c["bottom"]) / 2 - (y0 + y1) / 2, 3),
+                             "line_width": round(float(c.get("linewidth") or 0), 3)})
+        ls = [l for l in diags if inside(l)]
+        for l in ls:
+            ins = min(l["x0"] - x0, x1 - l["x1"], (H - l["bottom"]) - y0, y1 - (H - l["top"]))
+            pts = l.get("pts") or [(l["x0"], l["top"]), (l["x1"], l["bottom"])]
+            rising = (pts[-1][0] - pts[0][0]) * ((H - pts[-1][1]) - (H - pts[0][1])) > 0
+            rows.append({"field": f["id"], "kind": "slash" if rising else "backslash", "inset": round(max(ins, 0) / m, 4),
+                         "line_width": round(float(l.get("linewidth") or 0), 3), "n_in_field": len(ls)})
+    prop = {}
+    circ = [r for r in rows if r["kind"] == "circle"]
+    sl = [r for r in rows if r["kind"] == "slash" and r["n_in_field"] == 1]
+    if circ:
+        prop["○"] = {"kind": "circle", "size": round(statistics.median(r["size"] for r in circ), 3),
+                     "line_width": round(statistics.median(r["line_width"] for r in circ), 3)}
+    if sl:
+        prop["／"] = {"kind": "slash", "inset": round(statistics.median(r["inset"] for r in sl), 3),
+                     "line_width": round(statistics.median(r["line_width"] for r in sl), 3)}
+    spread = {k: (round(min(r[k2] for r in rr), 4), round(max(r[k2] for r in rr), 4))
+              for k, rr, k2 in (("○ size", circ, "size"), ("／ inset", sl, "inset")) if rr}
+    return {"rows": rows, "spread": spread,
+            "proposal": {"coord_status": "暫定", "source": f"marks_measure（{len(circ)} 円・{len(sl)} 斜線の中央値）", "marks": prop}}
+
+
 def validate_definition(defn: dict) -> list[str]:
     errs = []
     for k in ("form_id", "version", "lineage", "page_size", "lines", "fields"):
@@ -1121,6 +1214,22 @@ def validate_definition(defn: dict) -> list[str]:
                 errs.append(f"{f['id']}: from_ledger の知らない参照 {path}")
             if path.startswith("inspector.") and not f.get("ledger_key"):
                 errs.append(f"{f['id']}: inspector を参照するのに ledger_key が無い")
+    sm = defn.get("symbol_marks")
+    if sm is not None:
+        if sm.get("coord_status") not in ("確定", "暫定"):
+            errs.append("symbol_marks: coord_status は 確定 か 暫定")
+        for v, spec in (sm.get("marks") or {}).items():
+            need = MARK_KINDS.get(spec.get("kind"))
+            if not need:
+                errs.append(f"symbol_marks {v}: 知らない形 {spec.get('kind')!r}")
+                continue
+            for k in need:
+                if not isinstance(spec.get(k), (int, float)):
+                    errs.append(f"symbol_marks {v}: {k} が数でない")
+            if spec.get("kind") == "circle" and not 0 < spec.get("size", 0) <= 1.2:
+                errs.append(f"symbol_marks {v}: size は欄の短い辺に対する割合（0〜1.2）")
+            if spec.get("kind") in ("slash", "cross") and not 0 <= spec.get("inset", -1) < 0.5:
+                errs.append(f"symbol_marks {v}: inset は欄の短い辺に対する割合（0〜0.5）")
     for f in defn.get("fields", []):
         if f.get("ledger_key") and f["ledger_key"] not in ids:
             errs.append(f"{f['id']}: ledger_key の欄 {f['ledger_key']} が無い")
@@ -1145,6 +1254,8 @@ def main(argv=None):
     m = sub.add_parser("measure"); m.add_argument("orig"); m.add_argument("gen"); m.add_argument("--definition")
     m.add_argument("--page", type=int, default=1); m.add_argument("--csv"); m.add_argument("-o")
     v = sub.add_parser("validate"); v.add_argument("definition")
+    mk = sub.add_parser("marks", help="原本の記号欄の円・斜線を測り symbol_marks の案を出す")
+    mk.add_argument("pdf"); mk.add_argument("--definition", required=True); mk.add_argument("--page", type=int, default=1); mk.add_argument("-o")
     sub.add_parser("selftest").add_argument("--outdir", default="results/formkit-selftest")
     a = ap.parse_args(argv)
     if a.cmd == "extract":
@@ -1158,6 +1269,9 @@ def main(argv=None):
     elif a.cmd == "measure":
         s = measure(a.orig, a.gen, load(a.definition) if a.definition else None, a.page, a.csv)
         txt = json.dumps(s, ensure_ascii=False, indent=1)
+        open(a.o, "w", encoding="utf-8").write(txt) if a.o else print(txt)
+    elif a.cmd == "marks":
+        txt = json.dumps(marks_measure(a.pdf, load(a.definition), a.page), ensure_ascii=False, indent=1)
         open(a.o, "w", encoding="utf-8").write(txt) if a.o else print(txt)
     elif a.cmd == "validate":
         errs = validate_definition(load(a.definition))

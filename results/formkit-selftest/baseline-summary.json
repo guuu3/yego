@@ -122,6 +122,10 @@
    "filled": [],
    "differs": []
   },
+  "symbol_marks": {
+   "status": "なし（文字で描く）",
+   "drawn": 0
+  },
   "rule_issues": [],
   "judgments": {
    "合格": 0,

@@ -81,6 +81,21 @@ def cases():
         lsheets.append({"key": fid.lower(), "definition": d, "data": names, "equipment": None, "series": None})
     yield "LEDGER", {"package_id": "APP-PDF-LEDGER", "sheets": lsheets, "links": [], "ledgers": {"inspectors": led}}
     yield "NO-LEDGER", {"package_id": "APP-PDF-NOLEDGER", "sheets": copy.deepcopy(lsheets), "links": []}
+    # 記号を図形で描く型（symbol_marks、3(c)）：○・／・× と個数（文字のまま）を混ぜる。形は試験用の値
+    mk = {"○": {"kind": "circle", "size": 0.7, "line_width": 0.5}, "／": {"kind": "slash", "inset": 0.1, "line_width": 0.5},
+          "×": {"kind": "cross", "inset": 0.15, "line_width": 0.4}}
+    msheets = []
+    for fid in ("KOKUJI-01-1", "KOKUJI-11-2", "BEKKI-2"):
+        d = fk.load(dict(lat)[fid])
+        d["symbol_marks"] = {"coord_status": "確定", "source": "app_pdf_check", "marks": mk}
+        data = dummy(fid)
+        sym = [f for f in d["fields"] if f["input_type"] == "記号"]
+        for i, f in enumerate(sym):
+            al = [v for v in (f.get("allowed") or []) if v in mk] or list(f.get("allowed") or [])
+            if al:
+                data[f["id"]] = al[i % len(al)]
+        msheets.append({"key": fid.lower(), "definition": d, "data": data, "equipment": None, "series": None})
+    yield "MARKS", {"package_id": "APP-PDF-MARKS", "sheets": msheets, "links": [], "ledgers": {"inspectors": led}}
     # 値を仕込んだもの：欄ごとに試験ベクトルの候補（許容外・長すぎる・改行・丸数字・日付の書き方 など）を順に入れる
     for shift in (1, 2, 3):
         sh = []

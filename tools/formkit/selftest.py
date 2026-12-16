@@ -13,6 +13,7 @@ import os
 from pypdf import PdfReader
 
 import formkit as fk
+from reportlab.pdfgen import canvas
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
@@ -448,6 +449,41 @@ def run_layout(outdir: str, rows: list):
         stopped = True
     _run_case("I5 台帳の形が違う（同姓同名・知らない資格）", "台帳の確かめで止め、パッケージを作らない", f"{errs[:2]} 停止 {stopped}",
               any("氏名の重複" in e for e in errs) and any("x_9" in e for e in errs) and stopped, rows)
+
+    # X1〜X4: 記号を図形で描く（symbol_marks、バトン 3(c)）
+    MK = {"○": {"kind": "circle", "size": 0.7, "line_width": 0.5}, "／": {"kind": "slash", "inset": 0.1, "line_width": 0.5},
+          "×": {"kind": "cross", "inset": 0.15, "line_width": 0.5}}
+    dm = copy.deepcopy(t); dm["symbol_marks"] = {"coord_status": "確定", "source": "selftest", "marks": MK}
+    r = fk.generate(dm, {"judge_1": "○", "judge_2": "／"}, p("x1.pdf"))
+    w = widgets(p("x1.pdf"))
+    a1, a2 = _ap_ops(w["judge_1"]), _ap_ops(w["judge_2"])
+    _run_case("X1 記号を図形で描く（確定の symbol_marks）", "○ は円（曲線、文字なし）、／ は斜線。値（/V）は文字のまま",
+              f"○: c {a1.count(' c')}・Tj {a1.count('Tj')}／／: l {a2.count(' l')}・Tj {a2.count('Tj')}／V {str(w['judge_1']['/V'])} drawn {r['symbol_marks']['drawn']}",
+              a1.count(" c") == 4 and "Tj" not in a1 and a2.count(" l") == 1 and "Tj" not in a2 and str(w["judge_1"]["/V"]) == "○"
+              and r["symbol_marks"]["drawn"] == 2, rows)
+    dm2 = copy.deepcopy(dm); dm2["symbol_marks"]["coord_status"] = "暫定"
+    r = fk.generate(dm2, {"judge_1": "○"}, p("x2.pdf"))
+    _run_case("X2 形が暫定", "図形にせず文字で描く（測っていない形で描かない）", f"Tj {_ap_ops(widgets(p('x2.pdf'))['judge_1']).count('Tj')} drawn {r['symbol_marks']['drawn']}",
+              "Tj" in _ap_ops(widgets(p("x2.pdf"))["judge_1"]) and r["symbol_marks"]["drawn"] == 0, rows)
+    # 原本に見立てた PDF（ページの中身に円と斜線を描く）から形を測り直す
+    c = canvas.Canvas(p("x3.pdf"), pagesize=tuple(t["page_size"]))
+    for fid, kind in (("judge_1", "○"), ("judge_2", "／")):
+        fx = next(x for x in t["fields"] if x["id"] == fid)
+        for sh in fk.mark_shapes(MK[kind], fx["rect"]):
+            c.setLineWidth(sh[5])
+            if sh[0] == "E":
+                c.ellipse(sh[1] - sh[3], sh[2] - sh[4], sh[1] + sh[3], sh[2] + sh[4])
+            else:
+                c.line(*sh[1:5])
+    c.save()
+    mm = fk.marks_measure(p("x3.pdf"), t)
+    pr = mm["proposal"]["marks"]
+    _run_case("X3 原本の円・斜線を測って形の案を出す", "大きさ・線幅を測り直せる（案は暫定）", f"{pr} {mm['proposal']['coord_status']}",
+              abs(pr["○"]["size"] - 0.7) < 0.01 and abs(pr["／"]["inset"] - 0.1) < 0.01 and pr["○"]["line_width"] == 0.5
+              and mm["proposal"]["coord_status"] == "暫定", rows)
+    dm3 = copy.deepcopy(dm); dm3["symbol_marks"]["marks"]["○"] = {"kind": "circle", "size": 3}
+    errs = fk.validate_definition(dm3)
+    _run_case("X4 形の指定の誤り", "validate_definition が止める", f"{errs}", any("size" in e for e in errs) and any("line_width" in e for e in errs), rows)
 
     # W1〜W2: measure の要約を人が読める表にまとめる（バトン 3(d)）
     import measure_report as mr

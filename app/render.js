@@ -42,8 +42,10 @@
     const plan = YegoCore.planField(font, field, value);
     const g = el("g", { class: "value " + (cls || "") }, svg);
     const size = YegoCore.fsize(field);
-    for (const [cx, cy, rx, ry] of plan.ellipses) {
-      el("ellipse", { cx, cy: H - cy, rx, ry, class: "mark" }, g);
+    for (const e of plan.ellipses) {
+      if (e[0] === "E") el("ellipse", { cx: e[1], cy: H - e[2], rx: e[3], ry: e[4], class: "mark", style: `stroke-width:${e[5]}` }, g);   // 記号の円
+      else if (e[0] === "L") el("line", { x1: e[1], y1: H - e[2], x2: e[3], y2: H - e[4], class: "mark", style: `stroke-width:${e[5]}` }, g);   // 記号の斜線
+      else el("ellipse", { cx: e[0], cy: H - e[1], rx: e[2], ry: e[3], class: "mark" }, g);
     }
     for (const dr of plan.draws) {
       if (!dr.text) continue;

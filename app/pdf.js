@@ -316,7 +316,11 @@
     const ops = ["/Tx BMC", "q"];
     if (ellipses && ellipses.length) {
       ops.push("0 G", "0.6 w");
-      for (const [cx, cy, rx, ry] of ellipses) ops.push(...ellipseOps(cx - x0, cy - y0, rx, ry));
+      for (const e of ellipses) {
+        if (e[0] === "E") ops.push(`${g6(e[5])} w`, ...ellipseOps(e[1] - x0, e[2] - y0, e[3], e[4]));   // 記号の円
+        else if (e[0] === "L") ops.push(`${g6(e[5])} w`, `${f3(e[1] - x0)} ${f3(e[2] - y0)} m`, `${f3(e[3] - x0)} ${f3(e[4] - y0)} l`, "S");   // 記号の斜線
+        else ops.push(...ellipseOps(e[0] - x0, e[1] - y0, e[2], e[3]));   // 印字の選択肢を囲む楕円
+      }
       value = "";
     }
     const lines = value ? value.split("\n") : [];
@@ -391,7 +395,7 @@
       } else {
         const d = pl.draws[0];
         const s = lay.kind === "slots" ? lay.slots[0] : null;
-        specs.push({ name, rect: d.rect, value, align: d.align, ellipses: null, slot: s });
+        specs.push({ name, rect: d.rect, value, align: d.align, ellipses: pl.ellipses.length ? pl.ellipses : null, slot: s });   // 記号の図形（3(c)）
       }
     }
     if (issues.length) specs = specs.map((x) => ({ ...x, value: "", ellipses: null }));

@@ -61,6 +61,8 @@ def export_layout(defn, f):
     out = {"kind": lay["kind"]}
     if lay.get("warning"):
         out["warning"] = lay["warning"]
+    if lay.get("marks"):
+        out["marks"] = lay["marks"]   # 記号を図形で描く（symbol_marks、3(c)）
     if lay["kind"] == "options":
         out["tokens"] = [{"text": t["text"], "ellipses": [[round(v, 3) for v in e] for e in fk.option_ellipses([t])]}
                          for t in lay["tokens"]]

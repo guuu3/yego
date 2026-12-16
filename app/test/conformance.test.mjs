@@ -63,6 +63,15 @@ const unit = [
   ["toCircled 21→㉑", core.toCircled(21) === "㉑"],
   ["toCircled 51→null", core.toCircled(51) === null],
 ];
+// 記号を図形で描く型（symbol_marks、3(c)）：○ は図形だけ・文字は描かない、個数は文字のまま（PDF の一致は app_pdf_check の MARKS）
+{
+  const circ = [["E", 50, 50, 7, 7, 0.5]];
+  const fm = { id: "j", input_type: "記号", allowed: ["○", "／"], rect: [40, 40, 60, 60], allowed_count: { min: 1, max: 9 },
+    layout: { kind: "plain", marks: { "○": circ } } };
+  const a1 = core.planField(font, fm, "○"), a2 = core.planField(font, fm, "3");
+  unit.push(["記号 ○ は図形", JSON.stringify(a1.ellipses) === JSON.stringify(circ) && a1.draws[0].text === ""]);
+  unit.push(["記号の個数は文字", a2.ellipses.length === 0 && a2.draws[0].text === "3"]);
+}
 const ufail = unit.filter(([, ok]) => !ok);
 console.log(show.join("\n"));
 console.log(`値の確かめ ${vOk}/${vec.value_cases.length} 一致、判定・ルール ${vec.rule_cases.length - rfail}/${vec.rule_cases.length} 一致、台帳 ${ln - lfail}/${ln} 一致、単体 ${unit.length - ufail.length}/${unit.length}`);

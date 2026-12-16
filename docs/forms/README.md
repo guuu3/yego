@@ -28,6 +28,7 @@
 | `fields[].allowed_from` / `from_ledger` / `ledger_key` | 点検者台帳から選ぶ・入れる欄（`allowed_from: "inspectors.name"`、`from_ledger: "{inspector.qualifications.g_k1.issue_no}"` など）。台帳が無ければ氏名は判定保留。形式と規則は `docs/forms/inspector-ledger.md`（3(b)、2026-12-16） |
 | `fields[].allowed_pending` | 表示値が暫定の値。選択肢に出さず、入っていたら判定保留にして値を入れない |
 | `rules[]` | 連動ルール。`required_if`（ある値なら別の欄が必須）、`unconfirmed_if`（印があれば未確認として数える）、`sum_equals`（判定欄の個数＝`of` の欄の個数の合計。消火器具点検票の判定＝種別の不良本数の合計）、`sum_of`（自動集計：`field` の値を `of` の欄の数の和として生成時に計算して描く。全部空欄なら空欄、数でない値があれば空欄にしてその行に理由、渡された値が計算と違えば完了不可。合計行に使う。2026-12-16）。理由の文言 `reason` は必須 |
+| `symbol_marks` | 記号欄の ○・／・× を文字でなく図形（ベクタの円・斜線）で描く形。`{coord_status, source, marks: {"○": {kind: circle, size, line_width}, "／": {kind: slash, inset, line_width}, "×": {kind: cross, inset, line_width}}}`。size・inset は欄の短い辺に対する割合。**確定のときだけ図形で描き、暫定・無しなら文字で描く**。値（/V）は文字のまま、個数（3・③）は文字のまま。原本からの測り方は下の「記号の図形」（3(c)、2026-12-16） |
 | `legal_basis` | 様式の出典。番号が同じでも出典が違う様式がある（下の型の一覧） |
 | `sheet_counter` | 台帳系の型の枚数表示（i/n）の位置 `{coord_status, x_right, y, size, format}`。右端そろえ |
 | `fields[].font_size` / `padding` | 字の大きさ（pt、既定 9）と左右の余白（既定 1.5）。null は既定値。原本が列ごとに字を小さくしている台帳は列ごとに持つ |
@@ -70,6 +71,21 @@
 
 `options` の欄を閲覧ソフトで編集し直すと、閲覧ソフトは○でなく文字で描き直す（外観は formkit が作るため）。
 編集後の見た目を○に戻すには再生成する。
+
+## 記号の図形（`symbol_marks`、バトン 3(c)）
+
+原本の判定「○」はベクタの円、「／」はベクタの斜線（results/shokaki・jihokai の report.md）。設計 D7 の「記号は楕円・斜線をベクターで描く」に合わせ、
+定義に形を書いた型だけ図形で描く。**今の版の定義には形を入れていない**（原本で測っていないため。文字の ○・／ のまま）。
+
+形は原本から測る（原本はローカルで扱い、リポジトリには入れない）：
+
+```sh
+python3 formkit.py marks <原本.pdf> --definition <定義.json> --page N -o marks.json
+```
+
+記号欄の中の円（直径・中心のずれ・線幅）と斜線（欄の角からの寄り・線幅）を欄ごとに出し、中央値で `symbol_marks` の案（暫定）を作る。
+`spread` で欄ごとのばらつきを見て、人が確かめてから定義の新しい版に `coord_status: 確定` で入れる。
+図形で描いた欄を閲覧ソフトで編集し直すと、閲覧ソフトは文字で描き直す（`options` の○と同じ。再生成で図形に戻る）。
 
 ## 使い方
 
