@@ -97,7 +97,11 @@ python3 formkit.py extract <PDF> --page N [--fields-from <定義>] -o <出力.js
 python3 formkit.py generate <定義.json> <データ.json> -o <出力.pdf>              # フォーム付き PDF を再生成
 python3 formkit.py measure <原本.pdf> <再生成.pdf> --page N --definition <定義> --csv <明細.csv> -o <要約.json>
 python3 formkit.py selftest --outdir ../../results/formkit-selftest              # 異常を仕込んだ試験
+python3 census.py <原本のフォルダ> -o <リポジトリ外の出力先>                     # どの様式が何件あるか（新しい設備を測る順番決め）
 ```
+
+`census.py` は様式番号（別記様式第N）と様式名（数字を含まない短い見出し）だけを拾い、ファイル名・物件名・住所・氏名は出さない。
+出力先がリポジトリの中なら要約だけを書く。原本のフォルダがリポジトリの中なら止める。
 
 `extract --fields-from` を付けると、欄の枠の中の文字（＝記入、顧客情報）を落とし、件数だけを残す。
 付けない出力には記入がそのまま入るので、リポジトリの外に置くこと。

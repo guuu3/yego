@@ -535,6 +535,38 @@ def run_layout(outdir: str, rows: list):
               any("氏名の重複" in e for e in rep["errors"]) and li.check_map({"columns": {"x": "qualifications.g_k9.issue_no"}}), rows)
     shutil.rmtree(ydir)
 
+    # Z1〜Z3: 原本フォルダの様式の数え上げ（census.py）。架空の PDF（物件名・住所の行を混ぜる）
+    import census as cs
+    from reportlab.pdfgen import canvas as _cv
+    from reportlab.pdfbase import pdfmetrics as _pm
+    from reportlab.pdfbase.ttfonts import TTFont as _TT
+    _pm.registerFont(_TT("ZG", fk.DEFAULT_TTF))
+    zdir = _tf.mkdtemp(prefix="yego-census-")
+    def _zpdf(name, pages):
+        c = _cv.Canvas(os.path.join(zdir, name), pagesize=(595.2, 841.68))
+        for lines in pages:
+            c.setFont("ZG", 10)
+            for k, t in enumerate(lines):
+                c.drawString(40, 800 - 14 * k, t)
+            c.showPage()
+        c.save()
+    _zpdf("架空ビル_点検.pdf", [["別記様式第１１ 自動火災報知設備（その１）", "名称 架空ビル 所在地 架空県1-2-3"],
+                               ["別記様式第１１ 自動火災報知設備（その２）", "電話 000-0000-0000"]])
+    _zpdf("架空マンション.pdf", [["別記様式第16", "誘導灯及び誘導標識点検票", "点検者 架空 一郎"], ["メモだけのページ"]])
+    zout = os.path.join(zdir, "out")
+    rc = cs.main([zdir, "-o", zout])
+    zs = json.load(open(os.path.join(zout, "census-summary.json"), encoding="utf-8"))
+    got = {(x["form"], x["title"]): (x["files"], x["pages"]) for x in zs["forms"]}
+    _run_case("Z1 様式番号と様式名で数える", "全角数字・空白をならし、番号と見出しごとにファイル数・ページ数", f"rc {rc} {got}",
+              rc == 0 and got.get(("別記様式第11", "自動火災報知設備（その1）")) == (1, 1) and got.get(("別記様式第16", "誘導灯及び誘導標識点検票")) == (1, 1)
+              and got.get(("（様式番号なし）", "（様式名なし）")) == (1, 1), rows)
+    alltxt = "".join(open(os.path.join(zout, f), encoding="utf-8-sig").read() for f in os.listdir(zout))
+    leak = [w for w in ("架空ビル", "架空マンション", "架空県", "000-0000", "架空 一郎", "架空一郎", "メモ") if w in alltxt]
+    _run_case("Z2 物件名・住所・氏名・ファイル名を出さない", "様式番号と様式名だけ", f"漏れ {leak}", not leak, rows)
+    rc2 = cs.main([os.path.join(REPO, "results"), "-o", zout])
+    _run_case("Z3 原本のフォルダがリポジトリの中", "数えずに止める", f"rc {rc2}", rc2 == 2, rows)
+    shutil.rmtree(zdir)
+
     # W1〜W2: measure の要約を人が読める表にまとめる（バトン 3(d)）
     import measure_report as mr
     rdir = os.path.join(outdir, "r-tmp"); os.makedirs(rdir, exist_ok=True)
