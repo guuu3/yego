@@ -1,0 +1,8 @@
+.demo-top { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 8px max(5vw, 16px); background: #fdf3d8; color: #3a2a00; font-size: 14px; border-bottom: 1px solid #e3c66b; }
+.demo-over { position: fixed; inset: 0; z-index: 1000; background: #f4f5f7; overflow: auto; padding-bottom: env(safe-area-inset-bottom, 0px); }
+.demo-bar { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: calc(10px + env(safe-area-inset-top, 0px)) max(5vw, 16px) 10px; background: #1f4e8c; color: #fff; }
+.demo-bar strong { overflow-wrap: anywhere; }
+.demo-msg { padding: 16px max(5vw, 16px); font-size: 16px; color: #1b1f24; }
+.demo-pages { max-width: 900px; margin: 0 auto; padding: 0 max(3vw, 12px) 24px; }
+.demo-page { background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.25); margin: 0 0 16px; }
+.demo-pno { text-align: center; font-size: 13px; color: #555; padding: 4px; background: #f4f5f7; }

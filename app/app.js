@@ -991,6 +991,6 @@
       navigator.serviceWorker.register("sw.js").catch(() => {});
     }
   }
-  window.YegoApp = { exportSpec, setValue, undo, sheetSummary, makePdf };
+  window.YegoApp = { exportSpec, importProperty, setValue, undo, sheetSummary, makePdf };
   boot();
 })();

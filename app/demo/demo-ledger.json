@@ -1,0 +1,59 @@
+{
+ "ledger": "inspectors",
+ "company": {
+  "name": "架空防災株式会社",
+  "tel": "000-0000-0000",
+  "address": "架空県架空市試験町4-5-6"
+ },
+ "inspectors": [
+  {
+   "id": "T01",
+   "name": "試験 太郎",
+   "address": "試験県試験市1-1",
+   "company": "架空防災株式会社",
+   "tel": "00-0000-0001",
+   "active": true,
+   "qualifications": {
+    "g_k1": {
+     "class": "甲",
+     "issue_date": "H31年3月18日",
+     "issue_no": "00211",
+     "governor": "試験県",
+     "course_ym": "R7年12月"
+    },
+    "k_d1": {
+     "issue_date": "R5年1月30日",
+     "issue_no": "100001",
+     "expiry": "R10年3月31日"
+    }
+   }
+  },
+  {
+   "id": "T02",
+   "name": "試験 花子",
+   "address": "試験県試験市2-2",
+   "company": "架空防災株式会社",
+   "tel": "00-0000-0002",
+   "active": true,
+   "qualifications": {
+    "g_o6": {
+     "issue_date": "R3年5月10日",
+     "issue_no": "01234",
+     "governor": "架空県",
+     "course_ym": "R6年4月"
+    },
+    "k_d1": {
+     "issue_date": "R2年1月30日",
+     "issue_no": "100002",
+     "expiry": "R7年3月31日"
+    }
+   }
+  },
+  {
+   "id": "T03",
+   "name": "退職 次郎",
+   "company": "架空防災株式会社",
+   "active": false
+  }
+ ]
+}

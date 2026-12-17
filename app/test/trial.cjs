@@ -269,6 +269,11 @@ async function run() {
   log.fields_with_value = spec.sheets.reduce((a, s) => a + Object.keys(s.data).length, 0);
   log.states = spec.sheets.reduce((a, s) => { for (const v of Object.values(s.field_states)) a[v] = (a[v] || 0) + 1; return a; }, {});
   fs.writeFileSync(path.join(OUT, "trial-log.json"), JSON.stringify(log, null, 1));
+  // 見本（app/demo）用：仕上がった物件と架空の台帳を書き出す（EXPORT_DEMO=<フォルダ> のときだけ）
+  if (process.env.EXPORT_DEMO) {
+    fs.writeFileSync(path.join(process.env.EXPORT_DEMO, "demo-property.json"), JSON.stringify(spec));
+    fs.copyFileSync(ledgerPath, path.join(process.env.EXPORT_DEMO, "demo-ledger.json"));
+  }
   console.log(JSON.stringify(log.total), "値の入った欄", log.fields_with_value, JSON.stringify(log.states));
   await browser.close();
   server.close();
