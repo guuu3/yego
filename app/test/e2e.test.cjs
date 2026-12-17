@@ -149,6 +149,53 @@ async function run() {
   check("S5 様式第1 の設備行から消火器具の帳票へリンクが付く", /設備行のリンク 1 件/.test(linksInfo) && !/付けられなかった/.test(linksInfo), linksInfo);
   await shot(page, "s5-pdf");
 
+  // S6 整理・製本：完了した物件を物件ファイルで社内の端末（別の保存領域）へ渡し、最終確認して製本する
+  const doneSpec = await page.evaluate(async (pid) => YegoApp.exportSpec(await YegoStore.get(pid)), pid);
+  const tmpd = require("os").tmpdir();
+  const goodF = path.join(tmpd, "yego-e2e-property.json"), badF = path.join(tmpd, "yego-e2e-property-oldver.json");
+  fs.writeFileSync(goodF, JSON.stringify(doneSpec));
+  const old = JSON.parse(JSON.stringify(doneSpec));
+  old.property.id = "pold";
+  old.sheets.find((s) => s.form_id === "KOKUJI-01-1").form_version = "0.3";
+  fs.writeFileSync(badF, JSON.stringify(old));
+  const octx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const op = await octx.newPage();
+  op.on("pageerror", (e) => errors.push(String(e)));
+  op.on("dialog", (d) => d.accept());
+  await op.goto(`${base}#/office`);
+  await op.waitForSelector("main");
+  await op.getByLabel("物件ファイル").setInputFiles(badF);
+  await op.waitForSelector(".block");
+  const badImp = await op.locator(".block").textContent();
+  check("S6 帳票の版が違う物件ファイルは取り込まない（別版は安全停止）", badImp.includes("版が違います") && (await op.evaluate(async () => (await YegoStore.all()).length)) === 0, badImp.slice(0, 90));
+  await op.getByLabel("物件ファイル").setInputFiles(goodF);
+  await op.waitForSelector(".card");
+  const oCard = await op.locator(".card").first().textContent();
+  check("S6 物件ファイルを取り込むと、完了した物件が製本待ちに出る", oCard.includes("試験ビル（ダミー）") && oCard.includes("完了（製本待ち）"), oCard.slice(0, 80));
+  await op.getByLabel("設備").selectOption("消火器具");
+  const nEq = await op.locator(".card").count();
+  await op.getByLabel("点検日（から）").fill("2099-01-01");
+  await op.getByLabel("点検日（から）").dispatchEvent("change");
+  check("S6 設備・点検日で絞り込める", nEq === 1 && (await op.locator(".card").count()) === 0, `設備で ${nEq} 件`);
+  await op.goto(`${base}#/office/${pid}`);
+  await op.waitForSelector("[data-s6=judgments]");
+  const bindBtn = op.getByRole("button", { name: "製本する（完了版 PDF を作る）" });
+  const noDl = await Promise.race([op.waitForEvent("download", { timeout: 1500 }).then(() => true).catch(() => false), bindBtn.click().then(() => new Promise((r) => setTimeout(() => r(false), 1600)))]);
+  check("S6 最終確認の項目を確かめないと製本しない", !noDl && (await op.evaluate(async (pid) => (await YegoStore.get(pid)).status, pid)) === "完了");
+  for (const c of await op.locator("main label.check input").all()) await c.check();
+  const [bdl] = await Promise.all([op.waitForEvent("download"), bindBtn.click()]);
+  const bhead = fs.readFileSync(await bdl.path()).subarray(0, 5).toString("latin1");
+  await op.waitForSelector("text=製本の記録");
+  const bp = await op.evaluate(async (pid) => YegoStore.get(pid), pid);
+  check("S6 製本すると完了版 PDF を作り、製本済みと記録が残る", bhead === "%PDF-" && bp.status === "製本済み" && bp.bound.length === 1 && bp.bound[0].pages === 6, JSON.stringify(bp.bound));
+  await op.evaluate(async (pid) => { const p = await YegoStore.get(pid); YegoApp.setValue(p, "bekki-1", "site_name", "試験ビル（直し）"); await YegoStore.put(p); }, pid);
+  await op.reload();   // 同じ URL への goto は画面を作り直さない
+  await op.waitForSelector("[data-s6=judgments]");
+  const reTxt = await op.locator(".block:not(.prov)").first().textContent();
+  check("S6 製本後に値を直すと入力中に戻り、製本できない（記録は残る）", reTxt.includes("まだ完了していません") && (await op.getByRole("button", { name: "もう一度製本する" }).count()) === 0
+    && (await op.locator("text=製本の記録").count()) === 1, reTxt.slice(0, 60));
+  await octx.close();
+
   // S4 プレビュー
   await page.goto(`${base}#/p/${pid}/s/kokuji-01-1/preview`);
   await page.waitForSelector(".preview svg");

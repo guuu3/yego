@@ -74,7 +74,7 @@ textarea.inp { font-family: inherit; line-height: 1.5; resize: vertical; }
 .dlg h2 { margin-top: 0; }
 .dlg .inp { margin: 6px 0; }
 .check { display: flex; gap: 10px; align-items: center; min-height: 48px; font-size: 16px; }
-.check input { width: 24px; height: 24px; }
+.check input { width: 24px; height: 24px; flex-shrink: 0; }
 
 /* S3 点検入力：スマホは縦1カラム（下に入力パネル）、タブレットは横2ペイン（design v1 §6） */
 .s3 { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: calc(100vh - 56px - 72px); }

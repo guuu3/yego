@@ -158,7 +158,7 @@
       const hits = all.filter((p) => !term || (p.name + " " + (p.address || "")).includes(term));
       if (!hits.length) list.append(h("p", { class: "empty" }, all.length ? "見つかりません" : "物件がまだありません。「新しい物件」から始めます"));
       for (const p of hits) {
-        const st = p.status === "完了" ? badge("完了（共有待ち）", "doc-done") : badge("入力中", "doc-work");
+        const st = statusBadge(p);
         list.append(h("a", { class: "card", href: `#/p/${p.id}` }, h("div", { class: "card-top" }, st),
           h("div", { class: "card-title" }, p.name), h("div", { class: "card-sub" }, p.address || ""),
           h("div", { class: "card-sub" }, `帳票 ${p.sheets.length} 枚・更新 ${(p.updated || "").slice(0, 16).replace("T", " ")}`)));
@@ -168,7 +168,7 @@
     draw();
     $app.replaceChildren(header("物件一覧"), h("main", { class: "wrap" }, provBadge(),
       h("div", { class: "row" }, q, h("button", { class: "btn primary", onclick: newProperty }, "＋ 新しい物件")), list,
-      h("div", { class: "row" }, h("a", { class: "btn", href: "#/ledger" }, hasLedger() ? `点検者台帳（${(LEDGERS.inspectors.inspectors || []).filter((x) => x.active !== false).length} 人）` : "点検者台帳（未登録）"))));
+      h("div", { class: "row" }, h("a", { class: "btn", href: "#/office" }, "整理・製本（社内）"), h("a", { class: "btn", href: "#/ledger" }, hasLedger() ? `点検者台帳（${(LEDGERS.inspectors.inspectors || []).filter((x) => x.active !== false).length} 人）` : "点検者台帳（未登録）"))));
   }
 
   function newProperty() {
@@ -643,10 +643,8 @@
     return out;
   }
 
-  async function s5(pid) {
-    const p = await S.get(pid);
-    if (!p) return go("#/");
-    await syncLedger(p);
+  /** 完了（S5）・製本（S6）の前の確かめ。止める理由と、合格に数えない判定の数 */
+  function checkProperty(p) {
     const rows = p.sheets.map((sh) => ({ sh, sm: sheetSummary(p, sh) }));
     const blockers = [];
     for (const { sh, sm } of rows) {
@@ -657,9 +655,19 @@
     }
     blockers.push(...provisionalBlockers(p));
     const notCounted = rows.reduce((a, { sm }) => a + sm.ev.judgments["未入力"] + sm.ev.judgments["未確認"] + sm.ev.judgments["要確認"], 0);
+    return { rows, blockers, notCounted };
+  }
+  const STATUS_BADGE = { "完了": ["完了（共有待ち）", "doc-done"], "製本済み": ["製本済み", "doc-done"] };
+  const statusBadge = (p, office) => office && p.status === "完了" ? badge("完了（製本待ち）", "doc-done") : badge(...(STATUS_BADGE[p.status] || ["入力中", "doc-work"]));
+
+  async function s5(pid) {
+    const p = await S.get(pid);
+    if (!p) return go("#/");
+    await syncLedger(p);
+    const { rows, blockers, notCounted } = checkProperty(p);
     const ack = h("input", { type: "checkbox", id: "ack" });
     const out = h("div", { class: "pdf-out" });
-    const stBadge = p.status === "完了" ? badge("完了（共有待ち）", "doc-done") : badge("入力中", "doc-work");
+    const stBadge = statusBadge(p);
     const doneBtn = h("button", { class: "btn primary", disabled: blockers.length ? true : null, onclick: async () => {
       if (notCounted && !ack.checked) return alert("未入力・未確認・要確認の判定が合格に数えられないことを確認してください。");
       const r = await makePdf(p, out, false);
@@ -755,11 +763,11 @@
     return {
       $comment: "yEgo アプリから書き出したパッケージ仕様。リポジトリの直下に置いて tools/formkit/package.py で PDF を作る",
       package_id: p.id,
-      property: { name: p.name, address: p.address, status: p.status, exported: new Date().toISOString() },
+      property: { id: p.id, name: p.name, address: p.address, created: p.created, updated: p.updated, status: p.status, bound: p.bound || [], exported: new Date().toISOString() },
       sheets: p.sheets.map((sh) => {
         const form = formById(sh.form_id);
         if (sh.series) seriesN[sh.series] = (seriesN[sh.series] || 0) + 1;
-        return { key: sh.key, definition: form.definition_path, data: plainValues(p, sh.key), equipment: form.equipment || null,
+        return { key: sh.key, form_id: sh.form_id, definition: form.definition_path, data: plainValues(p, sh.key), equipment: form.equipment || null,
           series: sh.series, form_version: sh.version,
           field_states: Object.fromEntries(Object.entries(sheetVals(p, sh.key)).map(([k, x]) => [k, x.state])) };
       }),
@@ -776,6 +784,136 @@
     document.body.append(a);
     a.click();
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+
+  // ------------------------------------------------------------ S6 整理・製本（社内側。design v1 §S6 の最小限。端末・人数・承認者は未決 A-1）
+  /**
+   * 物件ファイル（S5 の「入力データを書き出す」と同じパッケージ仕様）から物件を作り直す。端末から社内の端末へ渡すため（同期は未設計）。
+   * 帳票の版が端末の定義と違う・定義に無い欄がある・状態が読めないものは取り込まない（別版は安全停止）
+   */
+  function importProperty(spec) {
+    const errs = [];
+    const pr = spec && spec.property;
+    if (!pr || !pr.id || !pr.name || !Array.isArray(spec.sheets)) return { errs: ["yEgo の物件ファイルではありません（property・sheets がありません）"] };
+    const STATES = new Set(["引き継ぎ", "確認済み", "入力済み", "変更済み"]);
+    const p = { id: pr.id, name: pr.name, address: pr.address || "", created: pr.created || pr.exported, status: ["完了", "製本済み"].includes(pr.status) ? pr.status : "入力中",
+      bound: Array.isArray(pr.bound) ? pr.bound : [], sheets: [], values: {}, history: Array.isArray(spec.history) ? spec.history : [] };
+    for (const s of spec.sheets) {
+      const fid = s.form_id || ((s.definition || "").split("/").pop() || "").replace(/\.v[\d.]+\.json$/, "");
+      const form = FORMS.forms.find((f) => f.form_id === fid);
+      if (!form) { errs.push(`${s.key}：様式 ${fid || "（不明）"} がこの端末にありません`); continue; }
+      if (s.form_version && s.form_version !== form.version) { errs.push(`${s.key}：様式 ${fid} の版が違います（ファイル v${s.form_version}、端末 v${form.version}）。別版として扱うため取り込みません`); continue; }
+      const ids = new Set(form.fields.map((f) => f.id));
+      const vals = {};
+      for (const [k, v] of Object.entries(s.data || {})) {
+        const st = (s.field_states || {})[k] || "入力済み";
+        if (!ids.has(k)) { errs.push(`${s.key}：定義に無い欄 ${k}`); continue; }
+        if (!STATES.has(st)) { errs.push(`${s.key}：${k} の状態「${st}」が読めません`); continue; }
+        vals[k] = { v: String(v), state: st };
+      }
+      p.sheets.push({ key: s.key, form_id: fid, version: form.version, series: s.series || null });
+      p.values[s.key] = vals;
+    }
+    return errs.length ? { errs } : { p };
+  }
+
+  /** 点検日（点検票その１などの点検年月日の至、無ければ自）。絞り込みと表示に使う */
+  function inspectDateOf(p) {
+    for (const sh of p.sheets) {
+      const v = plainValues(p, sh.key);
+      if (v.inspect_to || v.inspect_from) return v.inspect_to || v.inspect_from;
+    }
+    return "";
+  }
+  const equipmentOf = (p) => [...new Set(p.sheets.map((sh) => formById(sh.form_id).equipment).filter(Boolean))];
+
+  async function s6() {
+    const all = (await S.all()).sort((a, b) => (b.updated || "").localeCompare(a.updated || ""));
+    const q = h("input", { type: "search", class: "search", placeholder: "物件名・住所で探す", "aria-label": "物件を探す" });
+    const from = h("input", { type: "date", class: "inp", "aria-label": "点検日（から）" });
+    const to = h("input", { type: "date", class: "inp", "aria-label": "点検日（まで）" });
+    const eqs = [...new Set(all.flatMap(equipmentOf))];
+    const eqSel = h("select", { class: "inp", "aria-label": "設備" }, h("option", { value: "" }, "すべての設備"), ...eqs.map((e) => h("option", { value: e }, e)));
+    const stSel = h("select", { class: "inp", "aria-label": "状態" }, ...[["完了", "完了（製本待ち）"], ["製本済み", "製本済み"], ["", "すべて"]].map(([v, t]) => h("option", { value: v }, t)));
+    const list = h("div", { class: "cards" });
+    const num = (d) => { const n = C.parseJpDate(d); return n === null ? null : n; };
+    const ymd = (x) => x ? parseInt(x.replace(/-/g, ""), 10) : null;
+    const draw = () => {
+      list.replaceChildren();
+      const term = q.value.trim(), a = ymd(from.value), b = ymd(to.value);
+      const hits = all.filter((p) => (!stSel.value || p.status === stSel.value) && (!term || (p.name + " " + (p.address || "")).includes(term))
+        && (!eqSel.value || equipmentOf(p).includes(eqSel.value))
+        && (!(a || b) || ((d) => d !== null && (!a || d >= a) && (!b || d <= b))(num(inspectDateOf(p)))));
+      if (!hits.length) list.append(h("p", { class: "empty" }, "当てはまる物件がありません（点検日で絞ると、点検日の読めない物件は出ません）"));
+      for (const p of hits) {
+        list.append(h("a", { class: "card", href: `#/office/${p.id}` }, h("div", { class: "card-top" }, statusBadge(p, true)),
+          h("div", { class: "card-title" }, p.name), h("div", { class: "card-sub" }, p.address || ""),
+          h("div", { class: "card-sub" }, `点検日 ${inspectDateOf(p) || "（未入力）"}・${equipmentOf(p).join("・") || "設備なし"}`)));
+      }
+    };
+    for (const el of [q, from, to, eqSel, stSel]) el.addEventListener(el === q ? "input" : "change", draw);
+    draw();
+    const out = h("div", {});
+    const file = h("input", { type: "file", accept: ".json,application/json", "aria-label": "物件ファイル" });
+    file.addEventListener("change", async () => {
+      const fl = file.files[0];
+      if (!fl) return;
+      let spec;
+      try { spec = JSON.parse(await fl.text()); } catch (e) { out.replaceChildren(h("div", { class: "block" }, h("h3", {}, "JSON として読めません"), h("p", {}, e.message))); return; }
+      const r = importProperty(spec);
+      if (r.errs) { out.replaceChildren(h("div", { class: "block" }, h("h3", {}, "取り込みませんでした"), h("ul", {}, ...r.errs.slice(0, 30).map((x) => h("li", {}, x))))); return; }
+      const cur = await S.get(r.p.id);
+      if (cur && !confirm(`「${cur.name}」はこの端末にもあります（更新 ${(cur.updated || "").slice(0, 16).replace("T", " ")}）。ファイルの内容（書き出し ${(spec.property.exported || "").slice(0, 16).replace("T", " ")}）で置き換えますか。`)) return;
+      await S.put(r.p);
+      toast(`「${r.p.name}」を取り込みました`);
+      s6();
+    });
+    $app.replaceChildren(header("整理・製本", "#/"), h("main", { class: "wrap" },
+      h("p", {}, "完了した物件を最終確認し、製本（完了版 PDF を作って保管済みにする）します。"),
+      h("div", { class: "row" }, q, stSel, eqSel),
+      h("div", { class: "row" }, h("span", { class: "small" }, "点検日"), from, h("span", {}, "〜"), to),
+      list,
+      h("h2", {}, "物件ファイルを取り込む"),
+      h("p", { class: "small" }, "現場の端末の「入力データを書き出す」で作ったファイルを、この端末に取り込みます（同期の仕組みはまだありません）。点検者台帳は含まれません。"),
+      h("label", { class: "check" }, file), out));
+  }
+
+  const FINAL_CHECKS = [
+    "物件名・所在地・点検日が正しい",
+    "不良・要確認の判定と、その備考を読んだ",
+    "点検者と資格の欄を、台帳ではなく本人の資格証で確かめた（または確かめなくてよい運用である）",
+  ];
+  async function s6check(pid) {
+    const p = await S.get(pid);
+    if (!p) return go("#/office");
+    await syncLedger(p);
+    const { rows, blockers, notCounted } = checkProperty(p);
+    if (p.status === "入力中") blockers.unshift("まだ完了していません（現場の「共有・保存」で完了にしてから製本します）");
+    const checks = FINAL_CHECKS.map((t) => h("label", { class: "check" }, h("input", { type: "checkbox" }), " " + t));
+    const out = h("div", { class: "pdf-out" });
+    const bindBtn = h("button", { class: "btn primary", disabled: blockers.length ? true : null, onclick: async () => {
+      if (checks.some((c) => !c.querySelector("input").checked)) return alert("最終確認の項目をすべて確かめてください。");
+      const r = await makePdf(p, out, false);
+      if (!r) return;
+      p.status = "製本済み";
+      (p.bound = p.bound || []).push({ at: new Date().toISOString(), pages: r.pages, fields: r.fields_total, forms: p.sheets.map((s) => `${s.form_id} v${s.version}`) });
+      await S.put(p);
+      toast("製本しました。PDF を保存しました。");
+      s6check(pid);
+    } }, p.status === "製本済み" ? "もう一度製本する" : "製本する（完了版 PDF を作る）");
+    const judg = {};
+    for (const { sm } of rows) for (const [k, n] of Object.entries(sm.ev.judgments)) judg[k] = (judg[k] || 0) + n;
+    $app.replaceChildren(header("最終確認：" + p.name, "#/office"), h("main", { class: "wrap" },
+      h("div", { class: "card-top" }, statusBadge(p, true)), provBadge(),
+      h("p", {}, `${p.address || "（所在地なし）"}・点検日 ${inspectDateOf(p) || "（未入力）"}・帳票 ${p.sheets.length} 枚`),
+      h("p", { class: "small", "data-s6": "judgments" }, "判定：", Object.entries(judg).filter(([, n]) => n).map(([k, n]) => `${k} ${n}`).join("・") || "なし",
+        notCounted ? `（未入力・未確認・要確認 ${notCounted} 件は合格に数えていません）` : ""),
+      (p.bound || []).length ? h("div", { class: "card" }, h("h3", {}, "製本の記録"), h("ul", {}, ...p.bound.map((b) => h("li", {}, `${b.at.slice(0, 16).replace("T", " ")}・${b.pages} ページ・欄 ${b.fields}`)))) : null,
+      blockers.length ? h("div", { class: "block" }, h("h3", {}, "製本できない理由"), h("ul", {}, ...blockers.map((b) => h("li", {}, b)))) : null,
+      h("h2", {}, "最終確認"), ...checks,
+      h("div", { class: "row" }, bindBtn, h("a", { class: "btn", href: `#/p/${p.id}` }, "帳票を開く")),
+      h("p", { class: "small" }, "製本した後に値を直すと「入力中」に戻り、完了と製本をやり直します（作った PDF は書き換えません）。誰が確かめたかの記録は、利用者の識別（未決 A-3）が決まってから足します。"),
+      out));
   }
 
   // ------------------------------------------------------------ 点検者台帳（バトン 3(b)。design に画面が無いため最小限。円卓で確認中）
@@ -828,6 +966,8 @@
     if (parts[0] === "p" && parts[2] === "s") return s3(parts[1], parts[3], qs.get("f"));
     if (parts[0] === "p" && parts[2] === "share") return s5(parts[1]);
     if (parts[0] === "ledger") return ledgerScreen();
+    if (parts[0] === "office" && parts[1]) return s6check(parts[1]);
+    if (parts[0] === "office") return s6();
     if (parts[0] === "p") return s2(parts[1]);
     return s1();
   }
