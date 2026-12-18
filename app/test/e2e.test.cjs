@@ -332,6 +332,37 @@ async function run() {
     po.company_name && po.company_name.v === "架空防災株式会社" && po.company_name.state === "引き継ぎ", JSON.stringify(po).slice(0, 120));
   await tctx.close();
 
+  // ---------------------------------------------------------------- 全設備への拡大（2026-12-18）：新しい設備の帳票が並び、入力と連動ルールが効く
+  const actx = await browser.newContext({ ...devices["iPhone 13"] });
+  const ap = await actx.newPage();
+  ap.on("pageerror", (e) => errors.push(String(e)));
+  ap.on("dialog", (d) => d.accept());
+  await ap.goto(base);
+  await ap.getByRole("button", { name: "＋ 新しい物件" }).click();
+  await ap.getByLabel("物件名").fill("全設備の試験（ダミー）");
+  const NEW_EQ = ["非常警報器具及び設備", "避難器具", "誘導灯及び誘導標識", "消防用水", "連結送水管"];
+  for (const eq of NEW_EQ) await ap.locator("dialog label.check", { hasText: eq }).locator("input").check();
+  await ap.getByRole("button", { name: "作る" }).click();
+  await ap.waitForSelector(".sheet");
+  const at = await ap.locator(".sheet .card-title").allTextContents();
+  const want = ["非常警報器具及び設備点検票（その１）", "非常警報器具及び設備点検票（その３）", "避難器具点検票（その２）",
+    "避難器具設備記録表", "誘導灯及び誘導標識点検票（その２）", "消防用水点検票", "連結送水管点検票（その３）"];
+  check("全設備：新しい5設備を選ぶと、共通様式3＋12型の帳票が並ぶ", at.length === 15 && want.every((w) => at.some((t) => t.includes(w))), `${at.length} 枚`);
+  const apid = (await ap.evaluate(() => location.hash)).split("/")[2];
+  await openField(ap, base, apid, "kokuji-20-1", "r02_judge", "");
+  await ap.getByRole("button", { name: "×" }).click();
+  await openField(ap, base, apid, "kokuji-20-1", "r02_defect", "");
+  const ar = await ap.locator(".editor .rule").allTextContents();
+  check("全設備：連結送水管 その1 で判定 × にすると、不良内容が必須になる", ar.some((t) => t.includes("不良内容が必須")), ar.join());
+  await openField(ap, base, apid, "kokuji-20-2", "r19_content_mpa", " input.inp");
+  await ap.locator(".editor input.inp").fill("0.70");
+  await ap.getByRole("button", { name: "確定" }).click();
+  await ap.waitForTimeout(200);
+  const av = await ap.evaluate(async (id) => ((await YegoStore.get(id)).values["kokuji-20-2"] || {}).r19_content_mpa, apid);
+  check("全設備：単位の手前の欄（ポンプ性能 ＭＰａ）に値が入る", av && av.v === "0.70", JSON.stringify(av));
+  await shot(ap, "all-equipment");
+  await actx.close();
+
   check("画面のエラーなし", errors.length === 0, errors.slice(0, 3).join(" | "));
   await browser.close();
   server.close();

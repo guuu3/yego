@@ -1,0 +1,17 @@
+{
+ "$comment": "匿名のダミーデータ（実在の物件・人物ではない）。setsubi_v0_2.py が作る",
+ "site_name": "試験ビル（ダミー）",
+ "r1_j1": "○",
+ "r1_j2": "○",
+ "judge_year1": "2026",
+ "judge_month1": "4",
+ "judge_month2": "10",
+ "r1_floor": "2",
+ "r1_room": "201",
+ "r1_place": "ベランダ",
+ "r1_kind": "ハッチ式",
+ "r1_maker": "架空防災",
+ "r1_model": "第00-0号",
+ "r1_made": "20",
+ "r1_length": "2.0"
+}

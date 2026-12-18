@@ -1,0 +1,5785 @@
+{
+ "form_id": "KOKUJI-20-2",
+ "title": "連結送水管点検票（その２）",
+ "legal_basis": "平成14年消防庁告示第14号 別記様式第20（その2）",
+ "family": "設備様式",
+ "equipment": "連結送水管",
+ "links": [],
+ "lineage": "Microsoft Print To PDF 系・配置B（全体が x −8.40pt 平行移動）の原本1件を、x +8.40 で配置A に換算した座標（枠左端 x=36.48、用紙 595.32×841.92）。換算の検証: 同じファイルの消火器具3型で、既存定義（配置A）と罫線・固定文字が全て一致",
+ "geometry_status": "取得済み（2026-12-18、Claude Code。実際の点検ファイル1件の実測。§4 の手順のうちホールドアウト照合を除く）。座標源が1件だけのため、別物件での照合（罫線・印字の一致確認）は未実施。open_questions を参照",
+ "$comment": "連結送水管点検票（その２）の帳票定義。v0.2：実際の点検ファイル1件の実測で座標を確定（配置B を配置A に換算）。別物件での照合は未実施",
+ "fields": [
+  {
+   "id": "r01_content",
+   "label": "加圧送水装置 起動装置 直接操作部 周囲の状況 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    172.56,
+    773.4,
+    354.72,
+    791.04
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r01_judge",
+   "label": "加圧送水装置 起動装置 直接操作部 周囲の状況 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    354.72,
+    773.4,
+    380.28,
+    791.04
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r01_defect",
+   "label": "加圧送水装置 起動装置 直接操作部 周囲の状況 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    380.28,
+    773.4,
+    453.72,
+    791.04
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r01_action",
+   "label": "加圧送水装置 起動装置 直接操作部 周囲の状況 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    453.72,
+    773.4,
+    534.0,
+    791.04
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r02_content",
+   "label": "加圧送水装置 起動装置 直接操作部 外形 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    172.56,
+    755.4,
+    354.72,
+    773.4
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r02_judge",
+   "label": "加圧送水装置 起動装置 直接操作部 外形 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    354.72,
+    755.4,
+    380.28,
+    773.4
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r02_defect",
+   "label": "加圧送水装置 起動装置 直接操作部 外形 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    380.28,
+    755.4,
+    453.72,
+    773.4
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r02_action",
+   "label": "加圧送水装置 起動装置 直接操作部 外形 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    453.72,
+    755.4,
+    534.0,
+    773.4
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r03_content",
+   "label": "加圧送水装置 起動装置 直接操作部 表示 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    172.56,
+    737.4,
+    354.72,
+    755.4
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r03_judge",
+   "label": "加圧送水装置 起動装置 直接操作部 表示 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    354.72,
+    737.4,
+    380.28,
+    755.4
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r03_defect",
+   "label": "加圧送水装置 起動装置 直接操作部 表示 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    380.28,
+    737.4,
+    453.72,
+    755.4
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r03_action",
+   "label": "加圧送水装置 起動装置 直接操作部 表示 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    453.72,
+    737.4,
+    534.0,
+    755.4
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r04_content",
+   "label": "加圧送水装置 起動装置 直接操作部 機能 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    172.56,
+    719.4,
+    354.72,
+    737.4
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r04_judge",
+   "label": "加圧送水装置 起動装置 直接操作部 機能 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    354.72,
+    719.4,
+    380.28,
+    737.4
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r04_defect",
+   "label": "加圧送水装置 起動装置 直接操作部 機能 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    380.28,
+    719.4,
+    453.72,
+    737.4
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r04_action",
+   "label": "加圧送水装置 起動装置 直接操作部 機能 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    453.72,
+    719.4,
+    534.0,
+    737.4
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r05_content",
+   "label": "加圧送水装置 起動装置 遠隔操作部 周囲の状況 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    172.56,
+    701.4,
+    354.72,
+    719.4
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r05_judge",
+   "label": "加圧送水装置 起動装置 遠隔操作部 周囲の状況 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    354.72,
+    701.4,
+    380.28,
+    719.4
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r05_defect",
+   "label": "加圧送水装置 起動装置 遠隔操作部 周囲の状況 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    380.28,
+    701.4,
+    453.72,
+    719.4
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r05_action",
+   "label": "加圧送水装置 起動装置 遠隔操作部 周囲の状況 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    453.72,
+    701.4,
+    534.0,
+    719.4
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r06_content",
+   "label": "加圧送水装置 起動装置 遠隔操作部 外形 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    172.56,
+    683.4,
+    354.72,
+    701.4
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r06_judge",
+   "label": "加圧送水装置 起動装置 遠隔操作部 外形 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    354.72,
+    683.4,
+    380.28,
+    701.4
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r06_defect",
+   "label": "加圧送水装置 起動装置 遠隔操作部 外形 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    380.28,
+    683.4,
+    453.72,
+    701.4
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r06_action",
+   "label": "加圧送水装置 起動装置 遠隔操作部 外形 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    453.72,
+    683.4,
+    534.0,
+    701.4
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r07_content",
+   "label": "加圧送水装置 起動装置 遠隔操作部 表示 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    172.56,
+    665.4,
+    354.72,
+    683.4
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r07_judge",
+   "label": "加圧送水装置 起動装置 遠隔操作部 表示 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    354.72,
+    665.4,
+    380.28,
+    683.4
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r07_defect",
+   "label": "加圧送水装置 起動装置 遠隔操作部 表示 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    380.28,
+    665.4,
+    453.72,
+    683.4
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r07_action",
+   "label": "加圧送水装置 起動装置 遠隔操作部 表示 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    453.72,
+    665.4,
+    534.0,
+    683.4
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r08_content",
+   "label": "加圧送水装置 起動装置 遠隔操作部 機能 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    172.56,
+    647.4,
+    354.72,
+    665.4
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定",
+   "layout": "options"
+  },
+  {
+   "id": "r08_judge",
+   "label": "加圧送水装置 起動装置 遠隔操作部 機能 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    354.72,
+    647.4,
+    380.28,
+    665.4
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r08_defect",
+   "label": "加圧送水装置 起動装置 遠隔操作部 機能 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    380.28,
+    647.4,
+    453.72,
+    665.4
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r08_action",
+   "label": "加圧送水装置 起動装置 遠隔操作部 機能 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    453.72,
+    647.4,
+    534.0,
+    665.4
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r09_content",
+   "label": "加圧送水装置 電動機 外形 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    172.56,
+    629.4,
+    354.72,
+    647.4
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r09_judge",
+   "label": "加圧送水装置 電動機 外形 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    354.72,
+    629.4,
+    380.28,
+    647.4
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r09_defect",
+   "label": "加圧送水装置 電動機 外形 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    380.28,
+    629.4,
+    453.72,
+    647.4
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r09_action",
+   "label": "加圧送水装置 電動機 外形 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    453.72,
+    629.4,
+    534.0,
+    647.4
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r10_content",
+   "label": "加圧送水装置 電動機 回転軸 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    172.56,
+    611.4,
+    354.72,
+    629.4
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r10_judge",
+   "label": "加圧送水装置 電動機 回転軸 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    354.72,
+    611.4,
+    380.28,
+    629.4
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r10_defect",
+   "label": "加圧送水装置 電動機 回転軸 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    380.28,
+    611.4,
+    453.72,
+    629.4
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r10_action",
+   "label": "加圧送水装置 電動機 回転軸 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    453.72,
+    611.4,
+    534.0,
+    629.4
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r11_content",
+   "label": "加圧送水装置 電動機 軸受部 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    172.56,
+    593.4,
+    354.72,
+    611.4
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r11_judge",
+   "label": "加圧送水装置 電動機 軸受部 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    354.72,
+    593.4,
+    380.28,
+    611.4
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r11_defect",
+   "label": "加圧送水装置 電動機 軸受部 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    380.28,
+    593.4,
+    453.72,
+    611.4
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r11_action",
+   "label": "加圧送水装置 電動機 軸受部 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    453.72,
+    593.4,
+    534.0,
+    611.4
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r12_content",
+   "label": "加圧送水装置 電動機 軸継手 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    172.56,
+    575.76,
+    354.72,
+    593.4
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r12_judge",
+   "label": "加圧送水装置 電動機 軸継手 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    354.72,
+    575.76,
+    380.28,
+    593.4
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r12_defect",
+   "label": "加圧送水装置 電動機 軸継手 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    380.28,
+    575.76,
+    453.72,
+    593.4
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r12_action",
+   "label": "加圧送水装置 電動機 軸継手 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    453.72,
+    575.76,
+    534.0,
+    593.4
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r13_content",
+   "label": "加圧送水装置 電動機 機能 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    172.56,
+    557.76,
+    354.72,
+    575.76
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r13_judge",
+   "label": "加圧送水装置 電動機 機能 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    354.72,
+    557.76,
+    380.28,
+    575.76
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r13_defect",
+   "label": "加圧送水装置 電動機 機能 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    380.28,
+    557.76,
+    453.72,
+    575.76
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r13_action",
+   "label": "加圧送水装置 電動機 機能 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    453.72,
+    557.76,
+    534.0,
+    575.76
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r14_content",
+   "label": "加圧送水装置 ポンプ 外形 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    172.56,
+    539.76,
+    354.72,
+    557.76
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r14_judge",
+   "label": "加圧送水装置 ポンプ 外形 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    354.72,
+    539.76,
+    380.28,
+    557.76
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r14_defect",
+   "label": "加圧送水装置 ポンプ 外形 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    380.28,
+    539.76,
+    453.72,
+    557.76
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r14_action",
+   "label": "加圧送水装置 ポンプ 外形 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    453.72,
+    539.76,
+    534.0,
+    557.76
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r15_content",
+   "label": "加圧送水装置 ポンプ 回転軸 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    172.56,
+    521.76,
+    354.72,
+    539.76
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r15_judge",
+   "label": "加圧送水装置 ポンプ 回転軸 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    354.72,
+    521.76,
+    380.28,
+    539.76
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r15_defect",
+   "label": "加圧送水装置 ポンプ 回転軸 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    380.28,
+    521.76,
+    453.72,
+    539.76
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r15_action",
+   "label": "加圧送水装置 ポンプ 回転軸 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    453.72,
+    521.76,
+    534.0,
+    539.76
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r16_content",
+   "label": "加圧送水装置 ポンプ 軸受部 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    172.56,
+    503.76,
+    354.72,
+    521.76
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r16_judge",
+   "label": "加圧送水装置 ポンプ 軸受部 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    354.72,
+    503.76,
+    380.28,
+    521.76
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r16_defect",
+   "label": "加圧送水装置 ポンプ 軸受部 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    380.28,
+    503.76,
+    453.72,
+    521.76
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r16_action",
+   "label": "加圧送水装置 ポンプ 軸受部 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    453.72,
+    503.76,
+    534.0,
+    521.76
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r17_content",
+   "label": "加圧送水装置 ポンプ グランド部 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    172.56,
+    485.76,
+    354.72,
+    503.76
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r17_judge",
+   "label": "加圧送水装置 ポンプ グランド部 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    354.72,
+    485.76,
+    380.28,
+    503.76
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r17_defect",
+   "label": "加圧送水装置 ポンプ グランド部 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    380.28,
+    485.76,
+    453.72,
+    503.76
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r17_action",
+   "label": "加圧送水装置 ポンプ グランド部 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    453.72,
+    485.76,
+    534.0,
+    503.76
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r18_content",
+   "label": "加圧送水装置 ポンプ 連成計・圧力計 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    172.56,
+    467.76,
+    354.72,
+    485.76
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r18_judge",
+   "label": "加圧送水装置 ポンプ 連成計・圧力計 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    354.72,
+    467.76,
+    380.28,
+    485.76
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r18_defect",
+   "label": "加圧送水装置 ポンプ 連成計・圧力計 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    380.28,
+    467.76,
+    453.72,
+    485.76
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r18_action",
+   "label": "加圧送水装置 ポンプ 連成計・圧力計 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    453.72,
+    467.76,
+    534.0,
+    485.76
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r19_content_mpa",
+   "label": "加圧送水装置 ポンプ 性能 内容（圧力 ＭＰａ）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "align": "right",
+   "rect": [
+    172.56,
+    449.76,
+    235.7,
+    467.76
+   ],
+   "note": "内容欄の中の印字（単位）の手前まで。左右の端は印字文字の実測位置（罫線ではない）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r19_content_lmin",
+   "label": "加圧送水装置 ポンプ 性能 内容（流量 L/ｍｉｎ）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "align": "right",
+   "rect": [
+    261.7,
+    449.76,
+    324.5,
+    467.76
+   ],
+   "note": "内容欄の中の印字（単位）の手前まで。左右の端は印字文字の実測位置（罫線ではない）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r19_judge",
+   "label": "加圧送水装置 ポンプ 性能 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    354.72,
+    449.76,
+    380.28,
+    467.76
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r19_defect",
+   "label": "加圧送水装置 ポンプ 性能 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    380.28,
+    449.76,
+    453.72,
+    467.76
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r19_action",
+   "label": "加圧送水装置 ポンプ 性能 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    453.72,
+    449.76,
+    534.0,
+    467.76
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r20_content",
+   "label": "加圧送水装置 呼水装置 呼水槽 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    172.56,
+    431.76,
+    354.72,
+    449.76
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r20_judge",
+   "label": "加圧送水装置 呼水装置 呼水槽 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    354.72,
+    431.76,
+    380.28,
+    449.76
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r20_defect",
+   "label": "加圧送水装置 呼水装置 呼水槽 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    380.28,
+    431.76,
+    453.72,
+    449.76
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r20_action",
+   "label": "加圧送水装置 呼水装置 呼水槽 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    453.72,
+    431.76,
+    534.0,
+    449.76
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r21_content",
+   "label": "加圧送水装置 呼水装置 バルブ類 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    172.56,
+    413.76,
+    354.72,
+    431.76
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r21_judge",
+   "label": "加圧送水装置 呼水装置 バルブ類 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    354.72,
+    413.76,
+    380.28,
+    431.76
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r21_defect",
+   "label": "加圧送水装置 呼水装置 バルブ類 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    380.28,
+    413.76,
+    453.72,
+    431.76
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r21_action",
+   "label": "加圧送水装置 呼水装置 バルブ類 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    453.72,
+    413.76,
+    534.0,
+    431.76
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r22_content",
+   "label": "加圧送水装置 呼水装置 自動給水装置 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    172.56,
+    395.76,
+    354.72,
+    413.76
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r22_judge",
+   "label": "加圧送水装置 呼水装置 自動給水装置 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    354.72,
+    395.76,
+    380.28,
+    413.76
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r22_defect",
+   "label": "加圧送水装置 呼水装置 自動給水装置 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    380.28,
+    395.76,
+    453.72,
+    413.76
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r22_action",
+   "label": "加圧送水装置 呼水装置 自動給水装置 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    453.72,
+    395.76,
+    534.0,
+    413.76
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r23_content",
+   "label": "加圧送水装置 呼水装置 減水警報装置 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    172.56,
+    377.76,
+    354.72,
+    395.76
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r23_judge",
+   "label": "加圧送水装置 呼水装置 減水警報装置 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    354.72,
+    377.76,
+    380.28,
+    395.76
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r23_defect",
+   "label": "加圧送水装置 呼水装置 減水警報装置 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    380.28,
+    377.76,
+    453.72,
+    395.76
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r23_action",
+   "label": "加圧送水装置 呼水装置 減水警報装置 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    453.72,
+    377.76,
+    534.0,
+    395.76
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r24_content",
+   "label": "中間水槽等 中間水槽 外形 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    172.56,
+    360.12,
+    354.72,
+    377.76
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r24_judge",
+   "label": "中間水槽等 中間水槽 外形 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    354.72,
+    360.12,
+    380.28,
+    377.76
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r24_defect",
+   "label": "中間水槽等 中間水槽 外形 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    380.28,
+    360.12,
+    453.72,
+    377.76
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r24_action",
+   "label": "中間水槽等 中間水槽 外形 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    453.72,
+    360.12,
+    534.0,
+    377.76
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r25_content",
+   "label": "中間水槽等 中間水槽 水状 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    172.56,
+    342.12,
+    354.72,
+    360.12
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r25_judge",
+   "label": "中間水槽等 中間水槽 水状 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    354.72,
+    342.12,
+    380.28,
+    360.12
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r25_defect",
+   "label": "中間水槽等 中間水槽 水状 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    380.28,
+    342.12,
+    453.72,
+    360.12
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r25_action",
+   "label": "中間水槽等 中間水槽 水状 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    453.72,
+    342.12,
+    534.0,
+    360.12
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r26_content",
+   "label": "中間水槽等 給水装置 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    172.56,
+    324.12,
+    354.72,
+    342.12
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r26_judge",
+   "label": "中間水槽等 給水装置 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    354.72,
+    324.12,
+    380.28,
+    342.12
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r26_defect",
+   "label": "中間水槽等 給水装置 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    380.28,
+    324.12,
+    453.72,
+    342.12
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r26_action",
+   "label": "中間水槽等 給水装置 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    453.72,
+    324.12,
+    534.0,
+    342.12
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r27_content",
+   "label": "中間水槽等 水位計 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    172.56,
+    306.12,
+    354.72,
+    324.12
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r27_judge",
+   "label": "中間水槽等 水位計 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    354.72,
+    306.12,
+    380.28,
+    324.12
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r27_defect",
+   "label": "中間水槽等 水位計 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    380.28,
+    306.12,
+    453.72,
+    324.12
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r27_action",
+   "label": "中間水槽等 水位計 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    453.72,
+    306.12,
+    534.0,
+    324.12
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r28_content",
+   "label": "中間水槽等 バルブ類 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    172.56,
+    288.12,
+    354.72,
+    306.12
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r28_judge",
+   "label": "中間水槽等 バルブ類 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    354.72,
+    288.12,
+    380.28,
+    306.12
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r28_defect",
+   "label": "中間水槽等 バルブ類 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    380.28,
+    288.12,
+    453.72,
+    306.12
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r28_action",
+   "label": "中間水槽等 バルブ類 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    453.72,
+    288.12,
+    534.0,
+    306.12
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r29_content",
+   "label": "配管等 管・管継手 外形 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    172.56,
+    270.12,
+    354.72,
+    288.12
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r29_judge",
+   "label": "配管等 管・管継手 外形 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    354.72,
+    270.12,
+    380.28,
+    288.12
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r29_defect",
+   "label": "配管等 管・管継手 外形 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    380.28,
+    270.12,
+    453.72,
+    288.12
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r29_action",
+   "label": "配管等 管・管継手 外形 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    453.72,
+    270.12,
+    534.0,
+    288.12
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r30_content",
+   "label": "配管等 管・管継手 配管の耐圧性能 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    172.56,
+    252.12,
+    354.72,
+    270.12
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r30_judge",
+   "label": "配管等 管・管継手 配管の耐圧性能 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    354.72,
+    252.12,
+    380.28,
+    270.12
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r30_defect",
+   "label": "配管等 管・管継手 配管の耐圧性能 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    380.28,
+    252.12,
+    453.72,
+    270.12
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r30_action",
+   "label": "配管等 管・管継手 配管の耐圧性能 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    453.72,
+    252.12,
+    534.0,
+    270.12
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r31_content",
+   "label": "配管等 支持金具・つり金具 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    172.56,
+    234.12,
+    354.72,
+    252.12
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r31_judge",
+   "label": "配管等 支持金具・つり金具 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    354.72,
+    234.12,
+    380.28,
+    252.12
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r31_defect",
+   "label": "配管等 支持金具・つり金具 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    380.28,
+    234.12,
+    453.72,
+    252.12
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r31_action",
+   "label": "配管等 支持金具・つり金具 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    453.72,
+    234.12,
+    534.0,
+    252.12
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r32_content",
+   "label": "配管等 バルブ類 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    172.56,
+    216.12,
+    354.72,
+    234.12
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r32_judge",
+   "label": "配管等 バルブ類 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    354.72,
+    216.12,
+    380.28,
+    234.12
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r32_defect",
+   "label": "配管等 バルブ類 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    380.28,
+    216.12,
+    453.72,
+    234.12
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r32_action",
+   "label": "配管等 バルブ類 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    453.72,
+    216.12,
+    534.0,
+    234.12
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r33_content",
+   "label": "配管等 ろ過装置 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    172.56,
+    198.12,
+    354.72,
+    216.12
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r33_judge",
+   "label": "配管等 ろ過装置 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    354.72,
+    198.12,
+    380.28,
+    216.12
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r33_defect",
+   "label": "配管等 ろ過装置 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    380.28,
+    198.12,
+    453.72,
+    216.12
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r33_action",
+   "label": "配管等 ろ過装置 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    453.72,
+    198.12,
+    534.0,
+    216.12
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r34_content",
+   "label": "配管等 逃し配管 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    172.56,
+    180.12,
+    354.72,
+    198.12
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r34_judge",
+   "label": "配管等 逃し配管 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    354.72,
+    180.12,
+    380.28,
+    198.12
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r34_defect",
+   "label": "配管等 逃し配管 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    380.28,
+    180.12,
+    453.72,
+    198.12
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r34_action",
+   "label": "配管等 逃し配管 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    453.72,
+    180.12,
+    534.0,
+    198.12
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r35_content",
+   "label": "耐震措置 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    172.56,
+    161.76,
+    354.72,
+    180.12
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r35_judge",
+   "label": "耐震措置 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    354.72,
+    161.76,
+    380.28,
+    180.12
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r35_defect",
+   "label": "耐震措置 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    380.28,
+    161.76,
+    453.72,
+    180.12
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r35_action",
+   "label": "耐震措置 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    453.72,
+    161.76,
+    534.0,
+    180.12
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  }
+ ],
+ "rules": [
+  {
+   "id": "r01-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r01_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r01_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r02-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r02_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r02_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r03-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r03_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r03_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r04-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r04_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r04_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r05-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r05_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r05_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r06-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r06_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r06_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r07-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r07_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r07_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r08-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r08_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r08_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r09-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r09_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r09_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r10-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r10_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r10_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r11-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r11_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r11_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r12-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r12_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r12_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r13-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r13_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r13_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r14-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r14_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r14_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r15-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r15_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r15_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r16-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r16_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r16_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r17-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r17_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r17_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r18-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r18_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r18_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r19-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r19_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r19_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r20-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r20_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r20_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r21-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r21_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r21_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r22-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r22_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r22_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r23-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r23_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r23_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r24-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r24_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r24_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r25-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r25_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r25_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r26-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r26_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r26_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r27-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r27_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r27_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r28-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r28_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r28_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r29-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r29_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r29_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r30-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r30_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r30_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r31-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r31_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r31_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r32-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r32_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r32_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r33-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r33_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r33_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r34-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r34_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r34_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r35-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r35_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r35_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  }
+ ],
+ "not_fields": [
+  {
+   "label": "頭の部分（名称・点検年月日等）",
+   "reason": "その2 には無い。その1 にのみある（原本で確認）"
+  }
+ ],
+ "open_questions": [
+  "座標源が1件だけ（ホールドアウト照合が未実施）。別物件の同じ様式で罫線・印字の一致を確かめるまで、配置の取り違えに注意（議題 20261217）",
+  "配置B の原本を +8.40pt で配置A に換算した。罫線は消火器具3型で完全一致を確認済みだが、この様式そのものの配置A 原本はまだ見ていない",
+  "欄内の印字ラベル（単位・選択肢・年月日・氏名 等）は語の一覧で明示的に戻した（照合ではなく目視）。原本の版違いで印字が変わる場合は別版にする",
+  "ポンプ 性能 の内容欄は単位が2つ（ＭＰａ・L/ｍｉｎ）。単位の手前に圧力・流量の2欄を置いた（右寄せ）。別物件で位置を確かめる",
+  "遠隔操作部 機能 の内容欄の「専用・兼用」は選択肢（○で囲む）として扱った"
+ ],
+ "changelog": [
+  {
+   "version": "0.2",
+   "date": "2026-12-18",
+   "change": "初版（全設備への拡大、Claude Code）。欄の意味・入力形式・判定ルールと座標を、実際の点検ファイル1件の実測から同時に作成（v0.1 相当の座標なし版は作らない）。点検者は台帳から（allowed_from）、所属会社は台帳の会社情報から（from_ledger）"
+  }
+ ],
+ "version": "0.2",
+ "page_size": [
+  595.32,
+  841.92
+ ],
+ "lines": [
+  [
+   "h",
+   161.76,
+   36.48,
+   534.0,
+   0.72
+  ],
+  [
+   "h",
+   180.12,
+   36.48,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   198.12,
+   57.72,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   216.12,
+   57.72,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   234.12,
+   57.72,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   252.12,
+   57.72,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   270.12,
+   118.2,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   288.12,
+   36.48,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   306.12,
+   57.72,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   324.12,
+   57.72,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   342.12,
+   57.72,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   360.12,
+   118.2,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   377.76,
+   36.48,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   395.76,
+   77.16,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   413.76,
+   77.16,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   431.76,
+   77.16,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   449.76,
+   57.72,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   467.76,
+   77.16,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   485.76,
+   77.16,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   503.76,
+   77.16,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   521.76,
+   77.16,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   539.76,
+   77.16,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   557.76,
+   57.72,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   575.76,
+   77.16,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   593.4,
+   77.16,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   611.4,
+   77.16,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   629.4,
+   77.16,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   647.4,
+   57.72,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   665.4,
+   98.4,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   683.4,
+   98.4,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   701.4,
+   98.4,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   719.4,
+   77.16,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   737.4,
+   98.4,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   755.4,
+   98.4,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   773.4,
+   98.4,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   791.04,
+   36.48,
+   534.0,
+   0.72
+  ],
+  [
+   "v",
+   36.48,
+   161.76,
+   791.04,
+   0.72
+  ],
+  [
+   "v",
+   57.72,
+   180.12,
+   791.04,
+   0.36
+  ],
+  [
+   "v",
+   77.16,
+   377.76,
+   791.04,
+   0.36
+  ],
+  [
+   "v",
+   98.4,
+   647.4,
+   791.04,
+   0.36
+  ],
+  [
+   "v",
+   118.2,
+   252.12,
+   288.12,
+   0.36
+  ],
+  [
+   "v",
+   118.2,
+   342.12,
+   377.76,
+   0.36
+  ],
+  [
+   "v",
+   172.56,
+   161.76,
+   791.04,
+   0.36
+  ],
+  [
+   "v",
+   354.72,
+   161.76,
+   791.04,
+   0.36
+  ],
+  [
+   "v",
+   380.28,
+   161.76,
+   791.04,
+   0.36
+  ],
+  [
+   "v",
+   453.72,
+   161.76,
+   791.04,
+   0.36
+  ],
+  [
+   "v",
+   534.0,
+   161.76,
+   791.04,
+   0.72
+  ]
+ ],
+ "chars": [
+  {
+   "t": "別",
+   "x": 37.183,
+   "y": 794.631,
+   "size": 10.08
+  },
+  {
+   "t": "記",
+   "x": 47.263,
+   "y": 794.631,
+   "size": 10.08
+  },
+  {
+   "t": "様",
+   "x": 57.343,
+   "y": 794.631,
+   "size": 10.08
+  },
+  {
+   "t": "式",
+   "x": 67.826,
+   "y": 794.631,
+   "size": 10.08
+  },
+  {
+   "t": "第",
+   "x": 77.906,
+   "y": 794.631,
+   "size": 10.08
+  },
+  {
+   "t": "2",
+   "x": 87.986,
+   "y": 794.631,
+   "size": 10.08
+  },
+  {
+   "t": "0",
+   "x": 93.329,
+   "y": 794.631,
+   "size": 10.08
+  },
+  {
+   "t": "連",
+   "x": 440.383,
+   "y": 794.631,
+   "size": 10.08
+  },
+  {
+   "t": "結",
+   "x": 450.06,
+   "y": 794.631,
+   "size": 10.08
+  },
+  {
+   "t": "送",
+   "x": 459.838,
+   "y": 794.631,
+   "size": 10.08
+  },
+  {
+   "t": "水",
+   "x": 469.514,
+   "y": 794.631,
+   "size": 10.08
+  },
+  {
+   "t": "管",
+   "x": 479.292,
+   "y": 794.631,
+   "size": 10.08
+  },
+  {
+   "t": "（",
+   "x": 488.969,
+   "y": 794.631,
+   "size": 10.08
+  },
+  {
+   "t": "そ",
+   "x": 498.746,
+   "y": 794.631,
+   "size": 10.08
+  },
+  {
+   "t": "の",
+   "x": 508.423,
+   "y": 794.631,
+   "size": 10.08
+  },
+  {
+   "t": "２",
+   "x": 518.1,
+   "y": 794.631,
+   "size": 10.08
+  },
+  {
+   "t": "）",
+   "x": 527.878,
+   "y": 794.631,
+   "size": 10.08
+  },
+  {
+   "t": "加",
+   "x": 42.381,
+   "y": 699.225,
+   "size": 10.08
+  },
+  {
+   "t": "圧",
+   "x": 42.381,
+   "y": 652.051,
+   "size": 10.08
+  },
+  {
+   "t": "送",
+   "x": 42.381,
+   "y": 604.574,
+   "size": 10.08
+  },
+  {
+   "t": "水",
+   "x": 42.381,
+   "y": 556.996,
+   "size": 10.08
+  },
+  {
+   "t": "装",
+   "x": 42.381,
+   "y": 509.519,
+   "size": 10.08
+  },
+  {
+   "t": "置",
+   "x": 42.381,
+   "y": 461.942,
+   "size": 10.08
+  },
+  {
+   "t": "起",
+   "x": 62.541,
+   "y": 756.831,
+   "size": 10.08
+  },
+  {
+   "t": "動",
+   "x": 62.541,
+   "y": 729.514,
+   "size": 10.08
+  },
+  {
+   "t": "装",
+   "x": 62.541,
+   "y": 701.794,
+   "size": 10.08
+  },
+  {
+   "t": "置",
+   "x": 62.541,
+   "y": 674.074,
+   "size": 10.08
+  },
+  {
+   "t": "直",
+   "x": 83.055,
+   "y": 773.014,
+   "size": 10.08
+  },
+  {
+   "t": "接",
+   "x": 83.055,
+   "y": 762.228,
+   "size": 10.08
+  },
+  {
+   "t": "操",
+   "x": 83.055,
+   "y": 751.443,
+   "size": 10.08
+  },
+  {
+   "t": "作",
+   "x": 83.055,
+   "y": 740.657,
+   "size": 10.08
+  },
+  {
+   "t": "部",
+   "x": 83.055,
+   "y": 729.771,
+   "size": 10.08
+  },
+  {
+   "t": "周",
+   "x": 104.16,
+   "y": 778.448,
+   "size": 10.08
+  },
+  {
+   "t": "囲",
+   "x": 117.466,
+   "y": 778.448,
+   "size": 10.08
+  },
+  {
+   "t": "の",
+   "x": 130.771,
+   "y": 778.448,
+   "size": 10.08
+  },
+  {
+   "t": "状",
+   "x": 144.077,
+   "y": 778.448,
+   "size": 10.08
+  },
+  {
+   "t": "況",
+   "x": 157.786,
+   "y": 778.448,
+   "size": 10.08
+  },
+  {
+   "t": "外",
+   "x": 104.16,
+   "y": 760.808,
+   "size": 10.08
+  },
+  {
+   "t": "形",
+   "x": 157.786,
+   "y": 760.808,
+   "size": 10.08
+  },
+  {
+   "t": "表",
+   "x": 104.16,
+   "y": 742.813,
+   "size": 10.08
+  },
+  {
+   "t": "示",
+   "x": 157.786,
+   "y": 742.813,
+   "size": 10.08
+  },
+  {
+   "t": "機",
+   "x": 104.16,
+   "y": 724.819,
+   "size": 10.08
+  },
+  {
+   "t": "能",
+   "x": 157.786,
+   "y": 724.819,
+   "size": 10.08
+  },
+  {
+   "t": "遠",
+   "x": 83.055,
+   "y": 701.391,
+   "size": 10.08
+  },
+  {
+   "t": "隔",
+   "x": 83.055,
+   "y": 690.605,
+   "size": 10.08
+  },
+  {
+   "t": "操",
+   "x": 83.055,
+   "y": 679.819,
+   "size": 10.08
+  },
+  {
+   "t": "作",
+   "x": 83.055,
+   "y": 669.034,
+   "size": 10.08
+  },
+  {
+   "t": "部",
+   "x": 83.055,
+   "y": 657.845,
+   "size": 10.08
+  },
+  {
+   "t": "周",
+   "x": 104.16,
+   "y": 706.785,
+   "size": 10.08
+  },
+  {
+   "t": "囲",
+   "x": 117.466,
+   "y": 706.785,
+   "size": 10.08
+  },
+  {
+   "t": "の",
+   "x": 130.771,
+   "y": 706.785,
+   "size": 10.08
+  },
+  {
+   "t": "状",
+   "x": 144.077,
+   "y": 706.785,
+   "size": 10.08
+  },
+  {
+   "t": "況",
+   "x": 157.786,
+   "y": 706.785,
+   "size": 10.08
+  },
+  {
+   "t": "外",
+   "x": 104.16,
+   "y": 688.791,
+   "size": 10.08
+  },
+  {
+   "t": "形",
+   "x": 157.786,
+   "y": 688.791,
+   "size": 10.08
+  },
+  {
+   "t": "表",
+   "x": 104.16,
+   "y": 670.796,
+   "size": 10.08
+  },
+  {
+   "t": "示",
+   "x": 157.786,
+   "y": 670.796,
+   "size": 10.08
+  },
+  {
+   "t": "機",
+   "x": 104.16,
+   "y": 652.802,
+   "size": 10.08
+  },
+  {
+   "t": "能",
+   "x": 157.786,
+   "y": 652.802,
+   "size": 10.08
+  },
+  {
+   "t": "電",
+   "x": 62.541,
+   "y": 623.979,
+   "size": 10.08
+  },
+  {
+   "t": "動",
+   "x": 62.541,
+   "y": 598.779,
+   "size": 10.08
+  },
+  {
+   "t": "機",
+   "x": 62.541,
+   "y": 573.579,
+   "size": 10.08
+  },
+  {
+   "t": "外",
+   "x": 82.937,
+   "y": 634.808,
+   "size": 10.08
+  },
+  {
+   "t": "形",
+   "x": 157.831,
+   "y": 634.808,
+   "size": 10.08
+  },
+  {
+   "t": "回",
+   "x": 82.937,
+   "y": 616.813,
+   "size": 10.08
+  },
+  {
+   "t": "転",
+   "x": 120.334,
+   "y": 616.813,
+   "size": 10.08
+  },
+  {
+   "t": "軸",
+   "x": 157.831,
+   "y": 616.813,
+   "size": 10.08
+  },
+  {
+   "t": "軸",
+   "x": 82.937,
+   "y": 598.819,
+   "size": 10.08
+  },
+  {
+   "t": "受",
+   "x": 120.334,
+   "y": 598.819,
+   "size": 10.08
+  },
+  {
+   "t": "部",
+   "x": 157.831,
+   "y": 598.819,
+   "size": 10.08
+  },
+  {
+   "t": "軸",
+   "x": 82.937,
+   "y": 580.785,
+   "size": 10.08
+  },
+  {
+   "t": "継",
+   "x": 120.334,
+   "y": 580.785,
+   "size": 10.08
+  },
+  {
+   "t": "手",
+   "x": 157.831,
+   "y": 580.785,
+   "size": 10.08
+  },
+  {
+   "t": "機",
+   "x": 82.937,
+   "y": 563.145,
+   "size": 10.08
+  },
+  {
+   "t": "能",
+   "x": 157.831,
+   "y": 563.145,
+   "size": 10.08
+  },
+  {
+   "t": "ポ",
+   "x": 62.541,
+   "y": 534.323,
+   "size": 10.08
+  },
+  {
+   "t": "ン",
+   "x": 62.541,
+   "y": 500.151,
+   "size": 10.08
+  },
+  {
+   "t": "プ",
+   "x": 62.541,
+   "y": 465.577,
+   "size": 10.08
+  },
+  {
+   "t": "外",
+   "x": 82.937,
+   "y": 545.151,
+   "size": 10.08
+  },
+  {
+   "t": "形",
+   "x": 157.831,
+   "y": 545.151,
+   "size": 10.08
+  },
+  {
+   "t": "回",
+   "x": 82.937,
+   "y": 527.156,
+   "size": 10.08
+  },
+  {
+   "t": "転",
+   "x": 120.334,
+   "y": 527.156,
+   "size": 10.08
+  },
+  {
+   "t": "軸",
+   "x": 157.831,
+   "y": 527.156,
+   "size": 10.08
+  },
+  {
+   "t": "軸",
+   "x": 82.937,
+   "y": 509.162,
+   "size": 10.08
+  },
+  {
+   "t": "受",
+   "x": 120.334,
+   "y": 509.162,
+   "size": 10.08
+  },
+  {
+   "t": "部",
+   "x": 157.831,
+   "y": 509.162,
+   "size": 10.08
+  },
+  {
+   "t": "グ",
+   "x": 82.937,
+   "y": 491.168,
+   "size": 10.08
+  },
+  {
+   "t": "ラ",
+   "x": 101.686,
+   "y": 491.168,
+   "size": 10.08
+  },
+  {
+   "t": "ン",
+   "x": 120.334,
+   "y": 491.168,
+   "size": 10.08
+  },
+  {
+   "t": "ド",
+   "x": 139.082,
+   "y": 491.168,
+   "size": 10.08
+  },
+  {
+   "t": "部",
+   "x": 157.831,
+   "y": 491.168,
+   "size": 10.08
+  },
+  {
+   "t": "連",
+   "x": 82.937,
+   "y": 473.173,
+   "size": 10.08
+  },
+  {
+   "t": "成",
+   "x": 95.134,
+   "y": 473.173,
+   "size": 10.08
+  },
+  {
+   "t": "計",
+   "x": 107.734,
+   "y": 473.173,
+   "size": 10.08
+  },
+  {
+   "t": "・",
+   "x": 120.031,
+   "y": 473.173,
+   "size": 10.08
+  },
+  {
+   "t": "圧",
+   "x": 132.631,
+   "y": 473.173,
+   "size": 10.08
+  },
+  {
+   "t": "力",
+   "x": 145.231,
+   "y": 473.173,
+   "size": 10.08
+  },
+  {
+   "t": "計",
+   "x": 157.428,
+   "y": 473.173,
+   "size": 10.08
+  },
+  {
+   "t": "性",
+   "x": 82.937,
+   "y": 455.179,
+   "size": 10.08
+  },
+  {
+   "t": "能",
+   "x": 157.831,
+   "y": 455.179,
+   "size": 10.08
+  },
+  {
+   "t": "Ｍ",
+   "x": 236.657,
+   "y": 455.179,
+   "size": 10.08
+  },
+  {
+   "t": "Ｐ",
+   "x": 243.814,
+   "y": 455.179,
+   "size": 10.08
+  },
+  {
+   "t": "ａ",
+   "x": 251.071,
+   "y": 455.179,
+   "size": 10.08
+  },
+  {
+   "t": "L",
+   "x": 325.549,
+   "y": 455.412,
+   "size": 9.0
+  },
+  {
+   "t": "/",
+   "x": 329.178,
+   "y": 455.412,
+   "size": 9.0
+  },
+  {
+   "t": "ｍ",
+   "x": 332.374,
+   "y": 455.412,
+   "size": 9.0
+  },
+  {
+   "t": "ｉ",
+   "x": 338.509,
+   "y": 455.412,
+   "size": 9.0
+  },
+  {
+   "t": "ｎ",
+   "x": 344.298,
+   "y": 455.412,
+   "size": 9.0
+  },
+  {
+   "t": "呼",
+   "x": 62.541,
+   "y": 435.334,
+   "size": 10.08
+  },
+  {
+   "t": "水",
+   "x": 62.541,
+   "y": 418.399,
+   "size": 10.08
+  },
+  {
+   "t": "装",
+   "x": 62.541,
+   "y": 401.465,
+   "size": 10.08
+  },
+  {
+   "t": "置",
+   "x": 62.541,
+   "y": 384.531,
+   "size": 10.08
+  },
+  {
+   "t": "呼",
+   "x": 82.937,
+   "y": 437.145,
+   "size": 10.08
+  },
+  {
+   "t": "水",
+   "x": 120.334,
+   "y": 437.145,
+   "size": 10.08
+  },
+  {
+   "t": "槽",
+   "x": 157.831,
+   "y": 437.145,
+   "size": 10.08
+  },
+  {
+   "t": "バ",
+   "x": 82.937,
+   "y": 419.151,
+   "size": 10.08
+  },
+  {
+   "t": "ル",
+   "x": 107.734,
+   "y": 419.151,
+   "size": 10.08
+  },
+  {
+   "t": "ブ",
+   "x": 132.631,
+   "y": 419.151,
+   "size": 10.08
+  },
+  {
+   "t": "類",
+   "x": 157.428,
+   "y": 419.151,
+   "size": 10.08
+  },
+  {
+   "t": "自",
+   "x": 82.937,
+   "y": 401.156,
+   "size": 10.08
+  },
+  {
+   "t": "動",
+   "x": 97.654,
+   "y": 401.156,
+   "size": 10.08
+  },
+  {
+   "t": "給",
+   "x": 112.774,
+   "y": 401.156,
+   "size": 10.08
+  },
+  {
+   "t": "水",
+   "x": 127.591,
+   "y": 401.156,
+   "size": 10.08
+  },
+  {
+   "t": "装",
+   "x": 142.711,
+   "y": 401.156,
+   "size": 10.08
+  },
+  {
+   "t": "置",
+   "x": 157.831,
+   "y": 401.156,
+   "size": 10.08
+  },
+  {
+   "t": "減",
+   "x": 82.937,
+   "y": 383.162,
+   "size": 10.08
+  },
+  {
+   "t": "水",
+   "x": 97.654,
+   "y": 383.162,
+   "size": 10.08
+  },
+  {
+   "t": "警",
+   "x": 112.774,
+   "y": 383.162,
+   "size": 10.08
+  },
+  {
+   "t": "報",
+   "x": 127.591,
+   "y": 383.162,
+   "size": 10.08
+  },
+  {
+   "t": "装",
+   "x": 142.711,
+   "y": 383.162,
+   "size": 10.08
+  },
+  {
+   "t": "置",
+   "x": 157.831,
+   "y": 383.162,
+   "size": 10.08
+  },
+  {
+   "t": "中",
+   "x": 42.381,
+   "y": 357.923,
+   "size": 10.08
+  },
+  {
+   "t": "間",
+   "x": 42.381,
+   "y": 343.508,
+   "size": 10.08
+  },
+  {
+   "t": "水",
+   "x": 42.381,
+   "y": 329.094,
+   "size": 10.08
+  },
+  {
+   "t": "槽",
+   "x": 42.381,
+   "y": 314.679,
+   "size": 10.08
+  },
+  {
+   "t": "等",
+   "x": 42.381,
+   "y": 300.366,
+   "size": 10.08
+  },
+  {
+   "t": "中",
+   "x": 63.486,
+   "y": 356.151,
+   "size": 10.08
+  },
+  {
+   "t": "間",
+   "x": 76.489,
+   "y": 356.151,
+   "size": 10.08
+  },
+  {
+   "t": "水",
+   "x": 89.391,
+   "y": 356.151,
+   "size": 10.08
+  },
+  {
+   "t": "槽",
+   "x": 102.394,
+   "y": 356.151,
+   "size": 10.08
+  },
+  {
+   "t": "外",
+   "x": 123.966,
+   "y": 365.168,
+   "size": 10.08
+  },
+  {
+   "t": "形",
+   "x": 156.322,
+   "y": 365.168,
+   "size": 10.08
+  },
+  {
+   "t": "水",
+   "x": 123.966,
+   "y": 347.528,
+   "size": 10.08
+  },
+  {
+   "t": "状",
+   "x": 156.322,
+   "y": 347.528,
+   "size": 10.08
+  },
+  {
+   "t": "給",
+   "x": 63.486,
+   "y": 329.533,
+   "size": 10.08
+  },
+  {
+   "t": "水",
+   "x": 94.431,
+   "y": 329.533,
+   "size": 10.08
+  },
+  {
+   "t": "装",
+   "x": 125.78,
+   "y": 329.533,
+   "size": 10.08
+  },
+  {
+   "t": "置",
+   "x": 157.129,
+   "y": 329.533,
+   "size": 10.08
+  },
+  {
+   "t": "水",
+   "x": 63.486,
+   "y": 311.539,
+   "size": 10.08
+  },
+  {
+   "t": "位",
+   "x": 110.257,
+   "y": 311.539,
+   "size": 10.08
+  },
+  {
+   "t": "計",
+   "x": 157.129,
+   "y": 311.539,
+   "size": 10.08
+  },
+  {
+   "t": "バ",
+   "x": 63.486,
+   "y": 293.505,
+   "size": 10.08
+  },
+  {
+   "t": "ル",
+   "x": 94.431,
+   "y": 293.505,
+   "size": 10.08
+  },
+  {
+   "t": "ブ",
+   "x": 125.78,
+   "y": 293.505,
+   "size": 10.08
+  },
+  {
+   "t": "類",
+   "x": 157.129,
+   "y": 293.505,
+   "size": 10.08
+  },
+  {
+   "t": "配",
+   "x": 42.381,
+   "y": 250.311,
+   "size": 10.08
+  },
+  {
+   "t": "管",
+   "x": 42.381,
+   "y": 230.554,
+   "size": 10.08
+  },
+  {
+   "t": "等",
+   "x": 42.381,
+   "y": 210.394,
+   "size": 10.08
+  },
+  {
+   "t": "管",
+   "x": 62.777,
+   "y": 266.533,
+   "size": 10.08
+  },
+  {
+   "t": "・",
+   "x": 72.857,
+   "y": 266.533,
+   "size": 10.08
+  },
+  {
+   "t": "管",
+   "x": 82.937,
+   "y": 266.533,
+   "size": 10.08
+  },
+  {
+   "t": "継",
+   "x": 93.017,
+   "y": 266.533,
+   "size": 10.08
+  },
+  {
+   "t": "手",
+   "x": 103.5,
+   "y": 266.533,
+   "size": 10.08
+  },
+  {
+   "t": "外",
+   "x": 123.966,
+   "y": 275.511,
+   "size": 10.08
+  },
+  {
+   "t": "形",
+   "x": 157.129,
+   "y": 275.511,
+   "size": 10.08
+  },
+  {
+   "t": "配",
+   "x": 120.366,
+   "y": 258.011,
+   "size": 8.64
+  },
+  {
+   "t": "管",
+   "x": 127.566,
+   "y": 258.011,
+   "size": 8.64
+  },
+  {
+   "t": "の",
+   "x": 134.766,
+   "y": 258.011,
+   "size": 8.64
+  },
+  {
+   "t": "耐",
+   "x": 141.966,
+   "y": 258.011,
+   "size": 8.64
+  },
+  {
+   "t": "圧",
+   "x": 149.166,
+   "y": 258.011,
+   "size": 8.64
+  },
+  {
+   "t": "性",
+   "x": 156.366,
+   "y": 258.011,
+   "size": 8.64
+  },
+  {
+   "t": "能",
+   "x": 163.566,
+   "y": 258.011,
+   "size": 8.64
+  },
+  {
+   "t": "支",
+   "x": 63.486,
+   "y": 239.522,
+   "size": 10.08
+  },
+  {
+   "t": "持",
+   "x": 74.977,
+   "y": 239.522,
+   "size": 10.08
+  },
+  {
+   "t": "金",
+   "x": 86.871,
+   "y": 239.522,
+   "size": 10.08
+  },
+  {
+   "t": "具",
+   "x": 98.766,
+   "y": 239.522,
+   "size": 10.08
+  },
+  {
+   "t": "・",
+   "x": 110.66,
+   "y": 239.522,
+   "size": 10.08
+  },
+  {
+   "t": "つ",
+   "x": 122.151,
+   "y": 239.522,
+   "size": 10.08
+  },
+  {
+   "t": "り",
+   "x": 134.046,
+   "y": 239.522,
+   "size": 10.08
+  },
+  {
+   "t": "金",
+   "x": 145.94,
+   "y": 239.522,
+   "size": 10.08
+  },
+  {
+   "t": "具",
+   "x": 157.834,
+   "y": 239.522,
+   "size": 10.08
+  },
+  {
+   "t": "バ",
+   "x": 63.486,
+   "y": 221.528,
+   "size": 10.08
+  },
+  {
+   "t": "ル",
+   "x": 94.834,
+   "y": 221.528,
+   "size": 10.08
+  },
+  {
+   "t": "ブ",
+   "x": 126.082,
+   "y": 221.528,
+   "size": 10.08
+  },
+  {
+   "t": "類",
+   "x": 157.431,
+   "y": 221.528,
+   "size": 10.08
+  },
+  {
+   "t": "ろ",
+   "x": 63.486,
+   "y": 203.533,
+   "size": 10.08
+  },
+  {
+   "t": "過",
+   "x": 94.834,
+   "y": 203.533,
+   "size": 10.08
+  },
+  {
+   "t": "装",
+   "x": 126.082,
+   "y": 203.533,
+   "size": 10.08
+  },
+  {
+   "t": "置",
+   "x": 157.431,
+   "y": 203.533,
+   "size": 10.08
+  },
+  {
+   "t": "逃",
+   "x": 63.486,
+   "y": 185.539,
+   "size": 10.08
+  },
+  {
+   "t": "し",
+   "x": 94.834,
+   "y": 185.539,
+   "size": 10.08
+  },
+  {
+   "t": "配",
+   "x": 126.082,
+   "y": 185.539,
+   "size": 10.08
+  },
+  {
+   "t": "管",
+   "x": 157.431,
+   "y": 185.539,
+   "size": 10.08
+  },
+  {
+   "t": "耐",
+   "x": 42.223,
+   "y": 167.505,
+   "size": 10.08
+  },
+  {
+   "t": "震",
+   "x": 80.729,
+   "y": 167.505,
+   "size": 10.08
+  },
+  {
+   "t": "措",
+   "x": 119.234,
+   "y": 167.505,
+   "size": 10.08
+  },
+  {
+   "t": "置",
+   "x": 157.74,
+   "y": 167.505,
+   "size": 10.08
+  },
+  {
+   "t": "備",
+   "x": 36.851,
+   "y": 150.466,
+   "size": 9.0
+  },
+  {
+   "t": "考",
+   "x": 45.491,
+   "y": 150.466,
+   "size": 9.0
+  },
+  {
+   "t": "１",
+   "x": 63.462,
+   "y": 150.466,
+   "size": 9.0
+  },
+  {
+   "t": "こ",
+   "x": 81.434,
+   "y": 150.466,
+   "size": 9.0
+  },
+  {
+   "t": "の",
+   "x": 90.074,
+   "y": 150.466,
+   "size": 9.0
+  },
+  {
+   "t": "用",
+   "x": 99.146,
+   "y": 150.466,
+   "size": 9.0
+  },
+  {
+   "t": "紙",
+   "x": 108.131,
+   "y": 150.466,
+   "size": 9.0
+  },
+  {
+   "t": "の",
+   "x": 117.117,
+   "y": 150.466,
+   "size": 9.0
+  },
+  {
+   "t": "大",
+   "x": 126.102,
+   "y": 150.466,
+   "size": 9.0
+  },
+  {
+   "t": "き",
+   "x": 134.742,
+   "y": 150.466,
+   "size": 9.0
+  },
+  {
+   "t": "さ",
+   "x": 143.814,
+   "y": 150.466,
+   "size": 9.0
+  },
+  {
+   "t": "は",
+   "x": 152.714,
+   "y": 150.466,
+   "size": 9.0
+  },
+  {
+   "t": "、",
+   "x": 161.786,
+   "y": 150.466,
+   "size": 9.0
+  },
+  {
+   "t": "日",
+   "x": 170.771,
+   "y": 150.466,
+   "size": 9.0
+  },
+  {
+   "t": "本",
+   "x": 179.411,
+   "y": 150.466,
+   "size": 9.0
+  },
+  {
+   "t": "産",
+   "x": 188.397,
+   "y": 150.466,
+   "size": 9.0
+  },
+  {
+   "t": "業",
+   "x": 197.382,
+   "y": 150.466,
+   "size": 9.0
+  },
+  {
+   "t": "規",
+   "x": 206.454,
+   "y": 150.466,
+   "size": 9.0
+  },
+  {
+   "t": "格",
+   "x": 215.354,
+   "y": 150.466,
+   "size": 9.0
+  },
+  {
+   "t": "Ａ",
+   "x": 223.994,
+   "y": 150.466,
+   "size": 9.0
+  },
+  {
+   "t": "４",
+   "x": 233.066,
+   "y": 150.466,
+   "size": 9.0
+  },
+  {
+   "t": "と",
+   "x": 242.051,
+   "y": 150.466,
+   "size": 9.0
+  },
+  {
+   "t": "す",
+   "x": 251.037,
+   "y": 150.466,
+   "size": 9.0
+  },
+  {
+   "t": "る",
+   "x": 260.022,
+   "y": 150.466,
+   "size": 9.0
+  },
+  {
+   "t": "こ",
+   "x": 268.662,
+   "y": 150.466,
+   "size": 9.0
+  },
+  {
+   "t": "と",
+   "x": 277.734,
+   "y": 150.466,
+   "size": 9.0
+  },
+  {
+   "t": "。",
+   "x": 286.634,
+   "y": 150.466,
+   "size": 9.0
+  },
+  {
+   "t": "２",
+   "x": 63.462,
+   "y": 137.88,
+   "size": 9.0
+  },
+  {
+   "t": "種",
+   "x": 81.434,
+   "y": 137.88,
+   "size": 9.0
+  },
+  {
+   "t": "別",
+   "x": 90.074,
+   "y": 137.88,
+   "size": 9.0
+  },
+  {
+   "t": "・",
+   "x": 99.146,
+   "y": 137.88,
+   "size": 9.0
+  },
+  {
+   "t": "容",
+   "x": 108.131,
+   "y": 137.88,
+   "size": 9.0
+  },
+  {
+   "t": "量",
+   "x": 117.117,
+   "y": 137.88,
+   "size": 9.0
+  },
+  {
+   "t": "等",
+   "x": 126.102,
+   "y": 137.88,
+   "size": 9.0
+  },
+  {
+   "t": "の",
+   "x": 134.742,
+   "y": 137.88,
+   "size": 9.0
+  },
+  {
+   "t": "内",
+   "x": 143.814,
+   "y": 137.88,
+   "size": 9.0
+  },
+  {
+   "t": "容",
+   "x": 152.714,
+   "y": 137.88,
+   "size": 9.0
+  },
+  {
+   "t": "欄",
+   "x": 161.786,
+   "y": 137.88,
+   "size": 9.0
+  },
+  {
+   "t": "は",
+   "x": 170.771,
+   "y": 137.88,
+   "size": 9.0
+  },
+  {
+   "t": "、",
+   "x": 179.411,
+   "y": 137.88,
+   "size": 9.0
+  },
+  {
+   "t": "該",
+   "x": 188.397,
+   "y": 137.88,
+   "size": 9.0
+  },
+  {
+   "t": "当",
+   "x": 197.382,
+   "y": 137.88,
+   "size": 9.0
+  },
+  {
+   "t": "す",
+   "x": 206.454,
+   "y": 137.88,
+   "size": 9.0
+  },
+  {
+   "t": "る",
+   "x": 215.354,
+   "y": 137.88,
+   "size": 9.0
+  },
+  {
+   "t": "も",
+   "x": 223.994,
+   "y": 137.88,
+   "size": 9.0
+  },
+  {
+   "t": "の",
+   "x": 233.066,
+   "y": 137.88,
+   "size": 9.0
+  },
+  {
+   "t": "に",
+   "x": 242.051,
+   "y": 137.88,
+   "size": 9.0
+  },
+  {
+   "t": "つ",
+   "x": 251.037,
+   "y": 137.88,
+   "size": 9.0
+  },
+  {
+   "t": "い",
+   "x": 260.022,
+   "y": 137.88,
+   "size": 9.0
+  },
+  {
+   "t": "て",
+   "x": 268.662,
+   "y": 137.88,
+   "size": 9.0
+  },
+  {
+   "t": "記",
+   "x": 277.734,
+   "y": 137.88,
+   "size": 9.0
+  },
+  {
+   "t": "入",
+   "x": 286.634,
+   "y": 137.88,
+   "size": 9.0
+  },
+  {
+   "t": "す",
+   "x": 295.706,
+   "y": 137.88,
+   "size": 9.0
+  },
+  {
+   "t": "る",
+   "x": 304.691,
+   "y": 137.88,
+   "size": 9.0
+  },
+  {
+   "t": "こ",
+   "x": 313.331,
+   "y": 137.88,
+   "size": 9.0
+  },
+  {
+   "t": "と",
+   "x": 322.317,
+   "y": 137.88,
+   "size": 9.0
+  },
+  {
+   "t": "。",
+   "x": 331.302,
+   "y": 137.88,
+   "size": 9.0
+  },
+  {
+   "t": "３",
+   "x": 63.462,
+   "y": 125.294,
+   "size": 9.0
+  },
+  {
+   "t": "判",
+   "x": 81.434,
+   "y": 125.294,
+   "size": 9.0
+  },
+  {
+   "t": "定",
+   "x": 90.074,
+   "y": 125.294,
+   "size": 9.0
+  },
+  {
+   "t": "欄",
+   "x": 99.146,
+   "y": 125.294,
+   "size": 9.0
+  },
+  {
+   "t": "は",
+   "x": 108.131,
+   "y": 125.294,
+   "size": 9.0
+  },
+  {
+   "t": "、",
+   "x": 117.117,
+   "y": 125.294,
+   "size": 9.0
+  },
+  {
+   "t": "正",
+   "x": 126.102,
+   "y": 125.294,
+   "size": 9.0
+  },
+  {
+   "t": "常",
+   "x": 134.742,
+   "y": 125.294,
+   "size": 9.0
+  },
+  {
+   "t": "の",
+   "x": 143.814,
+   "y": 125.294,
+   "size": 9.0
+  },
+  {
+   "t": "場",
+   "x": 152.714,
+   "y": 125.294,
+   "size": 9.0
+  },
+  {
+   "t": "合",
+   "x": 161.786,
+   "y": 125.294,
+   "size": 9.0
+  },
+  {
+   "t": "は",
+   "x": 170.771,
+   "y": 125.294,
+   "size": 9.0
+  },
+  {
+   "t": "○",
+   "x": 179.411,
+   "y": 125.294,
+   "size": 9.0
+  },
+  {
+   "t": "印",
+   "x": 188.397,
+   "y": 125.294,
+   "size": 9.0
+  },
+  {
+   "t": "、",
+   "x": 197.382,
+   "y": 125.294,
+   "size": 9.0
+  },
+  {
+   "t": "不",
+   "x": 206.454,
+   "y": 125.294,
+   "size": 9.0
+  },
+  {
+   "t": "良",
+   "x": 215.354,
+   "y": 125.294,
+   "size": 9.0
+  },
+  {
+   "t": "の",
+   "x": 223.994,
+   "y": 125.294,
+   "size": 9.0
+  },
+  {
+   "t": "場",
+   "x": 233.066,
+   "y": 125.294,
+   "size": 9.0
+  },
+  {
+   "t": "合",
+   "x": 242.051,
+   "y": 125.294,
+   "size": 9.0
+  },
+  {
+   "t": "は",
+   "x": 251.037,
+   "y": 125.294,
+   "size": 9.0
+  },
+  {
+   "t": "×",
+   "x": 260.022,
+   "y": 125.294,
+   "size": 9.0
+  },
+  {
+   "t": "印",
+   "x": 268.662,
+   "y": 125.294,
+   "size": 9.0
+  },
+  {
+   "t": "を",
+   "x": 277.734,
+   "y": 125.294,
+   "size": 9.0
+  },
+  {
+   "t": "記",
+   "x": 286.634,
+   "y": 125.294,
+   "size": 9.0
+  },
+  {
+   "t": "入",
+   "x": 295.706,
+   "y": 125.294,
+   "size": 9.0
+  },
+  {
+   "t": "し",
+   "x": 304.691,
+   "y": 125.294,
+   "size": 9.0
+  },
+  {
+   "t": "、",
+   "x": 313.331,
+   "y": 125.294,
+   "size": 9.0
+  },
+  {
+   "t": "不",
+   "x": 322.317,
+   "y": 125.294,
+   "size": 9.0
+  },
+  {
+   "t": "良",
+   "x": 331.302,
+   "y": 125.294,
+   "size": 9.0
+  },
+  {
+   "t": "内",
+   "x": 340.374,
+   "y": 125.294,
+   "size": 9.0
+  },
+  {
+   "t": "容",
+   "x": 349.274,
+   "y": 125.294,
+   "size": 9.0
+  },
+  {
+   "t": "欄",
+   "x": 357.914,
+   "y": 125.294,
+   "size": 9.0
+  },
+  {
+   "t": "に",
+   "x": 366.986,
+   "y": 125.294,
+   "size": 9.0
+  },
+  {
+   "t": "そ",
+   "x": 375.971,
+   "y": 125.294,
+   "size": 9.0
+  },
+  {
+   "t": "の",
+   "x": 384.957,
+   "y": 125.294,
+   "size": 9.0
+  },
+  {
+   "t": "内",
+   "x": 393.942,
+   "y": 125.294,
+   "size": 9.0
+  },
+  {
+   "t": "容",
+   "x": 402.582,
+   "y": 125.294,
+   "size": 9.0
+  },
+  {
+   "t": "を",
+   "x": 411.654,
+   "y": 125.294,
+   "size": 9.0
+  },
+  {
+   "t": "記",
+   "x": 420.554,
+   "y": 125.294,
+   "size": 9.0
+  },
+  {
+   "t": "入",
+   "x": 429.626,
+   "y": 125.294,
+   "size": 9.0
+  },
+  {
+   "t": "す",
+   "x": 438.611,
+   "y": 125.294,
+   "size": 9.0
+  },
+  {
+   "t": "る",
+   "x": 447.251,
+   "y": 125.294,
+   "size": 9.0
+  },
+  {
+   "t": "こ",
+   "x": 456.237,
+   "y": 125.294,
+   "size": 9.0
+  },
+  {
+   "t": "と",
+   "x": 465.222,
+   "y": 125.294,
+   "size": 9.0
+  },
+  {
+   "t": "。",
+   "x": 474.294,
+   "y": 125.294,
+   "size": 9.0
+  },
+  {
+   "t": "４",
+   "x": 63.462,
+   "y": 112.673,
+   "size": 9.0
+  },
+  {
+   "t": "選",
+   "x": 81.434,
+   "y": 112.673,
+   "size": 9.0
+  },
+  {
+   "t": "択",
+   "x": 90.074,
+   "y": 112.673,
+   "size": 9.0
+  },
+  {
+   "t": "肢",
+   "x": 99.146,
+   "y": 112.673,
+   "size": 9.0
+  },
+  {
+   "t": "の",
+   "x": 108.131,
+   "y": 112.673,
+   "size": 9.0
+  },
+  {
+   "t": "あ",
+   "x": 117.117,
+   "y": 112.673,
+   "size": 9.0
+  },
+  {
+   "t": "る",
+   "x": 126.102,
+   "y": 112.673,
+   "size": 9.0
+  },
+  {
+   "t": "欄",
+   "x": 134.742,
+   "y": 112.673,
+   "size": 9.0
+  },
+  {
+   "t": "は",
+   "x": 143.814,
+   "y": 112.673,
+   "size": 9.0
+  },
+  {
+   "t": "、",
+   "x": 152.714,
+   "y": 112.673,
+   "size": 9.0
+  },
+  {
+   "t": "該",
+   "x": 161.786,
+   "y": 112.673,
+   "size": 9.0
+  },
+  {
+   "t": "当",
+   "x": 170.771,
+   "y": 112.673,
+   "size": 9.0
+  },
+  {
+   "t": "事",
+   "x": 179.411,
+   "y": 112.673,
+   "size": 9.0
+  },
+  {
+   "t": "項",
+   "x": 188.397,
+   "y": 112.673,
+   "size": 9.0
+  },
+  {
+   "t": "に",
+   "x": 197.382,
+   "y": 112.673,
+   "size": 9.0
+  },
+  {
+   "t": "○",
+   "x": 206.454,
+   "y": 112.673,
+   "size": 9.0
+  },
+  {
+   "t": "印",
+   "x": 215.354,
+   "y": 112.673,
+   "size": 9.0
+  },
+  {
+   "t": "を",
+   "x": 223.994,
+   "y": 112.673,
+   "size": 9.0
+  },
+  {
+   "t": "付",
+   "x": 233.066,
+   "y": 112.673,
+   "size": 9.0
+  },
+  {
+   "t": "す",
+   "x": 242.051,
+   "y": 112.673,
+   "size": 9.0
+  },
+  {
+   "t": "こ",
+   "x": 251.037,
+   "y": 112.673,
+   "size": 9.0
+  },
+  {
+   "t": "と",
+   "x": 260.022,
+   "y": 112.673,
+   "size": 9.0
+  },
+  {
+   "t": "。",
+   "x": 268.662,
+   "y": 112.673,
+   "size": 9.0
+  },
+  {
+   "t": "５",
+   "x": 63.462,
+   "y": 100.087,
+   "size": 9.0
+  },
+  {
+   "t": "措",
+   "x": 81.434,
+   "y": 100.087,
+   "size": 9.0
+  },
+  {
+   "t": "置",
+   "x": 90.074,
+   "y": 100.087,
+   "size": 9.0
+  },
+  {
+   "t": "内",
+   "x": 99.146,
+   "y": 100.087,
+   "size": 9.0
+  },
+  {
+   "t": "容",
+   "x": 108.131,
+   "y": 100.087,
+   "size": 9.0
+  },
+  {
+   "t": "欄",
+   "x": 117.117,
+   "y": 100.087,
+   "size": 9.0
+  },
+  {
+   "t": "に",
+   "x": 126.102,
+   "y": 100.087,
+   "size": 9.0
+  },
+  {
+   "t": "は",
+   "x": 134.742,
+   "y": 100.087,
+   "size": 9.0
+  },
+  {
+   "t": "、",
+   "x": 143.814,
+   "y": 100.087,
+   "size": 9.0
+  },
+  {
+   "t": "点",
+   "x": 152.714,
+   "y": 100.087,
+   "size": 9.0
+  },
+  {
+   "t": "検",
+   "x": 161.786,
+   "y": 100.087,
+   "size": 9.0
+  },
+  {
+   "t": "の",
+   "x": 170.771,
+   "y": 100.087,
+   "size": 9.0
+  },
+  {
+   "t": "際",
+   "x": 179.411,
+   "y": 100.087,
+   "size": 9.0
+  },
+  {
+   "t": "措",
+   "x": 188.397,
+   "y": 100.087,
+   "size": 9.0
+  },
+  {
+   "t": "置",
+   "x": 197.382,
+   "y": 100.087,
+   "size": 9.0
+  },
+  {
+   "t": "し",
+   "x": 206.454,
+   "y": 100.087,
+   "size": 9.0
+  },
+  {
+   "t": "た",
+   "x": 215.354,
+   "y": 100.087,
+   "size": 9.0
+  },
+  {
+   "t": "内",
+   "x": 223.994,
+   "y": 100.087,
+   "size": 9.0
+  },
+  {
+   "t": "容",
+   "x": 233.066,
+   "y": 100.087,
+   "size": 9.0
+  },
+  {
+   "t": "を",
+   "x": 242.051,
+   "y": 100.087,
+   "size": 9.0
+  },
+  {
+   "t": "記",
+   "x": 251.037,
+   "y": 100.087,
+   "size": 9.0
+  },
+  {
+   "t": "入",
+   "x": 260.022,
+   "y": 100.087,
+   "size": 9.0
+  },
+  {
+   "t": "す",
+   "x": 268.662,
+   "y": 100.087,
+   "size": 9.0
+  },
+  {
+   "t": "る",
+   "x": 277.734,
+   "y": 100.087,
+   "size": 9.0
+  },
+  {
+   "t": "こ",
+   "x": 286.634,
+   "y": 100.087,
+   "size": 9.0
+  },
+  {
+   "t": "と",
+   "x": 295.706,
+   "y": 100.087,
+   "size": 9.0
+  },
+  {
+   "t": "。",
+   "x": 304.691,
+   "y": 100.087,
+   "size": 9.0
+  },
+  {
+   "t": "専",
+   "x": 231.974,
+   "y": 652.802,
+   "size": 10.08
+  },
+  {
+   "t": "用",
+   "x": 242.054,
+   "y": 652.802,
+   "size": 10.08
+  },
+  {
+   "t": "兼",
+   "x": 271.891,
+   "y": 652.802,
+   "size": 10.08
+  },
+  {
+   "t": "用",
+   "x": 281.971,
+   "y": 652.802,
+   "size": 10.08
+  }
+ ],
+ "fixed_text_vocabulary": [
+  "別記様式第20連結送水管（その２）",
+  "周囲の状況",
+  "直",
+  "接",
+  "外形",
+  "起",
+  "操",
+  "表示",
+  "作",
+  "動部",
+  "機能",
+  "周囲の状況",
+  "装",
+  "遠",
+  "加",
+  "隔",
+  "外形",
+  "操",
+  "置",
+  "表示",
+  "作",
+  "部",
+  "機能専用兼用",
+  "圧",
+  "外形",
+  "電",
+  "回転軸",
+  "送",
+  "動軸受部",
+  "軸継手",
+  "機",
+  "機能",
+  "水",
+  "外形",
+  "ポ",
+  "回転軸",
+  "装",
+  "軸受部",
+  "ン",
+  "グランド部",
+  "連成計・圧力計",
+  "プ",
+  "置",
+  "性能ＭＰａL/ｍｉｎ",
+  "呼水槽",
+  "呼",
+  "バルブ類",
+  "水",
+  "装自動給水装置",
+  "置",
+  "減水警報装置",
+  "外形",
+  "中",
+  "中間水槽",
+  "水状",
+  "間",
+  "給水装置",
+  "水",
+  "槽",
+  "水位計",
+  "等",
+  "バルブ類",
+  "外形",
+  "管・管継手",
+  "配管の耐圧性能",
+  "配",
+  "支持金具・つり金具",
+  "管",
+  "バルブ類",
+  "等",
+  "ろ過装置",
+  "逃し配管",
+  "耐震措置",
+  "備考１この用紙の大きさは、日本産業規格Ａ４とすること。",
+  "２種別・容量等の内容欄は、該当するものについて記入すること。",
+  "３判定欄は、正常の場合は○印、不良の場合は×印を記入し、不良内容欄にその内容を記入すること。",
+  "４選択肢のある欄は、該当事項に○印を付すこと。",
+  "５措置内容欄には、点検の際措置した内容を記入すること。"
+ ]
+}

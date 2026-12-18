@@ -52,6 +52,22 @@
   },
   "layout_warnings": []
  },
+ "HINAN-KIROKU": {
+  "value_issues": [],
+  "not_shown": [],
+  "judgments": {
+   "合格": 2,
+   "不良": 0,
+   "該当なし": 0,
+   "要確認": 0,
+   "未確認": 0,
+   "未入力": 118
+  },
+  "layouts": {
+   "plain": 490
+  },
+  "layout_warnings": []
+ },
  "JIHOKAI-BESSHI": {
   "value_issues": [],
   "not_shown": [],
@@ -150,6 +166,197 @@
   },
   "layouts": {
    "plain": 85
+  },
+  "layout_warnings": []
+ },
+ "KOKUJI-14-1": {
+  "value_issues": [],
+  "not_shown": [],
+  "judgments": {
+   "合格": 20,
+   "不良": 1,
+   "該当なし": 4,
+   "要確認": 0,
+   "未確認": 0,
+   "未入力": 0
+  },
+  "layouts": {
+   "plain": 100,
+   "slots": 9,
+   "below": 3,
+   "options": 1
+  },
+  "layout_warnings": []
+ },
+ "KOKUJI-14-2": {
+  "value_issues": [],
+  "not_shown": [],
+  "judgments": {
+   "合格": 29,
+   "不良": 1,
+   "該当なし": 6,
+   "要確認": 0,
+   "未確認": 0,
+   "未入力": 0
+  },
+  "layouts": {
+   "plain": 141,
+   "slots": 2,
+   "options": 1
+  },
+  "layout_warnings": []
+ },
+ "KOKUJI-14-3": {
+  "value_issues": [],
+  "not_shown": [],
+  "judgments": {
+   "合格": 1,
+   "不良": 0,
+   "該当なし": 1,
+   "要確認": 0,
+   "未確認": 0,
+   "未入力": 0
+  },
+  "layouts": {
+   "plain": 33
+  },
+  "layout_warnings": []
+ },
+ "KOKUJI-15-1": {
+  "value_issues": [],
+  "not_shown": [],
+  "judgments": {
+   "合格": 21,
+   "不良": 1,
+   "該当なし": 4,
+   "要確認": 0,
+   "未確認": 0,
+   "未入力": 0
+  },
+  "layouts": {
+   "plain": 110,
+   "slots": 2,
+   "below": 3
+  },
+  "layout_warnings": []
+ },
+ "KOKUJI-15-2": {
+  "value_issues": [],
+  "not_shown": [],
+  "judgments": {
+   "合格": 21,
+   "不良": 1,
+   "該当なし": 4,
+   "要確認": 0,
+   "未確認": 0,
+   "未入力": 0
+  },
+  "layouts": {
+   "plain": 129
+  },
+  "layout_warnings": []
+ },
+ "KOKUJI-16-1": {
+  "value_issues": [],
+  "not_shown": [],
+  "judgments": {
+   "合格": 11,
+   "不良": 1,
+   "該当なし": 2,
+   "要確認": 0,
+   "未確認": 0,
+   "未入力": 0
+  },
+  "layouts": {
+   "plain": 88,
+   "slots": 2,
+   "below": 3
+  },
+  "layout_warnings": []
+ },
+ "KOKUJI-16-2": {
+  "value_issues": [],
+  "not_shown": [],
+  "judgments": {
+   "合格": 7,
+   "不良": 1,
+   "該当なし": 2,
+   "要確認": 0,
+   "未確認": 0,
+   "未入力": 0
+  },
+  "layouts": {
+   "plain": 85
+  },
+  "layout_warnings": []
+ },
+ "KOKUJI-17": {
+  "value_issues": [],
+  "not_shown": [],
+  "judgments": {
+   "合格": 6,
+   "不良": 1,
+   "該当なし": 2,
+   "要確認": 0,
+   "未確認": 0,
+   "未入力": 0
+  },
+  "layouts": {
+   "plain": 65,
+   "slots": 2,
+   "below": 3
+  },
+  "layout_warnings": []
+ },
+ "KOKUJI-20-1": {
+  "value_issues": [],
+  "not_shown": [],
+  "judgments": {
+   "合格": 20,
+   "不良": 1,
+   "該当なし": 4,
+   "要確認": 0,
+   "未確認": 0,
+   "未入力": 0
+  },
+  "layouts": {
+   "plain": 105,
+   "slots": 9,
+   "below": 2
+  },
+  "layout_warnings": []
+ },
+ "KOKUJI-20-2": {
+  "value_issues": [],
+  "not_shown": [],
+  "judgments": {
+   "合格": 29,
+   "不良": 1,
+   "該当なし": 5,
+   "要確認": 0,
+   "未確認": 0,
+   "未入力": 0
+  },
+  "layouts": {
+   "plain": 140,
+   "options": 1
+  },
+  "layout_warnings": []
+ },
+ "KOKUJI-20-3": {
+  "value_issues": [],
+  "not_shown": [],
+  "judgments": {
+   "合格": 1,
+   "不良": 1,
+   "該当なし": 1,
+   "要確認": 0,
+   "未確認": 0,
+   "未入力": 0
+  },
+  "layouts": {
+   "plain": 36,
+   "slots": 1
   },
   "layout_warnings": []
  },

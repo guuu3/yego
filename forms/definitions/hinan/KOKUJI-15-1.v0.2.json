@@ -1,0 +1,5528 @@
+{
+ "form_id": "KOKUJI-15-1",
+ "title": "避難器具点検票（その１）",
+ "legal_basis": "平成14年消防庁告示第14号 別記様式第15（その1）",
+ "family": "設備様式",
+ "equipment": "避難器具",
+ "links": [],
+ "lineage": "Microsoft Print To PDF 系・配置B（全体が x −8.40pt 平行移動）の原本1件を、x +8.40 で配置A に換算した座標（枠左端 x=36.48、用紙 595.32×841.92）。換算の検証: 同じファイルの消火器具3型で、既存定義（配置A）と罫線・固定文字が全て一致",
+ "geometry_status": "取得済み（2026-12-18、Claude Code。実際の点検ファイル1件の実測。§4 の手順のうちホールドアウト照合を除く）。座標源が1件だけのため、別物件での照合（罫線・印字の一致確認）は未実施。open_questions を参照",
+ "$comment": "避難器具点検票（その１）の帳票定義。v0.2：実際の点検ファイル1件の実測で座標を確定（配置B を配置A に換算）。別物件での照合は未実施",
+ "fields": [
+  {
+   "id": "site_name",
+   "label": "名称",
+   "input_type": "文字",
+   "layer": "L2",
+   "source": "物件台帳",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    87.24,
+    739.56,
+    380.28,
+    761.88
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "fire_manager",
+   "label": "防火管理者",
+   "input_type": "文字",
+   "layer": "L2",
+   "source": "物件台帳",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    422.04,
+    739.56,
+    533.64,
+    761.88
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "site_address",
+   "label": "所在",
+   "input_type": "文字",
+   "layer": "L2",
+   "source": "物件台帳",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    87.24,
+    716.88,
+    380.28,
+    739.56
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "witness",
+   "label": "立会者",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    422.04,
+    716.88,
+    533.64,
+    739.56
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "inspect_from",
+   "label": "点検年月日（自）",
+   "input_type": "日付",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "parts": [
+    "year",
+    "month",
+    "day"
+   ],
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    246.72,
+    699.6,
+    374.9,
+    716.88
+   ],
+   "note": "「（値）年（値）月（値）日～」の固定スロット並び（自火報その1と同じ）。矩形は～の手前まで",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "inspect_to",
+   "label": "点検年月日（至）",
+   "input_type": "日付",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "parts": [
+    "year",
+    "month",
+    "day"
+   ],
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    384.98,
+    699.6,
+    533.64,
+    716.88
+   ],
+   "note": "日付欄の～から後ろ",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "inspector_name",
+   "label": "点検者 氏名",
+   "input_type": "選択式",
+   "layer": "L3",
+   "allowed": [],
+   "allowed_from": "inspectors.name",
+   "source": "点検者台帳",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    87.24,
+    654.24,
+    185.52,
+    699.6
+   ],
+   "note": "選べる値は点検者台帳の在籍者の氏名（allowed_from）。欄の左上に「氏名」が印字されている",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "company_name_tel",
+   "label": "点検者 所属会社 社名・TEL",
+   "input_type": "固定・自動",
+   "layer": "L2",
+   "source": "自社情報",
+   "from_ledger": "{company.name} TEL {company.tel}",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    246.72,
+    676.92,
+    533.64,
+    699.6
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "company_address",
+   "label": "点検者 所属会社 住所",
+   "input_type": "固定・自動",
+   "layer": "L2",
+   "source": "自社情報",
+   "from_ledger": "{company.address}",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    246.72,
+    654.24,
+    533.64,
+    676.92
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "install_floor",
+   "label": "設置階",
+   "input_type": "文字",
+   "layer": "L2",
+   "source": "設備台帳",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    136.2,
+    633.36,
+    533.64,
+    654.24
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "install_place",
+   "label": "設置場所",
+   "input_type": "文字",
+   "layer": "L2",
+   "source": "設備台帳",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    136.2,
+    612.12,
+    533.64,
+    633.36
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r01_content",
+   "label": "周囲の状況 設置場所 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    204.96,
+    549.84,
+    315.84,
+    565.32
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r01_judge",
+   "label": "周囲の状況 設置場所 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    315.84,
+    549.84,
+    355.08,
+    565.32
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r01_defect",
+   "label": "周囲の状況 設置場所 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    355.08,
+    549.84,
+    432.48,
+    565.32
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r01_action",
+   "label": "周囲の状況 設置場所 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    432.48,
+    549.84,
+    534.0,
+    565.32
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r02_content",
+   "label": "周囲の状況 操作面積等 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    204.96,
+    534.36,
+    315.84,
+    549.84
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r02_judge",
+   "label": "周囲の状況 操作面積等 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    315.84,
+    534.36,
+    355.08,
+    549.84
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r02_defect",
+   "label": "周囲の状況 操作面積等 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    355.08,
+    534.36,
+    432.48,
+    549.84
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r02_action",
+   "label": "周囲の状況 操作面積等 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    432.48,
+    534.36,
+    534.0,
+    549.84
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r03_content",
+   "label": "周囲の状況 開口部 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    204.96,
+    518.88,
+    315.84,
+    534.36
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r03_judge",
+   "label": "周囲の状況 開口部 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    315.84,
+    518.88,
+    355.08,
+    534.36
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r03_defect",
+   "label": "周囲の状況 開口部 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    355.08,
+    518.88,
+    432.48,
+    534.36
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r03_action",
+   "label": "周囲の状況 開口部 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    432.48,
+    518.88,
+    534.0,
+    534.36
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r04_content",
+   "label": "周囲の状況 降下空間 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    204.96,
+    503.4,
+    315.84,
+    518.88
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r04_judge",
+   "label": "周囲の状況 降下空間 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    315.84,
+    503.4,
+    355.08,
+    518.88
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r04_defect",
+   "label": "周囲の状況 降下空間 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    355.08,
+    503.4,
+    432.48,
+    518.88
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r04_action",
+   "label": "周囲の状況 降下空間 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    432.48,
+    503.4,
+    534.0,
+    518.88
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r05_content",
+   "label": "周囲の状況 避難空地 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    204.96,
+    487.92,
+    315.84,
+    503.4
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r05_judge",
+   "label": "周囲の状況 避難空地 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    315.84,
+    487.92,
+    355.08,
+    503.4
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r05_defect",
+   "label": "周囲の状況 避難空地 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    355.08,
+    487.92,
+    432.48,
+    503.4
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r05_action",
+   "label": "周囲の状況 避難空地 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    432.48,
+    487.92,
+    534.0,
+    503.4
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r06_content",
+   "label": "標識 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    204.96,
+    472.44,
+    315.84,
+    487.92
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r06_judge",
+   "label": "標識 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    315.84,
+    472.44,
+    355.08,
+    487.92
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r06_defect",
+   "label": "標識 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    355.08,
+    472.44,
+    432.48,
+    487.92
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r06_action",
+   "label": "標識 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    432.48,
+    472.44,
+    534.0,
+    487.92
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r07_content",
+   "label": "器具本体 避難はしご 縦棒 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    204.96,
+    456.96,
+    315.84,
+    472.44
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r07_judge",
+   "label": "器具本体 避難はしご 縦棒 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    315.84,
+    456.96,
+    355.08,
+    472.44
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r07_defect",
+   "label": "器具本体 避難はしご 縦棒 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    355.08,
+    456.96,
+    432.48,
+    472.44
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r07_action",
+   "label": "器具本体 避難はしご 縦棒 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    432.48,
+    456.96,
+    534.0,
+    472.44
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r08_content",
+   "label": "器具本体 避難はしご 横さん 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    204.96,
+    441.48,
+    315.84,
+    456.96
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r08_judge",
+   "label": "器具本体 避難はしご 横さん 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    315.84,
+    441.48,
+    355.08,
+    456.96
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r08_defect",
+   "label": "器具本体 避難はしご 横さん 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    355.08,
+    441.48,
+    432.48,
+    456.96
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r08_action",
+   "label": "器具本体 避難はしご 横さん 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    432.48,
+    441.48,
+    534.0,
+    456.96
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r09_content",
+   "label": "器具本体 避難はしご 突子 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    204.96,
+    426.0,
+    315.84,
+    441.48
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r09_judge",
+   "label": "器具本体 避難はしご 突子 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    315.84,
+    426.0,
+    355.08,
+    441.48
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r09_defect",
+   "label": "器具本体 避難はしご 突子 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    355.08,
+    426.0,
+    432.48,
+    441.48
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r09_action",
+   "label": "器具本体 避難はしご 突子 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    432.48,
+    426.0,
+    534.0,
+    441.48
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r10_content",
+   "label": "器具本体 避難はしご 結合部等 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    204.96,
+    410.52,
+    315.84,
+    426.0
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r10_judge",
+   "label": "器具本体 避難はしご 結合部等 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    315.84,
+    410.52,
+    355.08,
+    426.0
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r10_defect",
+   "label": "器具本体 避難はしご 結合部等 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    355.08,
+    410.52,
+    432.48,
+    426.0
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r10_action",
+   "label": "器具本体 避難はしご 結合部等 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    432.48,
+    410.52,
+    534.0,
+    426.0
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r11_content",
+   "label": "器具本体 避難はしご 可動部 外形 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    204.96,
+    395.04,
+    315.84,
+    410.52
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r11_judge",
+   "label": "器具本体 避難はしご 可動部 外形 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    315.84,
+    395.04,
+    355.08,
+    410.52
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r11_defect",
+   "label": "器具本体 避難はしご 可動部 外形 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    355.08,
+    395.04,
+    432.48,
+    410.52
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r11_action",
+   "label": "器具本体 避難はしご 可動部 外形 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    432.48,
+    395.04,
+    534.0,
+    410.52
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r12_content",
+   "label": "器具本体 避難はしご 可動部 機能 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    204.96,
+    379.56,
+    315.84,
+    395.04
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r12_judge",
+   "label": "器具本体 避難はしご 可動部 機能 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    315.84,
+    379.56,
+    355.08,
+    395.04
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r12_defect",
+   "label": "器具本体 避難はしご 可動部 機能 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    355.08,
+    379.56,
+    432.48,
+    395.04
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r12_action",
+   "label": "器具本体 避難はしご 可動部 機能 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    432.48,
+    379.56,
+    534.0,
+    395.04
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r13_content",
+   "label": "器具本体 避難はしご つり下げ金具 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    204.96,
+    364.08,
+    315.84,
+    379.56
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r13_judge",
+   "label": "器具本体 避難はしご つり下げ金具 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    315.84,
+    364.08,
+    355.08,
+    379.56
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r13_defect",
+   "label": "器具本体 避難はしご つり下げ金具 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    355.08,
+    364.08,
+    432.48,
+    379.56
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r13_action",
+   "label": "器具本体 避難はしご つり下げ金具 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    432.48,
+    364.08,
+    534.0,
+    379.56
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r14_content",
+   "label": "器具本体 緩降機 調速機 外形 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    204.96,
+    348.6,
+    315.84,
+    364.08
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r14_judge",
+   "label": "器具本体 緩降機 調速機 外形 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    315.84,
+    348.6,
+    355.08,
+    364.08
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r14_defect",
+   "label": "器具本体 緩降機 調速機 外形 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    355.08,
+    348.6,
+    432.48,
+    364.08
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r14_action",
+   "label": "器具本体 緩降機 調速機 外形 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    432.48,
+    348.6,
+    534.0,
+    364.08
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r15_content",
+   "label": "器具本体 緩降機 調速機 機能 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    204.96,
+    333.12,
+    315.84,
+    348.6
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r15_judge",
+   "label": "器具本体 緩降機 調速機 機能 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    315.84,
+    333.12,
+    355.08,
+    348.6
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r15_defect",
+   "label": "器具本体 緩降機 調速機 機能 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    355.08,
+    333.12,
+    432.48,
+    348.6
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r15_action",
+   "label": "器具本体 緩降機 調速機 機能 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    432.48,
+    333.12,
+    534.0,
+    348.6
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r16_content",
+   "label": "器具本体 緩降機 調速機の連結部 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    204.96,
+    317.64,
+    315.84,
+    333.12
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r16_judge",
+   "label": "器具本体 緩降機 調速機の連結部 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    315.84,
+    317.64,
+    355.08,
+    333.12
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r16_defect",
+   "label": "器具本体 緩降機 調速機の連結部 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    355.08,
+    317.64,
+    432.48,
+    333.12
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r16_action",
+   "label": "器具本体 緩降機 調速機の連結部 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    432.48,
+    317.64,
+    534.0,
+    333.12
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r17_content",
+   "label": "器具本体 緩降機 ロープ 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    204.96,
+    302.16,
+    315.84,
+    317.64
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r17_judge",
+   "label": "器具本体 緩降機 ロープ 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    315.84,
+    302.16,
+    355.08,
+    317.64
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r17_defect",
+   "label": "器具本体 緩降機 ロープ 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    355.08,
+    302.16,
+    432.48,
+    317.64
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r17_action",
+   "label": "器具本体 緩降機 ロープ 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    432.48,
+    302.16,
+    534.0,
+    317.64
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r18_content",
+   "label": "器具本体 緩降機 着用具 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    204.96,
+    286.68,
+    315.84,
+    302.16
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r18_judge",
+   "label": "器具本体 緩降機 着用具 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    315.84,
+    286.68,
+    355.08,
+    302.16
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r18_defect",
+   "label": "器具本体 緩降機 着用具 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    355.08,
+    286.68,
+    432.48,
+    302.16
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r18_action",
+   "label": "器具本体 緩降機 着用具 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    432.48,
+    286.68,
+    534.0,
+    302.16
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r19_content",
+   "label": "器具本体 緩降機 ロープと着用具の緊結部 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    204.96,
+    271.2,
+    315.84,
+    286.68
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r19_judge",
+   "label": "器具本体 緩降機 ロープと着用具の緊結部 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    315.84,
+    271.2,
+    355.08,
+    286.68
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r19_defect",
+   "label": "器具本体 緩降機 ロープと着用具の緊結部 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    355.08,
+    271.2,
+    432.48,
+    286.68
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r19_action",
+   "label": "器具本体 緩降機 ロープと着用具の緊結部 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    432.48,
+    271.2,
+    534.0,
+    286.68
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r20_content",
+   "label": "器具本体 すべり台 底板及び側板 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    204.96,
+    255.72,
+    315.84,
+    271.2
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r20_judge",
+   "label": "器具本体 すべり台 底板及び側板 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    315.84,
+    255.72,
+    355.08,
+    271.2
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r20_defect",
+   "label": "器具本体 すべり台 底板及び側板 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    355.08,
+    255.72,
+    432.48,
+    271.2
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r20_action",
+   "label": "器具本体 すべり台 底板及び側板 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    432.48,
+    255.72,
+    534.0,
+    271.2
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r21_content",
+   "label": "器具本体 すべり台 すべり面の勾配 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    204.96,
+    240.24,
+    315.84,
+    255.72
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r21_judge",
+   "label": "器具本体 すべり台 すべり面の勾配 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    315.84,
+    240.24,
+    355.08,
+    255.72
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r21_defect",
+   "label": "器具本体 すべり台 すべり面の勾配 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    355.08,
+    240.24,
+    432.48,
+    255.72
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r21_action",
+   "label": "器具本体 すべり台 すべり面の勾配 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    432.48,
+    240.24,
+    534.0,
+    255.72
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r22_content",
+   "label": "器具本体 すべり台 手すり 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    204.96,
+    224.76,
+    315.84,
+    240.24
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r22_judge",
+   "label": "器具本体 すべり台 手すり 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    315.84,
+    224.76,
+    355.08,
+    240.24
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r22_defect",
+   "label": "器具本体 すべり台 手すり 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    355.08,
+    224.76,
+    432.48,
+    240.24
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r22_action",
+   "label": "器具本体 すべり台 手すり 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    432.48,
+    224.76,
+    534.0,
+    240.24
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r23_content",
+   "label": "器具本体 すべり棒 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    204.96,
+    209.28,
+    315.84,
+    224.76
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r23_judge",
+   "label": "器具本体 すべり棒 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    315.84,
+    209.28,
+    355.08,
+    224.76
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r23_defect",
+   "label": "器具本体 すべり棒 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    355.08,
+    209.28,
+    432.48,
+    224.76
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r23_action",
+   "label": "器具本体 すべり棒 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    432.48,
+    209.28,
+    534.0,
+    224.76
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r24_content",
+   "label": "器具本体 避難ロープ ロープ本体 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    204.96,
+    193.8,
+    315.84,
+    209.28
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r24_judge",
+   "label": "器具本体 避難ロープ ロープ本体 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    315.84,
+    193.8,
+    355.08,
+    209.28
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r24_defect",
+   "label": "器具本体 避難ロープ ロープ本体 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    355.08,
+    193.8,
+    432.48,
+    209.28
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r24_action",
+   "label": "器具本体 避難ロープ ロープ本体 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    432.48,
+    193.8,
+    534.0,
+    209.28
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r25_content",
+   "label": "器具本体 避難ロープ 結合部 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    204.96,
+    178.32,
+    315.84,
+    193.8
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r25_judge",
+   "label": "器具本体 避難ロープ 結合部 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    315.84,
+    178.32,
+    355.08,
+    193.8
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r25_defect",
+   "label": "器具本体 避難ロープ 結合部 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    355.08,
+    178.32,
+    432.48,
+    193.8
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r25_action",
+   "label": "器具本体 避難ロープ 結合部 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    432.48,
+    178.32,
+    534.0,
+    193.8
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r26_content",
+   "label": "器具本体 避難ロープ つり下げ金具 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    204.96,
+    162.12,
+    315.84,
+    178.32
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r26_judge",
+   "label": "器具本体 避難ロープ つり下げ金具 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    315.84,
+    162.12,
+    355.08,
+    178.32
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r26_defect",
+   "label": "器具本体 避難ロープ つり下げ金具 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    355.08,
+    162.12,
+    432.48,
+    178.32
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r26_action",
+   "label": "器具本体 避難ロープ つり下げ金具 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    432.48,
+    162.12,
+    534.0,
+    178.32
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  }
+ ],
+ "rules": [
+  {
+   "id": "r01-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r01_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r01_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r02-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r02_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r02_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r03-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r03_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r03_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r04-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r04_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r04_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r05-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r05_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r05_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r06-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r06_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r06_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r07-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r07_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r07_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r08-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r08_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r08_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r09-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r09_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r09_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r10-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r10_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r10_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r11-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r11_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r11_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r12-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r12_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r12_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r13-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r13_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r13_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r14-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r14_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r14_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r15-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r15_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r15_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r16-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r16_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r16_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r17-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r17_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r17_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r18-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r18_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r18_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r19-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r19_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r19_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r20-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r20_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r20_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r21-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r21_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r21_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r22-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r22_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r22_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r23-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r23_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r23_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r24-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r24_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r24_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r25-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r25_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r25_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r26-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r26_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r26_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  }
+ ],
+ "not_fields": [
+  {
+   "label": "点検種別（機器・総合）",
+   "reason": "原本で印字。値として変動しない"
+  }
+ ],
+ "open_questions": [
+  "座標源が1件だけ（ホールドアウト照合が未実施）。別物件の同じ様式で罫線・印字の一致を確かめるまで、配置の取り違えに注意（議題 20261217）",
+  "配置B の原本を +8.40pt で配置A に換算した。罫線は消火器具3型で完全一致を確認済みだが、この様式そのものの配置A 原本はまだ見ていない",
+  "欄内の印字ラベル（単位・選択肢・年月日・氏名 等）は語の一覧で明示的に戻した（照合ではなく目視）。原本の版違いで印字が変わる場合は別版にする"
+ ],
+ "changelog": [
+  {
+   "version": "0.2",
+   "date": "2026-12-18",
+   "change": "初版（全設備への拡大、Claude Code）。欄の意味・入力形式・判定ルールと座標を、実際の点検ファイル1件の実測から同時に作成（v0.1 相当の座標なし版は作らない）。点検者は台帳から（allowed_from）、所属会社は台帳の会社情報から（from_ledger）"
+  }
+ ],
+ "version": "0.2",
+ "page_size": [
+  595.32,
+  841.92
+ ],
+ "lines": [
+  [
+   "h",
+   162.12,
+   36.48,
+   534.0,
+   0.72
+  ],
+  [
+   "h",
+   178.32,
+   76.44,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   193.8,
+   76.44,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   209.28,
+   57.0,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   224.76,
+   57.0,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   240.24,
+   76.44,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   255.72,
+   76.44,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   271.2,
+   57.0,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   286.68,
+   76.44,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   302.16,
+   76.44,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   317.64,
+   76.44,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   333.12,
+   76.44,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   348.6,
+   136.56,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   364.08,
+   57.0,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   379.56,
+   76.44,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   395.04,
+   136.56,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   410.52,
+   76.44,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   426.0,
+   76.44,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   441.48,
+   76.44,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   456.96,
+   76.44,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   472.44,
+   36.48,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   487.92,
+   36.48,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   503.4,
+   57.0,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   518.88,
+   57.0,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   534.36,
+   57.0,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   549.84,
+   57.0,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   565.32,
+   36.48,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   580.8,
+   36.48,
+   534.0,
+   0.36
+  ],
+  [
+   "h",
+   595.56,
+   205.68,
+   432.12,
+   0.36
+  ],
+  [
+   "h",
+   611.04,
+   36.48,
+   533.64,
+   0.36
+  ],
+  [
+   "h",
+   612.12,
+   36.48,
+   533.64,
+   0.36
+  ],
+  [
+   "h",
+   633.36,
+   36.48,
+   533.64,
+   0.36
+  ],
+  [
+   "h",
+   654.24,
+   36.48,
+   533.64,
+   0.36
+  ],
+  [
+   "h",
+   676.92,
+   246.72,
+   533.64,
+   0.36
+  ],
+  [
+   "h",
+   699.6,
+   36.48,
+   533.64,
+   0.36
+  ],
+  [
+   "h",
+   716.88,
+   36.48,
+   533.64,
+   0.36
+  ],
+  [
+   "h",
+   739.56,
+   36.48,
+   533.64,
+   0.36
+  ],
+  [
+   "h",
+   761.88,
+   36.48,
+   533.64,
+   0.36
+  ],
+  [
+   "h",
+   791.04,
+   36.48,
+   533.64,
+   0.72
+  ],
+  [
+   "v",
+   36.48,
+   162.12,
+   791.04,
+   0.72
+  ],
+  [
+   "v",
+   57.0,
+   162.12,
+   472.44,
+   0.36
+  ],
+  [
+   "v",
+   57.0,
+   487.92,
+   565.32,
+   0.36
+  ],
+  [
+   "v",
+   76.44,
+   162.12,
+   209.28,
+   0.36
+  ],
+  [
+   "v",
+   76.44,
+   224.76,
+   472.44,
+   0.36
+  ],
+  [
+   "v",
+   87.24,
+   654.24,
+   761.88,
+   0.36
+  ],
+  [
+   "v",
+   136.2,
+   612.12,
+   654.24,
+   0.36
+  ],
+  [
+   "v",
+   136.56,
+   333.12,
+   364.08,
+   0.36
+  ],
+  [
+   "v",
+   136.56,
+   379.56,
+   410.52,
+   0.36
+  ],
+  [
+   "v",
+   185.52,
+   654.24,
+   716.88,
+   0.36
+  ],
+  [
+   "v",
+   186.6,
+   654.24,
+   716.88,
+   0.36
+  ],
+  [
+   "v",
+   204.96,
+   162.12,
+   565.32,
+   0.36
+  ],
+  [
+   "v",
+   204.96,
+   580.8,
+   611.04,
+   0.36
+  ],
+  [
+   "v",
+   246.72,
+   654.24,
+   716.88,
+   0.36
+  ],
+  [
+   "v",
+   315.84,
+   162.12,
+   565.32,
+   0.36
+  ],
+  [
+   "v",
+   315.84,
+   580.8,
+   595.56,
+   0.36
+  ],
+  [
+   "v",
+   355.08,
+   162.12,
+   565.32,
+   0.36
+  ],
+  [
+   "v",
+   355.08,
+   580.8,
+   595.56,
+   0.36
+  ],
+  [
+   "v",
+   380.28,
+   716.88,
+   761.88,
+   0.36
+  ],
+  [
+   "v",
+   381.36,
+   716.88,
+   761.88,
+   0.36
+  ],
+  [
+   "v",
+   422.04,
+   716.88,
+   761.88,
+   0.36
+  ],
+  [
+   "v",
+   432.48,
+   162.12,
+   565.32,
+   0.36
+  ],
+  [
+   "v",
+   432.48,
+   580.44,
+   611.04,
+   0.36
+  ],
+  [
+   "v",
+   534.0,
+   162.12,
+   791.04,
+   0.72
+  ]
+ ],
+ "chars": [
+  {
+   "t": "別",
+   "x": 37.577,
+   "y": 793.922,
+   "size": 10.08
+  },
+  {
+   "t": "記",
+   "x": 47.657,
+   "y": 793.922,
+   "size": 10.08
+  },
+  {
+   "t": "様",
+   "x": 57.737,
+   "y": 793.922,
+   "size": 10.08
+  },
+  {
+   "t": "式",
+   "x": 68.22,
+   "y": 793.922,
+   "size": 10.08
+  },
+  {
+   "t": "第",
+   "x": 78.3,
+   "y": 793.922,
+   "size": 10.08
+  },
+  {
+   "t": "1",
+   "x": 88.38,
+   "y": 793.922,
+   "size": 10.08
+  },
+  {
+   "t": "5",
+   "x": 93.722,
+   "y": 793.922,
+   "size": 10.08
+  },
+  {
+   "t": "（",
+   "x": 487.2,
+   "y": 793.922,
+   "size": 10.08
+  },
+  {
+   "t": "そ",
+   "x": 496.877,
+   "y": 793.922,
+   "size": 10.08
+  },
+  {
+   "t": "の",
+   "x": 506.654,
+   "y": 793.922,
+   "size": 10.08
+  },
+  {
+   "t": "１",
+   "x": 516.331,
+   "y": 793.922,
+   "size": 10.08
+  },
+  {
+   "t": "）",
+   "x": 526.109,
+   "y": 793.922,
+   "size": 10.08
+  },
+  {
+   "t": "避",
+   "x": 179.76,
+   "y": 772.218,
+   "size": 11.88
+  },
+  {
+   "t": "難",
+   "x": 212.938,
+   "y": 772.218,
+   "size": 11.88
+  },
+  {
+   "t": "器",
+   "x": 246.0,
+   "y": 772.218,
+   "size": 11.88
+  },
+  {
+   "t": "具",
+   "x": 279.178,
+   "y": 772.218,
+   "size": 11.88
+  },
+  {
+   "t": "点",
+   "x": 312.24,
+   "y": 772.218,
+   "size": 11.88
+  },
+  {
+   "t": "検",
+   "x": 345.418,
+   "y": 772.218,
+   "size": 11.88
+  },
+  {
+   "t": "票",
+   "x": 378.48,
+   "y": 772.218,
+   "size": 11.88
+  },
+  {
+   "t": "名",
+   "x": 42.223,
+   "y": 747.105,
+   "size": 10.08
+  },
+  {
+   "t": "称",
+   "x": 72.463,
+   "y": 747.105,
+   "size": 10.08
+  },
+  {
+   "t": "防",
+   "x": 385.337,
+   "y": 752.145,
+   "size": 10.08
+  },
+  {
+   "t": "火",
+   "x": 407.614,
+   "y": 752.145,
+   "size": 10.08
+  },
+  {
+   "t": "管",
+   "x": 385.337,
+   "y": 742.065,
+   "size": 10.08
+  },
+  {
+   "t": "理",
+   "x": 396.526,
+   "y": 742.065,
+   "size": 10.08
+  },
+  {
+   "t": "者",
+   "x": 407.614,
+   "y": 742.065,
+   "size": 10.08
+  },
+  {
+   "t": "所",
+   "x": 42.223,
+   "y": 724.425,
+   "size": 10.08
+  },
+  {
+   "t": "在",
+   "x": 72.463,
+   "y": 724.425,
+   "size": 10.08
+  },
+  {
+   "t": "立",
+   "x": 385.346,
+   "y": 724.425,
+   "size": 10.08
+  },
+  {
+   "t": "会",
+   "x": 396.434,
+   "y": 724.425,
+   "size": 10.08
+  },
+  {
+   "t": "者",
+   "x": 407.623,
+   "y": 724.425,
+   "size": 10.08
+  },
+  {
+   "t": "点",
+   "x": 42.223,
+   "y": 705.013,
+   "size": 10.08
+  },
+  {
+   "t": "検",
+   "x": 52.303,
+   "y": 705.013,
+   "size": 10.08
+  },
+  {
+   "t": "種",
+   "x": 62.383,
+   "y": 705.013,
+   "size": 10.08
+  },
+  {
+   "t": "別",
+   "x": 72.463,
+   "y": 705.013,
+   "size": 10.08
+  },
+  {
+   "t": "機",
+   "x": 97.26,
+   "y": 705.013,
+   "size": 10.08
+  },
+  {
+   "t": "器",
+   "x": 114.598,
+   "y": 705.013,
+   "size": 10.08
+  },
+  {
+   "t": "・",
+   "x": 131.834,
+   "y": 705.013,
+   "size": 10.08
+  },
+  {
+   "t": "総",
+   "x": 149.172,
+   "y": 705.013,
+   "size": 10.08
+  },
+  {
+   "t": "合",
+   "x": 166.409,
+   "y": 705.013,
+   "size": 10.08
+  },
+  {
+   "t": "点",
+   "x": 189.794,
+   "y": 705.013,
+   "size": 10.08
+  },
+  {
+   "t": "検",
+   "x": 200.278,
+   "y": 705.013,
+   "size": 10.08
+  },
+  {
+   "t": "年",
+   "x": 211.063,
+   "y": 705.013,
+   "size": 10.08
+  },
+  {
+   "t": "月",
+   "x": 221.546,
+   "y": 705.013,
+   "size": 10.08
+  },
+  {
+   "t": "日",
+   "x": 232.332,
+   "y": 705.013,
+   "size": 10.08
+  },
+  {
+   "t": "点",
+   "x": 42.223,
+   "y": 673.316,
+   "size": 10.08
+  },
+  {
+   "t": "検",
+   "x": 57.343,
+   "y": 673.316,
+   "size": 10.08
+  },
+  {
+   "t": "者",
+   "x": 72.463,
+   "y": 673.316,
+   "size": 10.08
+  },
+  {
+   "t": "点",
+   "x": 191.651,
+   "y": 680.876,
+   "size": 10.08
+  },
+  {
+   "t": "検",
+   "x": 211.106,
+   "y": 680.876,
+   "size": 10.08
+  },
+  {
+   "t": "者",
+   "x": 230.56,
+   "y": 680.876,
+   "size": 10.08
+  },
+  {
+   "t": "所",
+   "x": 191.651,
+   "y": 666.111,
+   "size": 10.08
+  },
+  {
+   "t": "属",
+   "x": 204.654,
+   "y": 666.111,
+   "size": 10.08
+  },
+  {
+   "t": "会",
+   "x": 217.557,
+   "y": 666.111,
+   "size": 10.08
+  },
+  {
+   "t": "社",
+   "x": 230.56,
+   "y": 666.111,
+   "size": 10.08
+  },
+  {
+   "t": "設",
+   "x": 42.223,
+   "y": 640.202,
+   "size": 10.08
+  },
+  {
+   "t": "置",
+   "x": 81.434,
+   "y": 640.202,
+   "size": 10.08
+  },
+  {
+   "t": "階",
+   "x": 120.746,
+   "y": 640.202,
+   "size": 10.08
+  },
+  {
+   "t": "設",
+   "x": 42.223,
+   "y": 619.688,
+   "size": 10.08
+  },
+  {
+   "t": "置",
+   "x": 68.129,
+   "y": 619.688,
+   "size": 10.08
+  },
+  {
+   "t": "場",
+   "x": 94.438,
+   "y": 619.688,
+   "size": 10.08
+  },
+  {
+   "t": "所",
+   "x": 120.746,
+   "y": 619.688,
+   "size": 10.08
+  },
+  {
+   "t": "点",
+   "x": 84.354,
+   "y": 591.968,
+   "size": 10.08
+  },
+  {
+   "t": "検",
+   "x": 105.22,
+   "y": 591.968,
+   "size": 10.08
+  },
+  {
+   "t": "項",
+   "x": 126.086,
+   "y": 591.968,
+   "size": 10.08
+  },
+  {
+   "t": "目",
+   "x": 146.951,
+   "y": 591.968,
+   "size": 10.08
+  },
+  {
+   "t": "点",
+   "x": 255.36,
+   "y": 599.528,
+   "size": 10.08
+  },
+  {
+   "t": "検",
+   "x": 294.269,
+   "y": 599.528,
+   "size": 10.08
+  },
+  {
+   "t": "結",
+   "x": 333.077,
+   "y": 599.528,
+   "size": 10.08
+  },
+  {
+   "t": "果",
+   "x": 371.986,
+   "y": 599.528,
+   "size": 10.08
+  },
+  {
+   "t": "措",
+   "x": 452.274,
+   "y": 591.968,
+   "size": 10.08
+  },
+  {
+   "t": "置",
+   "x": 469.511,
+   "y": 591.968,
+   "size": 10.08
+  },
+  {
+   "t": "内",
+   "x": 486.849,
+   "y": 591.968,
+   "size": 10.08
+  },
+  {
+   "t": "容",
+   "x": 504.086,
+   "y": 591.968,
+   "size": 10.08
+  },
+  {
+   "t": "種",
+   "x": 212.52,
+   "y": 584.408,
+   "size": 10.08
+  },
+  {
+   "t": "別",
+   "x": 223.003,
+   "y": 584.408,
+   "size": 10.08
+  },
+  {
+   "t": "・",
+   "x": 233.789,
+   "y": 584.408,
+   "size": 10.08
+  },
+  {
+   "t": "容",
+   "x": 244.574,
+   "y": 584.408,
+   "size": 10.08
+  },
+  {
+   "t": "量",
+   "x": 255.36,
+   "y": 584.408,
+   "size": 10.08
+  },
+  {
+   "t": "等",
+   "x": 266.146,
+   "y": 584.408,
+   "size": 10.08
+  },
+  {
+   "t": "の",
+   "x": 276.931,
+   "y": 584.408,
+   "size": 10.08
+  },
+  {
+   "t": "内",
+   "x": 287.717,
+   "y": 584.408,
+   "size": 10.08
+  },
+  {
+   "t": "容",
+   "x": 298.603,
+   "y": 584.408,
+   "size": 10.08
+  },
+  {
+   "t": "判",
+   "x": 323.4,
+   "y": 584.408,
+   "size": 10.08
+  },
+  {
+   "t": "定",
+   "x": 337.814,
+   "y": 584.408,
+   "size": 10.08
+  },
+  {
+   "t": "不",
+   "x": 363.014,
+   "y": 584.408,
+   "size": 10.08
+  },
+  {
+   "t": "良",
+   "x": 380.251,
+   "y": 584.408,
+   "size": 10.08
+  },
+  {
+   "t": "内",
+   "x": 397.589,
+   "y": 584.408,
+   "size": 10.08
+  },
+  {
+   "t": "容",
+   "x": 414.826,
+   "y": 584.408,
+   "size": 10.08
+  },
+  {
+   "t": "機",
+   "x": 205.669,
+   "y": 569.288,
+   "size": 10.08
+  },
+  {
+   "t": "器",
+   "x": 255.363,
+   "y": 569.288,
+   "size": 10.08
+  },
+  {
+   "t": "点",
+   "x": 305.058,
+   "y": 569.288,
+   "size": 10.08
+  },
+  {
+   "t": "検",
+   "x": 354.752,
+   "y": 569.288,
+   "size": 10.08
+  },
+  {
+   "t": "周",
+   "x": 42.026,
+   "y": 550.899,
+   "size": 10.08
+  },
+  {
+   "t": "囲",
+   "x": 42.026,
+   "y": 536.888,
+   "size": 10.08
+  },
+  {
+   "t": "の",
+   "x": 42.026,
+   "y": 522.776,
+   "size": 10.08
+  },
+  {
+   "t": "状",
+   "x": 42.026,
+   "y": 508.765,
+   "size": 10.08
+  },
+  {
+   "t": "況",
+   "x": 42.026,
+   "y": 494.351,
+   "size": 10.08
+  },
+  {
+   "t": "設",
+   "x": 62.777,
+   "y": 553.813,
+   "size": 10.08
+  },
+  {
+   "t": "置",
+   "x": 104.911,
+   "y": 553.813,
+   "size": 10.08
+  },
+  {
+   "t": "場",
+   "x": 147.046,
+   "y": 553.813,
+   "size": 10.08
+  },
+  {
+   "t": "所",
+   "x": 189.482,
+   "y": 553.813,
+   "size": 10.08
+  },
+  {
+   "t": "操",
+   "x": 62.777,
+   "y": 538.339,
+   "size": 10.08
+  },
+  {
+   "t": "作",
+   "x": 94.428,
+   "y": 538.339,
+   "size": 10.08
+  },
+  {
+   "t": "面",
+   "x": 126.18,
+   "y": 538.339,
+   "size": 10.08
+  },
+  {
+   "t": "積",
+   "x": 157.831,
+   "y": 538.339,
+   "size": 10.08
+  },
+  {
+   "t": "等",
+   "x": 189.482,
+   "y": 538.339,
+   "size": 10.08
+  },
+  {
+   "t": "開",
+   "x": 62.777,
+   "y": 522.825,
+   "size": 10.08
+  },
+  {
+   "t": "口",
+   "x": 126.18,
+   "y": 522.825,
+   "size": 10.08
+  },
+  {
+   "t": "部",
+   "x": 189.482,
+   "y": 522.825,
+   "size": 10.08
+  },
+  {
+   "t": "降",
+   "x": 62.777,
+   "y": 507.351,
+   "size": 10.08
+  },
+  {
+   "t": "下",
+   "x": 104.911,
+   "y": 507.351,
+   "size": 10.08
+  },
+  {
+   "t": "空",
+   "x": 147.046,
+   "y": 507.351,
+   "size": 10.08
+  },
+  {
+   "t": "間",
+   "x": 189.482,
+   "y": 507.351,
+   "size": 10.08
+  },
+  {
+   "t": "避",
+   "x": 62.777,
+   "y": 491.876,
+   "size": 10.08
+  },
+  {
+   "t": "難",
+   "x": 104.911,
+   "y": 491.876,
+   "size": 10.08
+  },
+  {
+   "t": "空",
+   "x": 147.046,
+   "y": 491.876,
+   "size": 10.08
+  },
+  {
+   "t": "地",
+   "x": 189.482,
+   "y": 491.876,
+   "size": 10.08
+  },
+  {
+   "t": "標",
+   "x": 42.223,
+   "y": 476.402,
+   "size": 10.08
+  },
+  {
+   "t": "識",
+   "x": 189.492,
+   "y": 476.402,
+   "size": 10.08
+  },
+  {
+   "t": "器",
+   "x": 42.026,
+   "y": 387.808,
+   "size": 10.08
+  },
+  {
+   "t": "具",
+   "x": 42.026,
+   "y": 338.517,
+   "size": 10.08
+  },
+  {
+   "t": "本",
+   "x": 42.026,
+   "y": 289.125,
+   "size": 10.08
+  },
+  {
+   "t": "体",
+   "x": 42.026,
+   "y": 239.531,
+   "size": 10.08
+  },
+  {
+   "t": "避",
+   "x": 61.832,
+   "y": 452.619,
+   "size": 10.08
+  },
+  {
+   "t": "難",
+   "x": 61.832,
+   "y": 433.568,
+   "size": 10.08
+  },
+  {
+   "t": "は",
+   "x": 61.832,
+   "y": 414.416,
+   "size": 10.08
+  },
+  {
+   "t": "し",
+   "x": 61.832,
+   "y": 395.365,
+   "size": 10.08
+  },
+  {
+   "t": "ご",
+   "x": 61.832,
+   "y": 375.911,
+   "size": 10.08
+  },
+  {
+   "t": "縦",
+   "x": 82.189,
+   "y": 460.928,
+   "size": 10.08
+  },
+  {
+   "t": "棒",
+   "x": 189.44,
+   "y": 460.928,
+   "size": 10.08
+  },
+  {
+   "t": "横",
+   "x": 82.189,
+   "y": 445.453,
+   "size": 10.08
+  },
+  {
+   "t": "さ",
+   "x": 135.814,
+   "y": 445.453,
+   "size": 10.08
+  },
+  {
+   "t": "ん",
+   "x": 189.44,
+   "y": 445.453,
+   "size": 10.08
+  },
+  {
+   "t": "突",
+   "x": 82.189,
+   "y": 429.979,
+   "size": 10.08
+  },
+  {
+   "t": "子",
+   "x": 189.44,
+   "y": 429.979,
+   "size": 10.08
+  },
+  {
+   "t": "結",
+   "x": 82.189,
+   "y": 414.465,
+   "size": 10.08
+  },
+  {
+   "t": "合",
+   "x": 117.872,
+   "y": 414.465,
+   "size": 10.08
+  },
+  {
+   "t": "部",
+   "x": 153.454,
+   "y": 414.465,
+   "size": 10.08
+  },
+  {
+   "t": "等",
+   "x": 189.44,
+   "y": 414.465,
+   "size": 10.08
+  },
+  {
+   "t": "可",
+   "x": 82.189,
+   "y": 391.076,
+   "size": 10.08
+  },
+  {
+   "t": "動",
+   "x": 101.643,
+   "y": 391.076,
+   "size": 10.08
+  },
+  {
+   "t": "部",
+   "x": 121.098,
+   "y": 391.076,
+   "size": 10.08
+  },
+  {
+   "t": "外",
+   "x": 142.314,
+   "y": 398.991,
+   "size": 10.08
+  },
+  {
+   "t": "形",
+   "x": 189.489,
+   "y": 398.991,
+   "size": 10.08
+  },
+  {
+   "t": "機",
+   "x": 142.314,
+   "y": 383.516,
+   "size": 10.08
+  },
+  {
+   "t": "能",
+   "x": 189.489,
+   "y": 383.516,
+   "size": 10.08
+  },
+  {
+   "t": "つ",
+   "x": 82.189,
+   "y": 368.042,
+   "size": 10.08
+  },
+  {
+   "t": "り",
+   "x": 103.458,
+   "y": 368.042,
+   "size": 10.08
+  },
+  {
+   "t": "下",
+   "x": 125.029,
+   "y": 368.042,
+   "size": 10.08
+  },
+  {
+   "t": "げ",
+   "x": 146.298,
+   "y": 368.042,
+   "size": 10.08
+  },
+  {
+   "t": "金",
+   "x": 167.869,
+   "y": 368.042,
+   "size": 10.08
+  },
+  {
+   "t": "具",
+   "x": 189.44,
+   "y": 368.042,
+   "size": 10.08
+  },
+  {
+   "t": "緩",
+   "x": 61.832,
+   "y": 333.471,
+   "size": 10.08
+  },
+  {
+   "t": "降",
+   "x": 61.832,
+   "y": 313.714,
+   "size": 10.08
+  },
+  {
+   "t": "機",
+   "x": 61.832,
+   "y": 293.856,
+   "size": 10.08
+  },
+  {
+   "t": "調",
+   "x": 82.189,
+   "y": 344.653,
+   "size": 10.08
+  },
+  {
+   "t": "速",
+   "x": 101.643,
+   "y": 344.653,
+   "size": 10.08
+  },
+  {
+   "t": "機",
+   "x": 121.098,
+   "y": 344.653,
+   "size": 10.08
+  },
+  {
+   "t": "外",
+   "x": 142.314,
+   "y": 352.568,
+   "size": 10.08
+  },
+  {
+   "t": "形",
+   "x": 189.489,
+   "y": 352.568,
+   "size": 10.08
+  },
+  {
+   "t": "機",
+   "x": 142.314,
+   "y": 337.093,
+   "size": 10.08
+  },
+  {
+   "t": "能",
+   "x": 189.489,
+   "y": 337.093,
+   "size": 10.08
+  },
+  {
+   "t": "調",
+   "x": 82.189,
+   "y": 321.619,
+   "size": 10.08
+  },
+  {
+   "t": "速",
+   "x": 99.829,
+   "y": 321.619,
+   "size": 10.08
+  },
+  {
+   "t": "機",
+   "x": 117.872,
+   "y": 321.619,
+   "size": 10.08
+  },
+  {
+   "t": "の",
+   "x": 135.512,
+   "y": 321.619,
+   "size": 10.08
+  },
+  {
+   "t": "連",
+   "x": 153.454,
+   "y": 321.619,
+   "size": 10.08
+  },
+  {
+   "t": "結",
+   "x": 171.498,
+   "y": 321.619,
+   "size": 10.08
+  },
+  {
+   "t": "部",
+   "x": 189.138,
+   "y": 321.619,
+   "size": 10.08
+  },
+  {
+   "t": "ロ",
+   "x": 82.189,
+   "y": 306.105,
+   "size": 10.08
+  },
+  {
+   "t": "ー",
+   "x": 135.814,
+   "y": 306.105,
+   "size": 10.08
+  },
+  {
+   "t": "プ",
+   "x": 189.44,
+   "y": 306.105,
+   "size": 10.08
+  },
+  {
+   "t": "着",
+   "x": 82.189,
+   "y": 290.631,
+   "size": 10.08
+  },
+  {
+   "t": "用",
+   "x": 135.814,
+   "y": 290.631,
+   "size": 10.08
+  },
+  {
+   "t": "具",
+   "x": 189.44,
+   "y": 290.631,
+   "size": 10.08
+  },
+  {
+   "t": "ロ",
+   "x": 82.189,
+   "y": 275.156,
+   "size": 10.08
+  },
+  {
+   "t": "ー",
+   "x": 92.672,
+   "y": 275.156,
+   "size": 10.08
+  },
+  {
+   "t": "プ",
+   "x": 103.458,
+   "y": 275.156,
+   "size": 10.08
+  },
+  {
+   "t": "と",
+   "x": 114.243,
+   "y": 275.156,
+   "size": 10.08
+  },
+  {
+   "t": "着",
+   "x": 125.029,
+   "y": 275.156,
+   "size": 10.08
+  },
+  {
+   "t": "用",
+   "x": 135.512,
+   "y": 275.156,
+   "size": 10.08
+  },
+  {
+   "t": "具",
+   "x": 146.298,
+   "y": 275.156,
+   "size": 10.08
+  },
+  {
+   "t": "の",
+   "x": 157.083,
+   "y": 275.156,
+   "size": 10.08
+  },
+  {
+   "t": "緊",
+   "x": 167.869,
+   "y": 275.156,
+   "size": 10.08
+  },
+  {
+   "t": "結",
+   "x": 178.654,
+   "y": 275.156,
+   "size": 10.08
+  },
+  {
+   "t": "部",
+   "x": 189.138,
+   "y": 275.156,
+   "size": 10.08
+  },
+  {
+   "t": "す",
+   "x": 61.832,
+   "y": 260.391,
+   "size": 10.08
+  },
+  {
+   "t": "べ",
+   "x": 61.832,
+   "y": 249.605,
+   "size": 10.08
+  },
+  {
+   "t": "り",
+   "x": 61.832,
+   "y": 238.819,
+   "size": 10.08
+  },
+  {
+   "t": "台",
+   "x": 61.832,
+   "y": 228.034,
+   "size": 10.08
+  },
+  {
+   "t": "底",
+   "x": 82.189,
+   "y": 259.682,
+   "size": 10.08
+  },
+  {
+   "t": "板",
+   "x": 103.458,
+   "y": 259.682,
+   "size": 10.08
+  },
+  {
+   "t": "及",
+   "x": 125.029,
+   "y": 259.682,
+   "size": 10.08
+  },
+  {
+   "t": "び",
+   "x": 146.298,
+   "y": 259.682,
+   "size": 10.08
+  },
+  {
+   "t": "側",
+   "x": 167.869,
+   "y": 259.682,
+   "size": 10.08
+  },
+  {
+   "t": "板",
+   "x": 189.44,
+   "y": 259.682,
+   "size": 10.08
+  },
+  {
+   "t": "す",
+   "x": 82.189,
+   "y": 244.208,
+   "size": 10.08
+  },
+  {
+   "t": "べ",
+   "x": 99.829,
+   "y": 244.208,
+   "size": 10.08
+  },
+  {
+   "t": "り",
+   "x": 117.872,
+   "y": 244.208,
+   "size": 10.08
+  },
+  {
+   "t": "面",
+   "x": 135.512,
+   "y": 244.208,
+   "size": 10.08
+  },
+  {
+   "t": "の",
+   "x": 153.454,
+   "y": 244.208,
+   "size": 10.08
+  },
+  {
+   "t": "勾",
+   "x": 171.498,
+   "y": 244.208,
+   "size": 10.08
+  },
+  {
+   "t": "配",
+   "x": 189.138,
+   "y": 244.208,
+   "size": 10.08
+  },
+  {
+   "t": "手",
+   "x": 82.189,
+   "y": 228.733,
+   "size": 10.08
+  },
+  {
+   "t": "す",
+   "x": 135.814,
+   "y": 228.733,
+   "size": 10.08
+  },
+  {
+   "t": "り",
+   "x": 189.44,
+   "y": 228.733,
+   "size": 10.08
+  },
+  {
+   "t": "す",
+   "x": 62.777,
+   "y": 213.259,
+   "size": 10.08
+  },
+  {
+   "t": "べ",
+   "x": 104.911,
+   "y": 213.259,
+   "size": 10.08
+  },
+  {
+   "t": "り",
+   "x": 147.046,
+   "y": 213.259,
+   "size": 10.08
+  },
+  {
+   "t": "棒",
+   "x": 189.482,
+   "y": 213.259,
+   "size": 10.08
+  },
+  {
+   "t": "避",
+   "x": 62.224,
+   "y": 201.48,
+   "size": 8.64
+  },
+  {
+   "t": "難",
+   "x": 62.224,
+   "y": 192.149,
+   "size": 8.64
+  },
+  {
+   "t": "ロ",
+   "x": 62.224,
+   "y": 182.818,
+   "size": 8.64
+  },
+  {
+   "t": "ー",
+   "x": 62.224,
+   "y": 173.4,
+   "size": 8.64
+  },
+  {
+   "t": "プ",
+   "x": 62.224,
+   "y": 163.637,
+   "size": 8.64
+  },
+  {
+   "t": "ロ",
+   "x": 82.189,
+   "y": 197.745,
+   "size": 10.08
+  },
+  {
+   "t": "ー",
+   "x": 108.8,
+   "y": 197.745,
+   "size": 10.08
+  },
+  {
+   "t": "プ",
+   "x": 135.814,
+   "y": 197.745,
+   "size": 10.08
+  },
+  {
+   "t": "本",
+   "x": 162.426,
+   "y": 197.745,
+   "size": 10.08
+  },
+  {
+   "t": "体",
+   "x": 189.44,
+   "y": 197.745,
+   "size": 10.08
+  },
+  {
+   "t": "結",
+   "x": 82.189,
+   "y": 182.271,
+   "size": 10.08
+  },
+  {
+   "t": "合",
+   "x": 135.814,
+   "y": 182.271,
+   "size": 10.08
+  },
+  {
+   "t": "部",
+   "x": 189.44,
+   "y": 182.271,
+   "size": 10.08
+  },
+  {
+   "t": "つ",
+   "x": 82.189,
+   "y": 166.796,
+   "size": 10.08
+  },
+  {
+   "t": "り",
+   "x": 103.458,
+   "y": 166.796,
+   "size": 10.08
+  },
+  {
+   "t": "下",
+   "x": 125.029,
+   "y": 166.796,
+   "size": 10.08
+  },
+  {
+   "t": "げ",
+   "x": 146.298,
+   "y": 166.796,
+   "size": 10.08
+  },
+  {
+   "t": "金",
+   "x": 167.869,
+   "y": 166.796,
+   "size": 10.08
+  },
+  {
+   "t": "具",
+   "x": 189.44,
+   "y": 166.796,
+   "size": 10.08
+  },
+  {
+   "t": "備",
+   "x": 36.851,
+   "y": 149.412,
+   "size": 9.0
+  },
+  {
+   "t": "考",
+   "x": 45.491,
+   "y": 149.412,
+   "size": 9.0
+  },
+  {
+   "t": "１",
+   "x": 63.462,
+   "y": 149.412,
+   "size": 9.0
+  },
+  {
+   "t": "こ",
+   "x": 81.434,
+   "y": 149.412,
+   "size": 9.0
+  },
+  {
+   "t": "の",
+   "x": 90.074,
+   "y": 149.412,
+   "size": 9.0
+  },
+  {
+   "t": "用",
+   "x": 99.146,
+   "y": 149.412,
+   "size": 9.0
+  },
+  {
+   "t": "紙",
+   "x": 108.131,
+   "y": 149.412,
+   "size": 9.0
+  },
+  {
+   "t": "の",
+   "x": 117.117,
+   "y": 149.412,
+   "size": 9.0
+  },
+  {
+   "t": "大",
+   "x": 126.102,
+   "y": 149.412,
+   "size": 9.0
+  },
+  {
+   "t": "き",
+   "x": 134.742,
+   "y": 149.412,
+   "size": 9.0
+  },
+  {
+   "t": "さ",
+   "x": 143.814,
+   "y": 149.412,
+   "size": 9.0
+  },
+  {
+   "t": "は",
+   "x": 152.714,
+   "y": 149.412,
+   "size": 9.0
+  },
+  {
+   "t": "、",
+   "x": 161.786,
+   "y": 149.412,
+   "size": 9.0
+  },
+  {
+   "t": "日",
+   "x": 170.771,
+   "y": 149.412,
+   "size": 9.0
+  },
+  {
+   "t": "本",
+   "x": 179.411,
+   "y": 149.412,
+   "size": 9.0
+  },
+  {
+   "t": "産",
+   "x": 188.397,
+   "y": 149.412,
+   "size": 9.0
+  },
+  {
+   "t": "業",
+   "x": 197.382,
+   "y": 149.412,
+   "size": 9.0
+  },
+  {
+   "t": "規",
+   "x": 206.454,
+   "y": 149.412,
+   "size": 9.0
+  },
+  {
+   "t": "格",
+   "x": 215.354,
+   "y": 149.412,
+   "size": 9.0
+  },
+  {
+   "t": "Ａ",
+   "x": 223.994,
+   "y": 149.412,
+   "size": 9.0
+  },
+  {
+   "t": "４",
+   "x": 233.066,
+   "y": 149.412,
+   "size": 9.0
+  },
+  {
+   "t": "と",
+   "x": 242.051,
+   "y": 149.412,
+   "size": 9.0
+  },
+  {
+   "t": "す",
+   "x": 251.037,
+   "y": 149.412,
+   "size": 9.0
+  },
+  {
+   "t": "る",
+   "x": 260.022,
+   "y": 149.412,
+   "size": 9.0
+  },
+  {
+   "t": "こ",
+   "x": 268.662,
+   "y": 149.412,
+   "size": 9.0
+  },
+  {
+   "t": "と",
+   "x": 277.734,
+   "y": 149.412,
+   "size": 9.0
+  },
+  {
+   "t": "。",
+   "x": 286.634,
+   "y": 149.412,
+   "size": 9.0
+  },
+  {
+   "t": "２",
+   "x": 63.462,
+   "y": 136.791,
+   "size": 9.0
+  },
+  {
+   "t": "種",
+   "x": 81.434,
+   "y": 136.791,
+   "size": 9.0
+  },
+  {
+   "t": "別",
+   "x": 90.074,
+   "y": 136.791,
+   "size": 9.0
+  },
+  {
+   "t": "・",
+   "x": 99.146,
+   "y": 136.791,
+   "size": 9.0
+  },
+  {
+   "t": "容",
+   "x": 108.131,
+   "y": 136.791,
+   "size": 9.0
+  },
+  {
+   "t": "量",
+   "x": 117.117,
+   "y": 136.791,
+   "size": 9.0
+  },
+  {
+   "t": "等",
+   "x": 126.102,
+   "y": 136.791,
+   "size": 9.0
+  },
+  {
+   "t": "の",
+   "x": 134.742,
+   "y": 136.791,
+   "size": 9.0
+  },
+  {
+   "t": "内",
+   "x": 143.814,
+   "y": 136.791,
+   "size": 9.0
+  },
+  {
+   "t": "容",
+   "x": 152.714,
+   "y": 136.791,
+   "size": 9.0
+  },
+  {
+   "t": "欄",
+   "x": 161.786,
+   "y": 136.791,
+   "size": 9.0
+  },
+  {
+   "t": "は",
+   "x": 170.771,
+   "y": 136.791,
+   "size": 9.0
+  },
+  {
+   "t": "、",
+   "x": 179.411,
+   "y": 136.791,
+   "size": 9.0
+  },
+  {
+   "t": "該",
+   "x": 188.397,
+   "y": 136.791,
+   "size": 9.0
+  },
+  {
+   "t": "当",
+   "x": 197.382,
+   "y": 136.791,
+   "size": 9.0
+  },
+  {
+   "t": "す",
+   "x": 206.454,
+   "y": 136.791,
+   "size": 9.0
+  },
+  {
+   "t": "る",
+   "x": 215.354,
+   "y": 136.791,
+   "size": 9.0
+  },
+  {
+   "t": "も",
+   "x": 223.994,
+   "y": 136.791,
+   "size": 9.0
+  },
+  {
+   "t": "の",
+   "x": 233.066,
+   "y": 136.791,
+   "size": 9.0
+  },
+  {
+   "t": "に",
+   "x": 242.051,
+   "y": 136.791,
+   "size": 9.0
+  },
+  {
+   "t": "つ",
+   "x": 251.037,
+   "y": 136.791,
+   "size": 9.0
+  },
+  {
+   "t": "い",
+   "x": 260.022,
+   "y": 136.791,
+   "size": 9.0
+  },
+  {
+   "t": "て",
+   "x": 268.662,
+   "y": 136.791,
+   "size": 9.0
+  },
+  {
+   "t": "記",
+   "x": 277.734,
+   "y": 136.791,
+   "size": 9.0
+  },
+  {
+   "t": "入",
+   "x": 286.634,
+   "y": 136.791,
+   "size": 9.0
+  },
+  {
+   "t": "す",
+   "x": 295.706,
+   "y": 136.791,
+   "size": 9.0
+  },
+  {
+   "t": "る",
+   "x": 304.691,
+   "y": 136.791,
+   "size": 9.0
+  },
+  {
+   "t": "こ",
+   "x": 313.331,
+   "y": 136.791,
+   "size": 9.0
+  },
+  {
+   "t": "と",
+   "x": 322.317,
+   "y": 136.791,
+   "size": 9.0
+  },
+  {
+   "t": "。",
+   "x": 331.302,
+   "y": 136.791,
+   "size": 9.0
+  },
+  {
+   "t": "３",
+   "x": 63.462,
+   "y": 124.205,
+   "size": 9.0
+  },
+  {
+   "t": "判",
+   "x": 81.434,
+   "y": 124.205,
+   "size": 9.0
+  },
+  {
+   "t": "定",
+   "x": 90.074,
+   "y": 124.205,
+   "size": 9.0
+  },
+  {
+   "t": "欄",
+   "x": 99.146,
+   "y": 124.205,
+   "size": 9.0
+  },
+  {
+   "t": "は",
+   "x": 108.131,
+   "y": 124.205,
+   "size": 9.0
+  },
+  {
+   "t": "、",
+   "x": 117.117,
+   "y": 124.205,
+   "size": 9.0
+  },
+  {
+   "t": "正",
+   "x": 126.102,
+   "y": 124.205,
+   "size": 9.0
+  },
+  {
+   "t": "常",
+   "x": 134.742,
+   "y": 124.205,
+   "size": 9.0
+  },
+  {
+   "t": "の",
+   "x": 143.814,
+   "y": 124.205,
+   "size": 9.0
+  },
+  {
+   "t": "場",
+   "x": 152.714,
+   "y": 124.205,
+   "size": 9.0
+  },
+  {
+   "t": "合",
+   "x": 161.786,
+   "y": 124.205,
+   "size": 9.0
+  },
+  {
+   "t": "は",
+   "x": 170.771,
+   "y": 124.205,
+   "size": 9.0
+  },
+  {
+   "t": "○",
+   "x": 179.411,
+   "y": 124.205,
+   "size": 9.0
+  },
+  {
+   "t": "印",
+   "x": 188.397,
+   "y": 124.205,
+   "size": 9.0
+  },
+  {
+   "t": "、",
+   "x": 197.382,
+   "y": 124.205,
+   "size": 9.0
+  },
+  {
+   "t": "不",
+   "x": 206.454,
+   "y": 124.205,
+   "size": 9.0
+  },
+  {
+   "t": "良",
+   "x": 215.354,
+   "y": 124.205,
+   "size": 9.0
+  },
+  {
+   "t": "の",
+   "x": 223.994,
+   "y": 124.205,
+   "size": 9.0
+  },
+  {
+   "t": "場",
+   "x": 233.066,
+   "y": 124.205,
+   "size": 9.0
+  },
+  {
+   "t": "合",
+   "x": 242.051,
+   "y": 124.205,
+   "size": 9.0
+  },
+  {
+   "t": "は",
+   "x": 251.037,
+   "y": 124.205,
+   "size": 9.0
+  },
+  {
+   "t": "×",
+   "x": 260.022,
+   "y": 124.205,
+   "size": 9.0
+  },
+  {
+   "t": "印",
+   "x": 268.662,
+   "y": 124.205,
+   "size": 9.0
+  },
+  {
+   "t": "を",
+   "x": 277.734,
+   "y": 124.205,
+   "size": 9.0
+  },
+  {
+   "t": "記",
+   "x": 286.634,
+   "y": 124.205,
+   "size": 9.0
+  },
+  {
+   "t": "入",
+   "x": 295.706,
+   "y": 124.205,
+   "size": 9.0
+  },
+  {
+   "t": "し",
+   "x": 304.691,
+   "y": 124.205,
+   "size": 9.0
+  },
+  {
+   "t": "、",
+   "x": 313.331,
+   "y": 124.205,
+   "size": 9.0
+  },
+  {
+   "t": "不",
+   "x": 322.317,
+   "y": 124.205,
+   "size": 9.0
+  },
+  {
+   "t": "良",
+   "x": 331.302,
+   "y": 124.205,
+   "size": 9.0
+  },
+  {
+   "t": "内",
+   "x": 340.374,
+   "y": 124.205,
+   "size": 9.0
+  },
+  {
+   "t": "容",
+   "x": 349.274,
+   "y": 124.205,
+   "size": 9.0
+  },
+  {
+   "t": "欄",
+   "x": 357.914,
+   "y": 124.205,
+   "size": 9.0
+  },
+  {
+   "t": "に",
+   "x": 366.986,
+   "y": 124.205,
+   "size": 9.0
+  },
+  {
+   "t": "そ",
+   "x": 375.971,
+   "y": 124.205,
+   "size": 9.0
+  },
+  {
+   "t": "の",
+   "x": 384.957,
+   "y": 124.205,
+   "size": 9.0
+  },
+  {
+   "t": "内",
+   "x": 393.942,
+   "y": 124.205,
+   "size": 9.0
+  },
+  {
+   "t": "容",
+   "x": 402.582,
+   "y": 124.205,
+   "size": 9.0
+  },
+  {
+   "t": "を",
+   "x": 411.654,
+   "y": 124.205,
+   "size": 9.0
+  },
+  {
+   "t": "記",
+   "x": 420.554,
+   "y": 124.205,
+   "size": 9.0
+  },
+  {
+   "t": "入",
+   "x": 429.626,
+   "y": 124.205,
+   "size": 9.0
+  },
+  {
+   "t": "す",
+   "x": 438.611,
+   "y": 124.205,
+   "size": 9.0
+  },
+  {
+   "t": "る",
+   "x": 447.251,
+   "y": 124.205,
+   "size": 9.0
+  },
+  {
+   "t": "こ",
+   "x": 456.237,
+   "y": 124.205,
+   "size": 9.0
+  },
+  {
+   "t": "と",
+   "x": 465.222,
+   "y": 124.205,
+   "size": 9.0
+  },
+  {
+   "t": "。",
+   "x": 474.294,
+   "y": 124.205,
+   "size": 9.0
+  },
+  {
+   "t": "４",
+   "x": 63.462,
+   "y": 111.583,
+   "size": 9.0
+  },
+  {
+   "t": "選",
+   "x": 81.434,
+   "y": 111.583,
+   "size": 9.0
+  },
+  {
+   "t": "択",
+   "x": 90.074,
+   "y": 111.583,
+   "size": 9.0
+  },
+  {
+   "t": "肢",
+   "x": 99.146,
+   "y": 111.583,
+   "size": 9.0
+  },
+  {
+   "t": "の",
+   "x": 108.131,
+   "y": 111.583,
+   "size": 9.0
+  },
+  {
+   "t": "あ",
+   "x": 117.117,
+   "y": 111.583,
+   "size": 9.0
+  },
+  {
+   "t": "る",
+   "x": 126.102,
+   "y": 111.583,
+   "size": 9.0
+  },
+  {
+   "t": "欄",
+   "x": 134.742,
+   "y": 111.583,
+   "size": 9.0
+  },
+  {
+   "t": "は",
+   "x": 143.814,
+   "y": 111.583,
+   "size": 9.0
+  },
+  {
+   "t": "、",
+   "x": 152.714,
+   "y": 111.583,
+   "size": 9.0
+  },
+  {
+   "t": "該",
+   "x": 161.786,
+   "y": 111.583,
+   "size": 9.0
+  },
+  {
+   "t": "当",
+   "x": 170.771,
+   "y": 111.583,
+   "size": 9.0
+  },
+  {
+   "t": "事",
+   "x": 179.411,
+   "y": 111.583,
+   "size": 9.0
+  },
+  {
+   "t": "項",
+   "x": 188.397,
+   "y": 111.583,
+   "size": 9.0
+  },
+  {
+   "t": "に",
+   "x": 197.382,
+   "y": 111.583,
+   "size": 9.0
+  },
+  {
+   "t": "○",
+   "x": 206.454,
+   "y": 111.583,
+   "size": 9.0
+  },
+  {
+   "t": "印",
+   "x": 215.354,
+   "y": 111.583,
+   "size": 9.0
+  },
+  {
+   "t": "を",
+   "x": 223.994,
+   "y": 111.583,
+   "size": 9.0
+  },
+  {
+   "t": "付",
+   "x": 233.066,
+   "y": 111.583,
+   "size": 9.0
+  },
+  {
+   "t": "す",
+   "x": 242.051,
+   "y": 111.583,
+   "size": 9.0
+  },
+  {
+   "t": "こ",
+   "x": 251.037,
+   "y": 111.583,
+   "size": 9.0
+  },
+  {
+   "t": "と",
+   "x": 260.022,
+   "y": 111.583,
+   "size": 9.0
+  },
+  {
+   "t": "。",
+   "x": 268.662,
+   "y": 111.583,
+   "size": 9.0
+  },
+  {
+   "t": "５",
+   "x": 63.462,
+   "y": 98.998,
+   "size": 9.0
+  },
+  {
+   "t": "措",
+   "x": 81.434,
+   "y": 98.998,
+   "size": 9.0
+  },
+  {
+   "t": "置",
+   "x": 90.074,
+   "y": 98.998,
+   "size": 9.0
+  },
+  {
+   "t": "内",
+   "x": 99.146,
+   "y": 98.998,
+   "size": 9.0
+  },
+  {
+   "t": "容",
+   "x": 108.131,
+   "y": 98.998,
+   "size": 9.0
+  },
+  {
+   "t": "欄",
+   "x": 117.117,
+   "y": 98.998,
+   "size": 9.0
+  },
+  {
+   "t": "に",
+   "x": 126.102,
+   "y": 98.998,
+   "size": 9.0
+  },
+  {
+   "t": "は",
+   "x": 134.742,
+   "y": 98.998,
+   "size": 9.0
+  },
+  {
+   "t": "、",
+   "x": 143.814,
+   "y": 98.998,
+   "size": 9.0
+  },
+  {
+   "t": "点",
+   "x": 152.714,
+   "y": 98.998,
+   "size": 9.0
+  },
+  {
+   "t": "検",
+   "x": 161.786,
+   "y": 98.998,
+   "size": 9.0
+  },
+  {
+   "t": "の",
+   "x": 170.771,
+   "y": 98.998,
+   "size": 9.0
+  },
+  {
+   "t": "際",
+   "x": 179.411,
+   "y": 98.998,
+   "size": 9.0
+  },
+  {
+   "t": "措",
+   "x": 188.397,
+   "y": 98.998,
+   "size": 9.0
+  },
+  {
+   "t": "置",
+   "x": 197.382,
+   "y": 98.998,
+   "size": 9.0
+  },
+  {
+   "t": "し",
+   "x": 206.454,
+   "y": 98.998,
+   "size": 9.0
+  },
+  {
+   "t": "た",
+   "x": 215.354,
+   "y": 98.998,
+   "size": 9.0
+  },
+  {
+   "t": "内",
+   "x": 223.994,
+   "y": 98.998,
+   "size": 9.0
+  },
+  {
+   "t": "容",
+   "x": 233.066,
+   "y": 98.998,
+   "size": 9.0
+  },
+  {
+   "t": "を",
+   "x": 242.051,
+   "y": 98.998,
+   "size": 9.0
+  },
+  {
+   "t": "記",
+   "x": 251.037,
+   "y": 98.998,
+   "size": 9.0
+  },
+  {
+   "t": "入",
+   "x": 260.022,
+   "y": 98.998,
+   "size": 9.0
+  },
+  {
+   "t": "す",
+   "x": 268.662,
+   "y": 98.998,
+   "size": 9.0
+  },
+  {
+   "t": "る",
+   "x": 277.734,
+   "y": 98.998,
+   "size": 9.0
+  },
+  {
+   "t": "こ",
+   "x": 286.634,
+   "y": 98.998,
+   "size": 9.0
+  },
+  {
+   "t": "と",
+   "x": 295.706,
+   "y": 98.998,
+   "size": 9.0
+  },
+  {
+   "t": "。",
+   "x": 304.691,
+   "y": 98.998,
+   "size": 9.0
+  },
+  {
+   "t": "年",
+   "x": 291.3,
+   "y": 705.013,
+   "size": 10.08
+  },
+  {
+   "t": "月",
+   "x": 328.092,
+   "y": 705.013,
+   "size": 10.08
+  },
+  {
+   "t": "日",
+   "x": 364.783,
+   "y": 705.013,
+   "size": 10.08
+  },
+  {
+   "t": "年",
+   "x": 432.118,
+   "y": 705.013,
+   "size": 10.08
+  },
+  {
+   "t": "月",
+   "x": 468.809,
+   "y": 705.013,
+   "size": 10.08
+  },
+  {
+   "t": "日",
+   "x": 505.903,
+   "y": 705.013,
+   "size": 10.08
+  },
+  {
+   "t": "氏",
+   "x": 93.726,
+   "y": 690.248,
+   "size": 10.08
+  },
+  {
+   "t": "名",
+   "x": 103.806,
+   "y": 690.248,
+   "size": 10.08
+  },
+  {
+   "t": "社",
+   "x": 251.777,
+   "y": 690.248,
+   "size": 10.08
+  },
+  {
+   "t": "名",
+   "x": 261.857,
+   "y": 690.248,
+   "size": 10.08
+  },
+  {
+   "t": "Ｔ",
+   "x": 409.428,
+   "y": 690.248,
+   "size": 10.08
+  },
+  {
+   "t": "Ｅ",
+   "x": 419.508,
+   "y": 690.248,
+   "size": 10.08
+  },
+  {
+   "t": "Ｌ",
+   "x": 429.588,
+   "y": 690.248,
+   "size": 10.08
+  },
+  {
+   "t": "住",
+   "x": 251.777,
+   "y": 667.568,
+   "size": 10.08
+  },
+  {
+   "t": "所",
+   "x": 261.857,
+   "y": 667.568,
+   "size": 10.08
+  }
+ ],
+ "fixed_text_vocabulary": [
+  "別記様式第15（その１）",
+  "避難器具点検票",
+  "防火",
+  "名称",
+  "管理者",
+  "所在立会者",
+  "点検種別機器・総合点検年月日年月日年月日",
+  "氏名社名ＴＥＬ",
+  "点検者",
+  "点検者",
+  "住所",
+  "所属会社",
+  "設置階",
+  "設置場所",
+  "点検結果",
+  "点検項目措置内容",
+  "種別・容量等の内容判定不良内容",
+  "機器点検",
+  "設置場所",
+  "周",
+  "操作面積等",
+  "囲",
+  "の開口部",
+  "状",
+  "降下空間",
+  "況",
+  "避難空地",
+  "標識",
+  "縦棒",
+  "避",
+  "横さん",
+  "難",
+  "突子",
+  "は結合部等",
+  "外形",
+  "し",
+  "可動部",
+  "器",
+  "機能",
+  "ご",
+  "つり下げ金具",
+  "外形",
+  "調速機",
+  "具",
+  "機能",
+  "緩",
+  "調速機の連結部",
+  "降",
+  "ロープ",
+  "機",
+  "着用具",
+  "本",
+  "ロープと着用具の緊結部",
+  "す底板及び側板",
+  "べ",
+  "すべり面の勾配",
+  "体",
+  "り",
+  "手すり",
+  "台",
+  "すべり棒",
+  "避",
+  "ロープ本体",
+  "難",
+  "ロ",
+  "結合部",
+  "ー",
+  "つり下げ金具",
+  "プ",
+  "備考１この用紙の大きさは、日本産業規格Ａ４とすること。",
+  "２種別・容量等の内容欄は、該当するものについて記入すること。",
+  "３判定欄は、正常の場合は○印、不良の場合は×印を記入し、不良内容欄にその内容を記入すること。",
+  "４選択肢のある欄は、該当事項に○印を付すこと。",
+  "５措置内容欄には、点検の際措置した内容を記入すること。"
+ ]
+}

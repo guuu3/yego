@@ -1,0 +1,10935 @@
+{
+ "form_id": "HINAN-KIROKU",
+ "title": "避難器具設備記録表（避難はしご）",
+ "legal_basis": "法定様式ではない（避難器具点検票の別紙。業界・社内の様式）",
+ "family": "台帳系（設備様式の別紙）",
+ "equipment": "避難器具",
+ "links": [],
+ "lineage": "Microsoft Print To PDF 系（横向き 841.92×595.32、枠左端 x=27.36）。原本1件の2シートで罫線が一致（記入の短線を除く）。配置A/B の別は判断材料が無く、換算していない",
+ "geometry_status": "取得済み（2026-12-18、Claude Code。実際の点検ファイル1件・2シートの実測）。別物件での照合は未実施。1シート20行",
+ "$comment": "避難器具設備記録表（避難はしご）の帳票定義。台帳系（器具ごとに1行、シート数だけ増える）。v0.2：原本1件の実測で座標を確定",
+ "repeat": {
+  "rows_per_sheet": 20,
+  "rows_defined": 20,
+  "note": "実測: 1シート20行（行高 約19.6pt）。原本は2シート（20行＋1行）"
+ },
+ "sheet_counter": {
+  "coord_status": "未確定",
+  "x_right": null,
+  "y": null,
+  "size": null,
+  "format": "{i}",
+  "note": "原本は右上の「Ｎｏ.」の下線の上に枚番号（1, 2 …）を記入（数字は x≈740 y≈532、10.1pt）。下線だけで欄の上端が罫線で決まらないため未確定"
+ },
+ "fields": [
+  {
+   "id": "site_name",
+   "label": "物件名",
+   "input_type": "文字",
+   "layer": "L2",
+   "source": "物件台帳",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    76.32,
+    497.04,
+    781.02,
+    523.5
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "judge_year1",
+   "label": "判定 1組目 年",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力（点検の年）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    640.8,
+    472.56,
+    670.86,
+    484.08
+   ],
+   "font_size": 9.0,
+   "coord_status": "確定"
+  },
+  {
+   "id": "judge_year2",
+   "label": "判定 2組目 年",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力（点検の年）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    670.86,
+    472.56,
+    700.92,
+    484.08
+   ],
+   "font_size": 9.0,
+   "coord_status": "確定"
+  },
+  {
+   "id": "judge_year3",
+   "label": "判定 3組目 年",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力（点検の年）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    700.92,
+    472.56,
+    731.16,
+    484.08
+   ],
+   "font_size": 9.0,
+   "coord_status": "確定"
+  },
+  {
+   "id": "judge_month1",
+   "label": "判定 1列目 月",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力（点検の月）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    640.8,
+    458.52,
+    655.74,
+    472.56
+   ],
+   "font_size": 9.0,
+   "coord_status": "確定"
+  },
+  {
+   "id": "judge_month2",
+   "label": "判定 2列目 月",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力（点検の月）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    655.74,
+    458.52,
+    670.86,
+    472.56
+   ],
+   "font_size": 9.0,
+   "coord_status": "確定"
+  },
+  {
+   "id": "judge_month3",
+   "label": "判定 3列目 月",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力（点検の月）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    670.86,
+    458.52,
+    685.98,
+    472.56
+   ],
+   "font_size": 9.0,
+   "coord_status": "確定"
+  },
+  {
+   "id": "judge_month4",
+   "label": "判定 4列目 月",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力（点検の月）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    685.98,
+    458.52,
+    700.92,
+    472.56
+   ],
+   "font_size": 9.0,
+   "coord_status": "確定"
+  },
+  {
+   "id": "judge_month5",
+   "label": "判定 5列目 月",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力（点検の月）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    700.92,
+    458.52,
+    715.86,
+    472.56
+   ],
+   "font_size": 9.0,
+   "coord_status": "確定"
+  },
+  {
+   "id": "judge_month6",
+   "label": "判定 6列目 月",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力（点検の月）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    715.86,
+    458.52,
+    731.16,
+    472.56
+   ],
+   "font_size": 9.0,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r1_floor",
+   "label": "1行目 階",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    27.36,
+    439.44,
+    50.4,
+    458.52
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r1_room",
+   "label": "1行目 部屋番号",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    50.4,
+    439.44,
+    76.32,
+    458.52
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r1_place",
+   "label": "1行目 設置場所",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    76.32,
+    439.44,
+    126.54,
+    458.52
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r1_kind",
+   "label": "1行目 種別",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    126.54,
+    439.44,
+    175.86,
+    458.52
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r1_body",
+   "label": "1行目 器具本体",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    175.86,
+    439.44,
+    225.9,
+    458.52
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r1_support",
+   "label": "1行目 支持部材",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    225.9,
+    439.44,
+    267.48,
+    458.52
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r1_hook",
+   "label": "1行目 吊り下げ金具",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    267.48,
+    439.44,
+    308.52,
+    458.52
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r1_maker",
+   "label": "1行目 メーカー",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    308.52,
+    439.44,
+    357.48,
+    458.52
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r1_model",
+   "label": "1行目 型式番号",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    357.48,
+    439.44,
+    406.98,
+    458.52
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r1_made",
+   "label": "1行目 製造年",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    406.98,
+    439.44,
+    430.02,
+    458.52
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r1_length",
+   "label": "1行目 長さ（m）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    430.02,
+    439.44,
+    463.5,
+    458.52
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r1_area",
+   "label": "1行目 操作面積（㎡以上）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    463.5,
+    439.44,
+    487.08,
+    458.52
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r1_opening",
+   "label": "1行目 開口部（cm×cm）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    487.08,
+    439.44,
+    527.94,
+    458.52
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r1_space",
+   "label": "1行目 避難空地",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    527.94,
+    439.44,
+    568.44,
+    458.52
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r1_box",
+   "label": "1行目 格納箱",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    568.44,
+    439.44,
+    609.3,
+    458.52
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r1_sign",
+   "label": "1行目 標識",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    609.3,
+    439.44,
+    625.68,
+    458.52
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r1_signboard",
+   "label": "1行目 説明標識板",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    625.68,
+    439.44,
+    640.8,
+    458.52
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r1_j1",
+   "label": "1行目 判定 1列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    640.8,
+    439.44,
+    655.74,
+    458.52
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r1_j2",
+   "label": "1行目 判定 2列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    655.74,
+    439.44,
+    670.86,
+    458.52
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r1_j3",
+   "label": "1行目 判定 3列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    670.86,
+    439.44,
+    685.98,
+    458.52
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r1_j4",
+   "label": "1行目 判定 4列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    685.98,
+    439.44,
+    700.92,
+    458.52
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r1_j5",
+   "label": "1行目 判定 5列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    700.92,
+    439.44,
+    715.86,
+    458.52
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r1_j6",
+   "label": "1行目 判定 6列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    715.86,
+    439.44,
+    731.16,
+    458.52
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r1_note",
+   "label": "1行目 備考",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    731.16,
+    439.44,
+    781.02,
+    458.52
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r2_floor",
+   "label": "2行目 階",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    27.36,
+    419.46,
+    50.4,
+    439.44
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r2_room",
+   "label": "2行目 部屋番号",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    50.4,
+    419.46,
+    76.32,
+    439.44
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r2_place",
+   "label": "2行目 設置場所",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    76.32,
+    419.46,
+    126.54,
+    439.44
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r2_kind",
+   "label": "2行目 種別",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    126.54,
+    419.46,
+    175.86,
+    439.44
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r2_body",
+   "label": "2行目 器具本体",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    175.86,
+    419.46,
+    225.9,
+    439.44
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r2_support",
+   "label": "2行目 支持部材",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    225.9,
+    419.46,
+    267.48,
+    439.44
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r2_hook",
+   "label": "2行目 吊り下げ金具",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    267.48,
+    419.46,
+    308.52,
+    439.44
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r2_maker",
+   "label": "2行目 メーカー",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    308.52,
+    419.46,
+    357.48,
+    439.44
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r2_model",
+   "label": "2行目 型式番号",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    357.48,
+    419.46,
+    406.98,
+    439.44
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r2_made",
+   "label": "2行目 製造年",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    406.98,
+    419.46,
+    430.02,
+    439.44
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r2_length",
+   "label": "2行目 長さ（m）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    430.02,
+    419.46,
+    463.5,
+    439.44
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r2_area",
+   "label": "2行目 操作面積（㎡以上）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    463.5,
+    419.46,
+    487.08,
+    439.44
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r2_opening",
+   "label": "2行目 開口部（cm×cm）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    487.08,
+    419.46,
+    527.94,
+    439.44
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r2_space",
+   "label": "2行目 避難空地",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    527.94,
+    419.46,
+    568.44,
+    439.44
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r2_box",
+   "label": "2行目 格納箱",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    568.44,
+    419.46,
+    609.3,
+    439.44
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r2_sign",
+   "label": "2行目 標識",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    609.3,
+    419.46,
+    625.68,
+    439.44
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r2_signboard",
+   "label": "2行目 説明標識板",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    625.68,
+    419.46,
+    640.8,
+    439.44
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r2_j1",
+   "label": "2行目 判定 1列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    640.8,
+    419.46,
+    655.74,
+    439.44
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r2_j2",
+   "label": "2行目 判定 2列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    655.74,
+    419.46,
+    670.86,
+    439.44
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r2_j3",
+   "label": "2行目 判定 3列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    670.86,
+    419.46,
+    685.98,
+    439.44
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r2_j4",
+   "label": "2行目 判定 4列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    685.98,
+    419.46,
+    700.92,
+    439.44
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r2_j5",
+   "label": "2行目 判定 5列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    700.92,
+    419.46,
+    715.86,
+    439.44
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r2_j6",
+   "label": "2行目 判定 6列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    715.86,
+    419.46,
+    731.16,
+    439.44
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r2_note",
+   "label": "2行目 備考",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    731.16,
+    419.46,
+    781.02,
+    439.44
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r3_floor",
+   "label": "3行目 階",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    27.36,
+    399.66,
+    50.4,
+    419.46
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r3_room",
+   "label": "3行目 部屋番号",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    50.4,
+    399.66,
+    76.32,
+    419.46
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r3_place",
+   "label": "3行目 設置場所",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    76.32,
+    399.66,
+    126.54,
+    419.46
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r3_kind",
+   "label": "3行目 種別",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    126.54,
+    399.66,
+    175.86,
+    419.46
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r3_body",
+   "label": "3行目 器具本体",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    175.86,
+    399.66,
+    225.9,
+    419.46
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r3_support",
+   "label": "3行目 支持部材",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    225.9,
+    399.66,
+    267.48,
+    419.46
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r3_hook",
+   "label": "3行目 吊り下げ金具",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    267.48,
+    399.66,
+    308.52,
+    419.46
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r3_maker",
+   "label": "3行目 メーカー",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    308.52,
+    399.66,
+    357.48,
+    419.46
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r3_model",
+   "label": "3行目 型式番号",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    357.48,
+    399.66,
+    406.98,
+    419.46
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r3_made",
+   "label": "3行目 製造年",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    406.98,
+    399.66,
+    430.02,
+    419.46
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r3_length",
+   "label": "3行目 長さ（m）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    430.02,
+    399.66,
+    463.5,
+    419.46
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r3_area",
+   "label": "3行目 操作面積（㎡以上）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    463.5,
+    399.66,
+    487.08,
+    419.46
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r3_opening",
+   "label": "3行目 開口部（cm×cm）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    487.08,
+    399.66,
+    527.94,
+    419.46
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r3_space",
+   "label": "3行目 避難空地",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    527.94,
+    399.66,
+    568.44,
+    419.46
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r3_box",
+   "label": "3行目 格納箱",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    568.44,
+    399.66,
+    609.3,
+    419.46
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r3_sign",
+   "label": "3行目 標識",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    609.3,
+    399.66,
+    625.68,
+    419.46
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r3_signboard",
+   "label": "3行目 説明標識板",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    625.68,
+    399.66,
+    640.8,
+    419.46
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r3_j1",
+   "label": "3行目 判定 1列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    640.8,
+    399.66,
+    655.74,
+    419.46
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r3_j2",
+   "label": "3行目 判定 2列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    655.74,
+    399.66,
+    670.86,
+    419.46
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r3_j3",
+   "label": "3行目 判定 3列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    670.86,
+    399.66,
+    685.98,
+    419.46
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r3_j4",
+   "label": "3行目 判定 4列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    685.98,
+    399.66,
+    700.92,
+    419.46
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r3_j5",
+   "label": "3行目 判定 5列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    700.92,
+    399.66,
+    715.86,
+    419.46
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r3_j6",
+   "label": "3行目 判定 6列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    715.86,
+    399.66,
+    731.16,
+    419.46
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r3_note",
+   "label": "3行目 備考",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    731.16,
+    399.66,
+    781.02,
+    419.46
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r4_floor",
+   "label": "4行目 階",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    27.36,
+    379.5,
+    50.4,
+    399.66
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r4_room",
+   "label": "4行目 部屋番号",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    50.4,
+    379.5,
+    76.32,
+    399.66
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r4_place",
+   "label": "4行目 設置場所",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    76.32,
+    379.5,
+    126.54,
+    399.66
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r4_kind",
+   "label": "4行目 種別",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    126.54,
+    379.5,
+    175.86,
+    399.66
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r4_body",
+   "label": "4行目 器具本体",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    175.86,
+    379.5,
+    225.9,
+    399.66
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r4_support",
+   "label": "4行目 支持部材",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    225.9,
+    379.5,
+    267.48,
+    399.66
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r4_hook",
+   "label": "4行目 吊り下げ金具",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    267.48,
+    379.5,
+    308.52,
+    399.66
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r4_maker",
+   "label": "4行目 メーカー",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    308.52,
+    379.5,
+    357.48,
+    399.66
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r4_model",
+   "label": "4行目 型式番号",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    357.48,
+    379.5,
+    406.98,
+    399.66
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r4_made",
+   "label": "4行目 製造年",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    406.98,
+    379.5,
+    430.02,
+    399.66
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r4_length",
+   "label": "4行目 長さ（m）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    430.02,
+    379.5,
+    463.5,
+    399.66
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r4_area",
+   "label": "4行目 操作面積（㎡以上）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    463.5,
+    379.5,
+    487.08,
+    399.66
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r4_opening",
+   "label": "4行目 開口部（cm×cm）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    487.08,
+    379.5,
+    527.94,
+    399.66
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r4_space",
+   "label": "4行目 避難空地",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    527.94,
+    379.5,
+    568.44,
+    399.66
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r4_box",
+   "label": "4行目 格納箱",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    568.44,
+    379.5,
+    609.3,
+    399.66
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r4_sign",
+   "label": "4行目 標識",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    609.3,
+    379.5,
+    625.68,
+    399.66
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r4_signboard",
+   "label": "4行目 説明標識板",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    625.68,
+    379.5,
+    640.8,
+    399.66
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r4_j1",
+   "label": "4行目 判定 1列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    640.8,
+    379.5,
+    655.74,
+    399.66
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r4_j2",
+   "label": "4行目 判定 2列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    655.74,
+    379.5,
+    670.86,
+    399.66
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r4_j3",
+   "label": "4行目 判定 3列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    670.86,
+    379.5,
+    685.98,
+    399.66
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r4_j4",
+   "label": "4行目 判定 4列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    685.98,
+    379.5,
+    700.92,
+    399.66
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r4_j5",
+   "label": "4行目 判定 5列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    700.92,
+    379.5,
+    715.86,
+    399.66
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r4_j6",
+   "label": "4行目 判定 6列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    715.86,
+    379.5,
+    731.16,
+    399.66
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r4_note",
+   "label": "4行目 備考",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    731.16,
+    379.5,
+    781.02,
+    399.66
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r5_floor",
+   "label": "5行目 階",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    27.36,
+    359.88,
+    50.4,
+    379.5
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r5_room",
+   "label": "5行目 部屋番号",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    50.4,
+    359.88,
+    76.32,
+    379.5
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r5_place",
+   "label": "5行目 設置場所",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    76.32,
+    359.88,
+    126.54,
+    379.5
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r5_kind",
+   "label": "5行目 種別",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    126.54,
+    359.88,
+    175.86,
+    379.5
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r5_body",
+   "label": "5行目 器具本体",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    175.86,
+    359.88,
+    225.9,
+    379.5
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r5_support",
+   "label": "5行目 支持部材",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    225.9,
+    359.88,
+    267.48,
+    379.5
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r5_hook",
+   "label": "5行目 吊り下げ金具",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    267.48,
+    359.88,
+    308.52,
+    379.5
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r5_maker",
+   "label": "5行目 メーカー",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    308.52,
+    359.88,
+    357.48,
+    379.5
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r5_model",
+   "label": "5行目 型式番号",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    357.48,
+    359.88,
+    406.98,
+    379.5
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r5_made",
+   "label": "5行目 製造年",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    406.98,
+    359.88,
+    430.02,
+    379.5
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r5_length",
+   "label": "5行目 長さ（m）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    430.02,
+    359.88,
+    463.5,
+    379.5
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r5_area",
+   "label": "5行目 操作面積（㎡以上）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    463.5,
+    359.88,
+    487.08,
+    379.5
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r5_opening",
+   "label": "5行目 開口部（cm×cm）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    487.08,
+    359.88,
+    527.94,
+    379.5
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r5_space",
+   "label": "5行目 避難空地",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    527.94,
+    359.88,
+    568.44,
+    379.5
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r5_box",
+   "label": "5行目 格納箱",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    568.44,
+    359.88,
+    609.3,
+    379.5
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r5_sign",
+   "label": "5行目 標識",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    609.3,
+    359.88,
+    625.68,
+    379.5
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r5_signboard",
+   "label": "5行目 説明標識板",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    625.68,
+    359.88,
+    640.8,
+    379.5
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r5_j1",
+   "label": "5行目 判定 1列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    640.8,
+    359.88,
+    655.74,
+    379.5
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r5_j2",
+   "label": "5行目 判定 2列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    655.74,
+    359.88,
+    670.86,
+    379.5
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r5_j3",
+   "label": "5行目 判定 3列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    670.86,
+    359.88,
+    685.98,
+    379.5
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r5_j4",
+   "label": "5行目 判定 4列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    685.98,
+    359.88,
+    700.92,
+    379.5
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r5_j5",
+   "label": "5行目 判定 5列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    700.92,
+    359.88,
+    715.86,
+    379.5
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r5_j6",
+   "label": "5行目 判定 6列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    715.86,
+    359.88,
+    731.16,
+    379.5
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r5_note",
+   "label": "5行目 備考",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    731.16,
+    359.88,
+    781.02,
+    379.5
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r6_floor",
+   "label": "6行目 階",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    27.36,
+    340.26,
+    50.4,
+    359.88
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r6_room",
+   "label": "6行目 部屋番号",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    50.4,
+    340.26,
+    76.32,
+    359.88
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r6_place",
+   "label": "6行目 設置場所",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    76.32,
+    340.26,
+    126.54,
+    359.88
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r6_kind",
+   "label": "6行目 種別",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    126.54,
+    340.26,
+    175.86,
+    359.88
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r6_body",
+   "label": "6行目 器具本体",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    175.86,
+    340.26,
+    225.9,
+    359.88
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r6_support",
+   "label": "6行目 支持部材",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    225.9,
+    340.26,
+    267.48,
+    359.88
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r6_hook",
+   "label": "6行目 吊り下げ金具",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    267.48,
+    340.26,
+    308.52,
+    359.88
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r6_maker",
+   "label": "6行目 メーカー",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    308.52,
+    340.26,
+    357.48,
+    359.88
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r6_model",
+   "label": "6行目 型式番号",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    357.48,
+    340.26,
+    406.98,
+    359.88
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r6_made",
+   "label": "6行目 製造年",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    406.98,
+    340.26,
+    430.02,
+    359.88
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r6_length",
+   "label": "6行目 長さ（m）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    430.02,
+    340.26,
+    463.5,
+    359.88
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r6_area",
+   "label": "6行目 操作面積（㎡以上）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    463.5,
+    340.26,
+    487.08,
+    359.88
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r6_opening",
+   "label": "6行目 開口部（cm×cm）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    487.08,
+    340.26,
+    527.94,
+    359.88
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r6_space",
+   "label": "6行目 避難空地",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    527.94,
+    340.26,
+    568.44,
+    359.88
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r6_box",
+   "label": "6行目 格納箱",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    568.44,
+    340.26,
+    609.3,
+    359.88
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r6_sign",
+   "label": "6行目 標識",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    609.3,
+    340.26,
+    625.68,
+    359.88
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r6_signboard",
+   "label": "6行目 説明標識板",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    625.68,
+    340.26,
+    640.8,
+    359.88
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r6_j1",
+   "label": "6行目 判定 1列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    640.8,
+    340.26,
+    655.74,
+    359.88
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r6_j2",
+   "label": "6行目 判定 2列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    655.74,
+    340.26,
+    670.86,
+    359.88
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r6_j3",
+   "label": "6行目 判定 3列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    670.86,
+    340.26,
+    685.98,
+    359.88
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r6_j4",
+   "label": "6行目 判定 4列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    685.98,
+    340.26,
+    700.92,
+    359.88
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r6_j5",
+   "label": "6行目 判定 5列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    700.92,
+    340.26,
+    715.86,
+    359.88
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r6_j6",
+   "label": "6行目 判定 6列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    715.86,
+    340.26,
+    731.16,
+    359.88
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r6_note",
+   "label": "6行目 備考",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    731.16,
+    340.26,
+    781.02,
+    359.88
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r7_floor",
+   "label": "7行目 階",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    27.36,
+    320.64,
+    50.4,
+    340.26
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r7_room",
+   "label": "7行目 部屋番号",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    50.4,
+    320.64,
+    76.32,
+    340.26
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r7_place",
+   "label": "7行目 設置場所",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    76.32,
+    320.64,
+    126.54,
+    340.26
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r7_kind",
+   "label": "7行目 種別",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    126.54,
+    320.64,
+    175.86,
+    340.26
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r7_body",
+   "label": "7行目 器具本体",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    175.86,
+    320.64,
+    225.9,
+    340.26
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r7_support",
+   "label": "7行目 支持部材",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    225.9,
+    320.64,
+    267.48,
+    340.26
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r7_hook",
+   "label": "7行目 吊り下げ金具",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    267.48,
+    320.64,
+    308.52,
+    340.26
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r7_maker",
+   "label": "7行目 メーカー",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    308.52,
+    320.64,
+    357.48,
+    340.26
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r7_model",
+   "label": "7行目 型式番号",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    357.48,
+    320.64,
+    406.98,
+    340.26
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r7_made",
+   "label": "7行目 製造年",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    406.98,
+    320.64,
+    430.02,
+    340.26
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r7_length",
+   "label": "7行目 長さ（m）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    430.02,
+    320.64,
+    463.5,
+    340.26
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r7_area",
+   "label": "7行目 操作面積（㎡以上）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    463.5,
+    320.64,
+    487.08,
+    340.26
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r7_opening",
+   "label": "7行目 開口部（cm×cm）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    487.08,
+    320.64,
+    527.94,
+    340.26
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r7_space",
+   "label": "7行目 避難空地",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    527.94,
+    320.64,
+    568.44,
+    340.26
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r7_box",
+   "label": "7行目 格納箱",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    568.44,
+    320.64,
+    609.3,
+    340.26
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r7_sign",
+   "label": "7行目 標識",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    609.3,
+    320.64,
+    625.68,
+    340.26
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r7_signboard",
+   "label": "7行目 説明標識板",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    625.68,
+    320.64,
+    640.8,
+    340.26
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r7_j1",
+   "label": "7行目 判定 1列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    640.8,
+    320.64,
+    655.74,
+    340.26
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r7_j2",
+   "label": "7行目 判定 2列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    655.74,
+    320.64,
+    670.86,
+    340.26
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r7_j3",
+   "label": "7行目 判定 3列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    670.86,
+    320.64,
+    685.98,
+    340.26
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r7_j4",
+   "label": "7行目 判定 4列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    685.98,
+    320.64,
+    700.92,
+    340.26
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r7_j5",
+   "label": "7行目 判定 5列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    700.92,
+    320.64,
+    715.86,
+    340.26
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r7_j6",
+   "label": "7行目 判定 6列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    715.86,
+    320.64,
+    731.16,
+    340.26
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r7_note",
+   "label": "7行目 備考",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    731.16,
+    320.64,
+    781.02,
+    340.26
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r8_floor",
+   "label": "8行目 階",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    27.36,
+    300.66,
+    50.4,
+    320.64
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r8_room",
+   "label": "8行目 部屋番号",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    50.4,
+    300.66,
+    76.32,
+    320.64
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r8_place",
+   "label": "8行目 設置場所",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    76.32,
+    300.66,
+    126.54,
+    320.64
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r8_kind",
+   "label": "8行目 種別",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    126.54,
+    300.66,
+    175.86,
+    320.64
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r8_body",
+   "label": "8行目 器具本体",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    175.86,
+    300.66,
+    225.9,
+    320.64
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r8_support",
+   "label": "8行目 支持部材",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    225.9,
+    300.66,
+    267.48,
+    320.64
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r8_hook",
+   "label": "8行目 吊り下げ金具",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    267.48,
+    300.66,
+    308.52,
+    320.64
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r8_maker",
+   "label": "8行目 メーカー",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    308.52,
+    300.66,
+    357.48,
+    320.64
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r8_model",
+   "label": "8行目 型式番号",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    357.48,
+    300.66,
+    406.98,
+    320.64
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r8_made",
+   "label": "8行目 製造年",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    406.98,
+    300.66,
+    430.02,
+    320.64
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r8_length",
+   "label": "8行目 長さ（m）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    430.02,
+    300.66,
+    463.5,
+    320.64
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r8_area",
+   "label": "8行目 操作面積（㎡以上）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    463.5,
+    300.66,
+    487.08,
+    320.64
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r8_opening",
+   "label": "8行目 開口部（cm×cm）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    487.08,
+    300.66,
+    527.94,
+    320.64
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r8_space",
+   "label": "8行目 避難空地",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    527.94,
+    300.66,
+    568.44,
+    320.64
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r8_box",
+   "label": "8行目 格納箱",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    568.44,
+    300.66,
+    609.3,
+    320.64
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r8_sign",
+   "label": "8行目 標識",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    609.3,
+    300.66,
+    625.68,
+    320.64
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r8_signboard",
+   "label": "8行目 説明標識板",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    625.68,
+    300.66,
+    640.8,
+    320.64
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r8_j1",
+   "label": "8行目 判定 1列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    640.8,
+    300.66,
+    655.74,
+    320.64
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r8_j2",
+   "label": "8行目 判定 2列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    655.74,
+    300.66,
+    670.86,
+    320.64
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r8_j3",
+   "label": "8行目 判定 3列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    670.86,
+    300.66,
+    685.98,
+    320.64
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r8_j4",
+   "label": "8行目 判定 4列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    685.98,
+    300.66,
+    700.92,
+    320.64
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r8_j5",
+   "label": "8行目 判定 5列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    700.92,
+    300.66,
+    715.86,
+    320.64
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r8_j6",
+   "label": "8行目 判定 6列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    715.86,
+    300.66,
+    731.16,
+    320.64
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r8_note",
+   "label": "8行目 備考",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    731.16,
+    300.66,
+    781.02,
+    320.64
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r9_floor",
+   "label": "9行目 階",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    27.36,
+    281.58,
+    50.4,
+    300.66
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r9_room",
+   "label": "9行目 部屋番号",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    50.4,
+    281.58,
+    76.32,
+    300.66
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r9_place",
+   "label": "9行目 設置場所",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    76.32,
+    281.58,
+    126.54,
+    300.66
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r9_kind",
+   "label": "9行目 種別",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    126.54,
+    281.58,
+    175.86,
+    300.66
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r9_body",
+   "label": "9行目 器具本体",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    175.86,
+    281.58,
+    225.9,
+    300.66
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r9_support",
+   "label": "9行目 支持部材",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    225.9,
+    281.58,
+    267.48,
+    300.66
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r9_hook",
+   "label": "9行目 吊り下げ金具",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    267.48,
+    281.58,
+    308.52,
+    300.66
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r9_maker",
+   "label": "9行目 メーカー",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    308.52,
+    281.58,
+    357.48,
+    300.66
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r9_model",
+   "label": "9行目 型式番号",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    357.48,
+    281.58,
+    406.98,
+    300.66
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r9_made",
+   "label": "9行目 製造年",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    406.98,
+    281.58,
+    430.02,
+    300.66
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r9_length",
+   "label": "9行目 長さ（m）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    430.02,
+    281.58,
+    463.5,
+    300.66
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r9_area",
+   "label": "9行目 操作面積（㎡以上）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    463.5,
+    281.58,
+    487.08,
+    300.66
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r9_opening",
+   "label": "9行目 開口部（cm×cm）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    487.08,
+    281.58,
+    527.94,
+    300.66
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r9_space",
+   "label": "9行目 避難空地",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    527.94,
+    281.58,
+    568.44,
+    300.66
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r9_box",
+   "label": "9行目 格納箱",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    568.44,
+    281.58,
+    609.3,
+    300.66
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r9_sign",
+   "label": "9行目 標識",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    609.3,
+    281.58,
+    625.68,
+    300.66
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r9_signboard",
+   "label": "9行目 説明標識板",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    625.68,
+    281.58,
+    640.8,
+    300.66
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r9_j1",
+   "label": "9行目 判定 1列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    640.8,
+    281.58,
+    655.74,
+    300.66
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r9_j2",
+   "label": "9行目 判定 2列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    655.74,
+    281.58,
+    670.86,
+    300.66
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r9_j3",
+   "label": "9行目 判定 3列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    670.86,
+    281.58,
+    685.98,
+    300.66
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r9_j4",
+   "label": "9行目 判定 4列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    685.98,
+    281.58,
+    700.92,
+    300.66
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r9_j5",
+   "label": "9行目 判定 5列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    700.92,
+    281.58,
+    715.86,
+    300.66
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r9_j6",
+   "label": "9行目 判定 6列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    715.86,
+    281.58,
+    731.16,
+    300.66
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r9_note",
+   "label": "9行目 備考",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    731.16,
+    281.58,
+    781.02,
+    300.66
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r10_floor",
+   "label": "10行目 階",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    27.36,
+    261.96,
+    50.4,
+    281.58
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r10_room",
+   "label": "10行目 部屋番号",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    50.4,
+    261.96,
+    76.32,
+    281.58
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r10_place",
+   "label": "10行目 設置場所",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    76.32,
+    261.96,
+    126.54,
+    281.58
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r10_kind",
+   "label": "10行目 種別",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    126.54,
+    261.96,
+    175.86,
+    281.58
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r10_body",
+   "label": "10行目 器具本体",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    175.86,
+    261.96,
+    225.9,
+    281.58
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r10_support",
+   "label": "10行目 支持部材",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    225.9,
+    261.96,
+    267.48,
+    281.58
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r10_hook",
+   "label": "10行目 吊り下げ金具",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    267.48,
+    261.96,
+    308.52,
+    281.58
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r10_maker",
+   "label": "10行目 メーカー",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    308.52,
+    261.96,
+    357.48,
+    281.58
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r10_model",
+   "label": "10行目 型式番号",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    357.48,
+    261.96,
+    406.98,
+    281.58
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r10_made",
+   "label": "10行目 製造年",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    406.98,
+    261.96,
+    430.02,
+    281.58
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r10_length",
+   "label": "10行目 長さ（m）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    430.02,
+    261.96,
+    463.5,
+    281.58
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r10_area",
+   "label": "10行目 操作面積（㎡以上）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    463.5,
+    261.96,
+    487.08,
+    281.58
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r10_opening",
+   "label": "10行目 開口部（cm×cm）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    487.08,
+    261.96,
+    527.94,
+    281.58
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r10_space",
+   "label": "10行目 避難空地",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    527.94,
+    261.96,
+    568.44,
+    281.58
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r10_box",
+   "label": "10行目 格納箱",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    568.44,
+    261.96,
+    609.3,
+    281.58
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r10_sign",
+   "label": "10行目 標識",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    609.3,
+    261.96,
+    625.68,
+    281.58
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r10_signboard",
+   "label": "10行目 説明標識板",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    625.68,
+    261.96,
+    640.8,
+    281.58
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r10_j1",
+   "label": "10行目 判定 1列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    640.8,
+    261.96,
+    655.74,
+    281.58
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r10_j2",
+   "label": "10行目 判定 2列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    655.74,
+    261.96,
+    670.86,
+    281.58
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r10_j3",
+   "label": "10行目 判定 3列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    670.86,
+    261.96,
+    685.98,
+    281.58
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r10_j4",
+   "label": "10行目 判定 4列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    685.98,
+    261.96,
+    700.92,
+    281.58
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r10_j5",
+   "label": "10行目 判定 5列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    700.92,
+    261.96,
+    715.86,
+    281.58
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r10_j6",
+   "label": "10行目 判定 6列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    715.86,
+    261.96,
+    731.16,
+    281.58
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r10_note",
+   "label": "10行目 備考",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    731.16,
+    261.96,
+    781.02,
+    281.58
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r11_floor",
+   "label": "11行目 階",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    27.36,
+    241.98,
+    50.4,
+    261.96
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r11_room",
+   "label": "11行目 部屋番号",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    50.4,
+    241.98,
+    76.32,
+    261.96
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r11_place",
+   "label": "11行目 設置場所",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    76.32,
+    241.98,
+    126.54,
+    261.96
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r11_kind",
+   "label": "11行目 種別",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    126.54,
+    241.98,
+    175.86,
+    261.96
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r11_body",
+   "label": "11行目 器具本体",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    175.86,
+    241.98,
+    225.9,
+    261.96
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r11_support",
+   "label": "11行目 支持部材",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    225.9,
+    241.98,
+    267.48,
+    261.96
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r11_hook",
+   "label": "11行目 吊り下げ金具",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    267.48,
+    241.98,
+    308.52,
+    261.96
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r11_maker",
+   "label": "11行目 メーカー",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    308.52,
+    241.98,
+    357.48,
+    261.96
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r11_model",
+   "label": "11行目 型式番号",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    357.48,
+    241.98,
+    406.98,
+    261.96
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r11_made",
+   "label": "11行目 製造年",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    406.98,
+    241.98,
+    430.02,
+    261.96
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r11_length",
+   "label": "11行目 長さ（m）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    430.02,
+    241.98,
+    463.5,
+    261.96
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r11_area",
+   "label": "11行目 操作面積（㎡以上）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    463.5,
+    241.98,
+    487.08,
+    261.96
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r11_opening",
+   "label": "11行目 開口部（cm×cm）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    487.08,
+    241.98,
+    527.94,
+    261.96
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r11_space",
+   "label": "11行目 避難空地",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    527.94,
+    241.98,
+    568.44,
+    261.96
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r11_box",
+   "label": "11行目 格納箱",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    568.44,
+    241.98,
+    609.3,
+    261.96
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r11_sign",
+   "label": "11行目 標識",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    609.3,
+    241.98,
+    625.68,
+    261.96
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r11_signboard",
+   "label": "11行目 説明標識板",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    625.68,
+    241.98,
+    640.8,
+    261.96
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r11_j1",
+   "label": "11行目 判定 1列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    640.8,
+    241.98,
+    655.74,
+    261.96
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r11_j2",
+   "label": "11行目 判定 2列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    655.74,
+    241.98,
+    670.86,
+    261.96
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r11_j3",
+   "label": "11行目 判定 3列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    670.86,
+    241.98,
+    685.98,
+    261.96
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r11_j4",
+   "label": "11行目 判定 4列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    685.98,
+    241.98,
+    700.92,
+    261.96
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r11_j5",
+   "label": "11行目 判定 5列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    700.92,
+    241.98,
+    715.86,
+    261.96
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r11_j6",
+   "label": "11行目 判定 6列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    715.86,
+    241.98,
+    731.16,
+    261.96
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r11_note",
+   "label": "11行目 備考",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    731.16,
+    241.98,
+    781.02,
+    261.96
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r12_floor",
+   "label": "12行目 階",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    27.36,
+    222.36,
+    50.4,
+    241.98
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r12_room",
+   "label": "12行目 部屋番号",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    50.4,
+    222.36,
+    76.32,
+    241.98
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r12_place",
+   "label": "12行目 設置場所",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    76.32,
+    222.36,
+    126.54,
+    241.98
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r12_kind",
+   "label": "12行目 種別",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    126.54,
+    222.36,
+    175.86,
+    241.98
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r12_body",
+   "label": "12行目 器具本体",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    175.86,
+    222.36,
+    225.9,
+    241.98
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r12_support",
+   "label": "12行目 支持部材",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    225.9,
+    222.36,
+    267.48,
+    241.98
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r12_hook",
+   "label": "12行目 吊り下げ金具",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    267.48,
+    222.36,
+    308.52,
+    241.98
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r12_maker",
+   "label": "12行目 メーカー",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    308.52,
+    222.36,
+    357.48,
+    241.98
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r12_model",
+   "label": "12行目 型式番号",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    357.48,
+    222.36,
+    406.98,
+    241.98
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r12_made",
+   "label": "12行目 製造年",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    406.98,
+    222.36,
+    430.02,
+    241.98
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r12_length",
+   "label": "12行目 長さ（m）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    430.02,
+    222.36,
+    463.5,
+    241.98
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r12_area",
+   "label": "12行目 操作面積（㎡以上）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    463.5,
+    222.36,
+    487.08,
+    241.98
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r12_opening",
+   "label": "12行目 開口部（cm×cm）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    487.08,
+    222.36,
+    527.94,
+    241.98
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r12_space",
+   "label": "12行目 避難空地",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    527.94,
+    222.36,
+    568.44,
+    241.98
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r12_box",
+   "label": "12行目 格納箱",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    568.44,
+    222.36,
+    609.3,
+    241.98
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r12_sign",
+   "label": "12行目 標識",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    609.3,
+    222.36,
+    625.68,
+    241.98
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r12_signboard",
+   "label": "12行目 説明標識板",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    625.68,
+    222.36,
+    640.8,
+    241.98
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r12_j1",
+   "label": "12行目 判定 1列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    640.8,
+    222.36,
+    655.74,
+    241.98
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r12_j2",
+   "label": "12行目 判定 2列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    655.74,
+    222.36,
+    670.86,
+    241.98
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r12_j3",
+   "label": "12行目 判定 3列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    670.86,
+    222.36,
+    685.98,
+    241.98
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r12_j4",
+   "label": "12行目 判定 4列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    685.98,
+    222.36,
+    700.92,
+    241.98
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r12_j5",
+   "label": "12行目 判定 5列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    700.92,
+    222.36,
+    715.86,
+    241.98
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r12_j6",
+   "label": "12行目 判定 6列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    715.86,
+    222.36,
+    731.16,
+    241.98
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r12_note",
+   "label": "12行目 備考",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    731.16,
+    222.36,
+    781.02,
+    241.98
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r13_floor",
+   "label": "13行目 階",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    27.36,
+    202.74,
+    50.4,
+    222.36
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r13_room",
+   "label": "13行目 部屋番号",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    50.4,
+    202.74,
+    76.32,
+    222.36
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r13_place",
+   "label": "13行目 設置場所",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    76.32,
+    202.74,
+    126.54,
+    222.36
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r13_kind",
+   "label": "13行目 種別",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    126.54,
+    202.74,
+    175.86,
+    222.36
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r13_body",
+   "label": "13行目 器具本体",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    175.86,
+    202.74,
+    225.9,
+    222.36
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r13_support",
+   "label": "13行目 支持部材",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    225.9,
+    202.74,
+    267.48,
+    222.36
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r13_hook",
+   "label": "13行目 吊り下げ金具",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    267.48,
+    202.74,
+    308.52,
+    222.36
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r13_maker",
+   "label": "13行目 メーカー",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    308.52,
+    202.74,
+    357.48,
+    222.36
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r13_model",
+   "label": "13行目 型式番号",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    357.48,
+    202.74,
+    406.98,
+    222.36
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r13_made",
+   "label": "13行目 製造年",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    406.98,
+    202.74,
+    430.02,
+    222.36
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r13_length",
+   "label": "13行目 長さ（m）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    430.02,
+    202.74,
+    463.5,
+    222.36
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r13_area",
+   "label": "13行目 操作面積（㎡以上）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    463.5,
+    202.74,
+    487.08,
+    222.36
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r13_opening",
+   "label": "13行目 開口部（cm×cm）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    487.08,
+    202.74,
+    527.94,
+    222.36
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r13_space",
+   "label": "13行目 避難空地",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    527.94,
+    202.74,
+    568.44,
+    222.36
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r13_box",
+   "label": "13行目 格納箱",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    568.44,
+    202.74,
+    609.3,
+    222.36
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r13_sign",
+   "label": "13行目 標識",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    609.3,
+    202.74,
+    625.68,
+    222.36
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r13_signboard",
+   "label": "13行目 説明標識板",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    625.68,
+    202.74,
+    640.8,
+    222.36
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r13_j1",
+   "label": "13行目 判定 1列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    640.8,
+    202.74,
+    655.74,
+    222.36
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r13_j2",
+   "label": "13行目 判定 2列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    655.74,
+    202.74,
+    670.86,
+    222.36
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r13_j3",
+   "label": "13行目 判定 3列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    670.86,
+    202.74,
+    685.98,
+    222.36
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r13_j4",
+   "label": "13行目 判定 4列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    685.98,
+    202.74,
+    700.92,
+    222.36
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r13_j5",
+   "label": "13行目 判定 5列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    700.92,
+    202.74,
+    715.86,
+    222.36
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r13_j6",
+   "label": "13行目 判定 6列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    715.86,
+    202.74,
+    731.16,
+    222.36
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r13_note",
+   "label": "13行目 備考",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    731.16,
+    202.74,
+    781.02,
+    222.36
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r14_floor",
+   "label": "14行目 階",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    27.36,
+    184.74,
+    50.4,
+    202.74
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r14_room",
+   "label": "14行目 部屋番号",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    50.4,
+    184.74,
+    76.32,
+    202.74
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r14_place",
+   "label": "14行目 設置場所",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    76.32,
+    184.74,
+    126.54,
+    202.74
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r14_kind",
+   "label": "14行目 種別",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    126.54,
+    184.74,
+    175.86,
+    202.74
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r14_body",
+   "label": "14行目 器具本体",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    175.86,
+    184.74,
+    225.9,
+    202.74
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r14_support",
+   "label": "14行目 支持部材",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    225.9,
+    184.74,
+    267.48,
+    202.74
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r14_hook",
+   "label": "14行目 吊り下げ金具",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    267.48,
+    184.74,
+    308.52,
+    202.74
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r14_maker",
+   "label": "14行目 メーカー",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    308.52,
+    184.74,
+    357.48,
+    202.74
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r14_model",
+   "label": "14行目 型式番号",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    357.48,
+    184.74,
+    406.98,
+    202.74
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r14_made",
+   "label": "14行目 製造年",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    406.98,
+    184.74,
+    430.02,
+    202.74
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r14_length",
+   "label": "14行目 長さ（m）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    430.02,
+    184.74,
+    463.5,
+    202.74
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r14_area",
+   "label": "14行目 操作面積（㎡以上）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    463.5,
+    184.74,
+    487.08,
+    202.74
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r14_opening",
+   "label": "14行目 開口部（cm×cm）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    487.08,
+    184.74,
+    527.94,
+    202.74
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r14_space",
+   "label": "14行目 避難空地",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    527.94,
+    184.74,
+    568.44,
+    202.74
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r14_box",
+   "label": "14行目 格納箱",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    568.44,
+    184.74,
+    609.3,
+    202.74
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r14_sign",
+   "label": "14行目 標識",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    609.3,
+    184.74,
+    625.68,
+    202.74
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r14_signboard",
+   "label": "14行目 説明標識板",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    625.68,
+    184.74,
+    640.8,
+    202.74
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r14_j1",
+   "label": "14行目 判定 1列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    640.8,
+    184.74,
+    655.74,
+    202.74
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r14_j2",
+   "label": "14行目 判定 2列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    655.74,
+    184.74,
+    670.86,
+    202.74
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r14_j3",
+   "label": "14行目 判定 3列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    670.86,
+    184.74,
+    685.98,
+    202.74
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r14_j4",
+   "label": "14行目 判定 4列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    685.98,
+    184.74,
+    700.92,
+    202.74
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r14_j5",
+   "label": "14行目 判定 5列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    700.92,
+    184.74,
+    715.86,
+    202.74
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r14_j6",
+   "label": "14行目 判定 6列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    715.86,
+    184.74,
+    731.16,
+    202.74
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r14_note",
+   "label": "14行目 備考",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    731.16,
+    184.74,
+    781.02,
+    202.74
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r15_floor",
+   "label": "15行目 階",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    27.36,
+    164.22,
+    50.4,
+    184.74
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r15_room",
+   "label": "15行目 部屋番号",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    50.4,
+    164.22,
+    76.32,
+    184.74
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r15_place",
+   "label": "15行目 設置場所",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    76.32,
+    164.22,
+    126.54,
+    184.74
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r15_kind",
+   "label": "15行目 種別",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    126.54,
+    164.22,
+    175.86,
+    184.74
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r15_body",
+   "label": "15行目 器具本体",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    175.86,
+    164.22,
+    225.9,
+    184.74
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r15_support",
+   "label": "15行目 支持部材",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    225.9,
+    164.22,
+    267.48,
+    184.74
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r15_hook",
+   "label": "15行目 吊り下げ金具",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    267.48,
+    164.22,
+    308.52,
+    184.74
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r15_maker",
+   "label": "15行目 メーカー",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    308.52,
+    164.22,
+    357.48,
+    184.74
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r15_model",
+   "label": "15行目 型式番号",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    357.48,
+    164.22,
+    406.98,
+    184.74
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r15_made",
+   "label": "15行目 製造年",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    406.98,
+    164.22,
+    430.02,
+    184.74
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r15_length",
+   "label": "15行目 長さ（m）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    430.02,
+    164.22,
+    463.5,
+    184.74
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r15_area",
+   "label": "15行目 操作面積（㎡以上）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    463.5,
+    164.22,
+    487.08,
+    184.74
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r15_opening",
+   "label": "15行目 開口部（cm×cm）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    487.08,
+    164.22,
+    527.94,
+    184.74
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r15_space",
+   "label": "15行目 避難空地",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    527.94,
+    164.22,
+    568.44,
+    184.74
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r15_box",
+   "label": "15行目 格納箱",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    568.44,
+    164.22,
+    609.3,
+    184.74
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r15_sign",
+   "label": "15行目 標識",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    609.3,
+    164.22,
+    625.68,
+    184.74
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r15_signboard",
+   "label": "15行目 説明標識板",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    625.68,
+    164.22,
+    640.8,
+    184.74
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r15_j1",
+   "label": "15行目 判定 1列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    640.8,
+    164.22,
+    655.74,
+    184.74
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r15_j2",
+   "label": "15行目 判定 2列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    655.74,
+    164.22,
+    670.86,
+    184.74
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r15_j3",
+   "label": "15行目 判定 3列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    670.86,
+    164.22,
+    685.98,
+    184.74
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r15_j4",
+   "label": "15行目 判定 4列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    685.98,
+    164.22,
+    700.92,
+    184.74
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r15_j5",
+   "label": "15行目 判定 5列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    700.92,
+    164.22,
+    715.86,
+    184.74
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r15_j6",
+   "label": "15行目 判定 6列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    715.86,
+    164.22,
+    731.16,
+    184.74
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r15_note",
+   "label": "15行目 備考",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    731.16,
+    164.22,
+    781.02,
+    184.74
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r16_floor",
+   "label": "16行目 階",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    27.36,
+    143.7,
+    50.4,
+    164.22
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r16_room",
+   "label": "16行目 部屋番号",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    50.4,
+    143.7,
+    76.32,
+    164.22
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r16_place",
+   "label": "16行目 設置場所",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    76.32,
+    143.7,
+    126.54,
+    164.22
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r16_kind",
+   "label": "16行目 種別",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    126.54,
+    143.7,
+    175.86,
+    164.22
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r16_body",
+   "label": "16行目 器具本体",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    175.86,
+    143.7,
+    225.9,
+    164.22
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r16_support",
+   "label": "16行目 支持部材",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    225.9,
+    143.7,
+    267.48,
+    164.22
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r16_hook",
+   "label": "16行目 吊り下げ金具",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    267.48,
+    143.7,
+    308.52,
+    164.22
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r16_maker",
+   "label": "16行目 メーカー",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    308.52,
+    143.7,
+    357.48,
+    164.22
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r16_model",
+   "label": "16行目 型式番号",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    357.48,
+    143.7,
+    406.98,
+    164.22
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r16_made",
+   "label": "16行目 製造年",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    406.98,
+    143.7,
+    430.02,
+    164.22
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r16_length",
+   "label": "16行目 長さ（m）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    430.02,
+    143.7,
+    463.5,
+    164.22
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r16_area",
+   "label": "16行目 操作面積（㎡以上）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    463.5,
+    143.7,
+    487.08,
+    164.22
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r16_opening",
+   "label": "16行目 開口部（cm×cm）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    487.08,
+    143.7,
+    527.94,
+    164.22
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r16_space",
+   "label": "16行目 避難空地",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    527.94,
+    143.7,
+    568.44,
+    164.22
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r16_box",
+   "label": "16行目 格納箱",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    568.44,
+    143.7,
+    609.3,
+    164.22
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r16_sign",
+   "label": "16行目 標識",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    609.3,
+    143.7,
+    625.68,
+    164.22
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r16_signboard",
+   "label": "16行目 説明標識板",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    625.68,
+    143.7,
+    640.8,
+    164.22
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r16_j1",
+   "label": "16行目 判定 1列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    640.8,
+    143.7,
+    655.74,
+    164.22
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r16_j2",
+   "label": "16行目 判定 2列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    655.74,
+    143.7,
+    670.86,
+    164.22
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r16_j3",
+   "label": "16行目 判定 3列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    670.86,
+    143.7,
+    685.98,
+    164.22
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r16_j4",
+   "label": "16行目 判定 4列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    685.98,
+    143.7,
+    700.92,
+    164.22
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r16_j5",
+   "label": "16行目 判定 5列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    700.92,
+    143.7,
+    715.86,
+    164.22
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r16_j6",
+   "label": "16行目 判定 6列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    715.86,
+    143.7,
+    731.16,
+    164.22
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r16_note",
+   "label": "16行目 備考",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    731.16,
+    143.7,
+    781.02,
+    164.22
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r17_floor",
+   "label": "17行目 階",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    27.36,
+    125.16,
+    50.4,
+    143.7
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r17_room",
+   "label": "17行目 部屋番号",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    50.4,
+    125.16,
+    76.32,
+    143.7
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r17_place",
+   "label": "17行目 設置場所",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    76.32,
+    125.16,
+    126.54,
+    143.7
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r17_kind",
+   "label": "17行目 種別",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    126.54,
+    125.16,
+    175.86,
+    143.7
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r17_body",
+   "label": "17行目 器具本体",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    175.86,
+    125.16,
+    225.9,
+    143.7
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r17_support",
+   "label": "17行目 支持部材",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    225.9,
+    125.16,
+    267.48,
+    143.7
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r17_hook",
+   "label": "17行目 吊り下げ金具",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    267.48,
+    125.16,
+    308.52,
+    143.7
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r17_maker",
+   "label": "17行目 メーカー",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    308.52,
+    125.16,
+    357.48,
+    143.7
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r17_model",
+   "label": "17行目 型式番号",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    357.48,
+    125.16,
+    406.98,
+    143.7
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r17_made",
+   "label": "17行目 製造年",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    406.98,
+    125.16,
+    430.02,
+    143.7
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r17_length",
+   "label": "17行目 長さ（m）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    430.02,
+    125.16,
+    463.5,
+    143.7
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r17_area",
+   "label": "17行目 操作面積（㎡以上）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    463.5,
+    125.16,
+    487.08,
+    143.7
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r17_opening",
+   "label": "17行目 開口部（cm×cm）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    487.08,
+    125.16,
+    527.94,
+    143.7
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r17_space",
+   "label": "17行目 避難空地",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    527.94,
+    125.16,
+    568.44,
+    143.7
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r17_box",
+   "label": "17行目 格納箱",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    568.44,
+    125.16,
+    609.3,
+    143.7
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r17_sign",
+   "label": "17行目 標識",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    609.3,
+    125.16,
+    625.68,
+    143.7
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r17_signboard",
+   "label": "17行目 説明標識板",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    625.68,
+    125.16,
+    640.8,
+    143.7
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r17_j1",
+   "label": "17行目 判定 1列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    640.8,
+    125.16,
+    655.74,
+    143.7
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r17_j2",
+   "label": "17行目 判定 2列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    655.74,
+    125.16,
+    670.86,
+    143.7
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r17_j3",
+   "label": "17行目 判定 3列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    670.86,
+    125.16,
+    685.98,
+    143.7
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r17_j4",
+   "label": "17行目 判定 4列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    685.98,
+    125.16,
+    700.92,
+    143.7
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r17_j5",
+   "label": "17行目 判定 5列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    700.92,
+    125.16,
+    715.86,
+    143.7
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r17_j6",
+   "label": "17行目 判定 6列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    715.86,
+    125.16,
+    731.16,
+    143.7
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r17_note",
+   "label": "17行目 備考",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    731.16,
+    125.16,
+    781.02,
+    143.7
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r18_floor",
+   "label": "18行目 階",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    27.36,
+    105.54,
+    50.4,
+    125.16
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r18_room",
+   "label": "18行目 部屋番号",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    50.4,
+    105.54,
+    76.32,
+    125.16
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r18_place",
+   "label": "18行目 設置場所",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    76.32,
+    105.54,
+    126.54,
+    125.16
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r18_kind",
+   "label": "18行目 種別",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    126.54,
+    105.54,
+    175.86,
+    125.16
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r18_body",
+   "label": "18行目 器具本体",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    175.86,
+    105.54,
+    225.9,
+    125.16
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r18_support",
+   "label": "18行目 支持部材",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    225.9,
+    105.54,
+    267.48,
+    125.16
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r18_hook",
+   "label": "18行目 吊り下げ金具",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    267.48,
+    105.54,
+    308.52,
+    125.16
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r18_maker",
+   "label": "18行目 メーカー",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    308.52,
+    105.54,
+    357.48,
+    125.16
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r18_model",
+   "label": "18行目 型式番号",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    357.48,
+    105.54,
+    406.98,
+    125.16
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r18_made",
+   "label": "18行目 製造年",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    406.98,
+    105.54,
+    430.02,
+    125.16
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r18_length",
+   "label": "18行目 長さ（m）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    430.02,
+    105.54,
+    463.5,
+    125.16
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r18_area",
+   "label": "18行目 操作面積（㎡以上）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    463.5,
+    105.54,
+    487.08,
+    125.16
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r18_opening",
+   "label": "18行目 開口部（cm×cm）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    487.08,
+    105.54,
+    527.94,
+    125.16
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r18_space",
+   "label": "18行目 避難空地",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    527.94,
+    105.54,
+    568.44,
+    125.16
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r18_box",
+   "label": "18行目 格納箱",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    568.44,
+    105.54,
+    609.3,
+    125.16
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r18_sign",
+   "label": "18行目 標識",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    609.3,
+    105.54,
+    625.68,
+    125.16
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r18_signboard",
+   "label": "18行目 説明標識板",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    625.68,
+    105.54,
+    640.8,
+    125.16
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r18_j1",
+   "label": "18行目 判定 1列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    640.8,
+    105.54,
+    655.74,
+    125.16
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r18_j2",
+   "label": "18行目 判定 2列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    655.74,
+    105.54,
+    670.86,
+    125.16
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r18_j3",
+   "label": "18行目 判定 3列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    670.86,
+    105.54,
+    685.98,
+    125.16
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r18_j4",
+   "label": "18行目 判定 4列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    685.98,
+    105.54,
+    700.92,
+    125.16
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r18_j5",
+   "label": "18行目 判定 5列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    700.92,
+    105.54,
+    715.86,
+    125.16
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r18_j6",
+   "label": "18行目 判定 6列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    715.86,
+    105.54,
+    731.16,
+    125.16
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r18_note",
+   "label": "18行目 備考",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    731.16,
+    105.54,
+    781.02,
+    125.16
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r19_floor",
+   "label": "19行目 階",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    27.36,
+    85.92,
+    50.4,
+    105.54
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r19_room",
+   "label": "19行目 部屋番号",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    50.4,
+    85.92,
+    76.32,
+    105.54
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r19_place",
+   "label": "19行目 設置場所",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    76.32,
+    85.92,
+    126.54,
+    105.54
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r19_kind",
+   "label": "19行目 種別",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    126.54,
+    85.92,
+    175.86,
+    105.54
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r19_body",
+   "label": "19行目 器具本体",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    175.86,
+    85.92,
+    225.9,
+    105.54
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r19_support",
+   "label": "19行目 支持部材",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    225.9,
+    85.92,
+    267.48,
+    105.54
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r19_hook",
+   "label": "19行目 吊り下げ金具",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    267.48,
+    85.92,
+    308.52,
+    105.54
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r19_maker",
+   "label": "19行目 メーカー",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    308.52,
+    85.92,
+    357.48,
+    105.54
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r19_model",
+   "label": "19行目 型式番号",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    357.48,
+    85.92,
+    406.98,
+    105.54
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r19_made",
+   "label": "19行目 製造年",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    406.98,
+    85.92,
+    430.02,
+    105.54
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r19_length",
+   "label": "19行目 長さ（m）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    430.02,
+    85.92,
+    463.5,
+    105.54
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r19_area",
+   "label": "19行目 操作面積（㎡以上）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    463.5,
+    85.92,
+    487.08,
+    105.54
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r19_opening",
+   "label": "19行目 開口部（cm×cm）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    487.08,
+    85.92,
+    527.94,
+    105.54
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r19_space",
+   "label": "19行目 避難空地",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    527.94,
+    85.92,
+    568.44,
+    105.54
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r19_box",
+   "label": "19行目 格納箱",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    568.44,
+    85.92,
+    609.3,
+    105.54
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r19_sign",
+   "label": "19行目 標識",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    609.3,
+    85.92,
+    625.68,
+    105.54
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r19_signboard",
+   "label": "19行目 説明標識板",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    625.68,
+    85.92,
+    640.8,
+    105.54
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r19_j1",
+   "label": "19行目 判定 1列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    640.8,
+    85.92,
+    655.74,
+    105.54
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r19_j2",
+   "label": "19行目 判定 2列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    655.74,
+    85.92,
+    670.86,
+    105.54
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r19_j3",
+   "label": "19行目 判定 3列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    670.86,
+    85.92,
+    685.98,
+    105.54
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r19_j4",
+   "label": "19行目 判定 4列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    685.98,
+    85.92,
+    700.92,
+    105.54
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r19_j5",
+   "label": "19行目 判定 5列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    700.92,
+    85.92,
+    715.86,
+    105.54
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r19_j6",
+   "label": "19行目 判定 6列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    715.86,
+    85.92,
+    731.16,
+    105.54
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r19_note",
+   "label": "19行目 備考",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    731.16,
+    85.92,
+    781.02,
+    105.54
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r20_floor",
+   "label": "20行目 階",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    27.36,
+    65.58,
+    50.4,
+    85.92
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r20_room",
+   "label": "20行目 部屋番号",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    50.4,
+    65.58,
+    76.32,
+    85.92
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r20_place",
+   "label": "20行目 設置場所",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    76.32,
+    65.58,
+    126.54,
+    85.92
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r20_kind",
+   "label": "20行目 種別",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    126.54,
+    65.58,
+    175.86,
+    85.92
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r20_body",
+   "label": "20行目 器具本体",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    175.86,
+    65.58,
+    225.9,
+    85.92
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r20_support",
+   "label": "20行目 支持部材",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    225.9,
+    65.58,
+    267.48,
+    85.92
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r20_hook",
+   "label": "20行目 吊り下げ金具",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    267.48,
+    65.58,
+    308.52,
+    85.92
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r20_maker",
+   "label": "20行目 メーカー",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    308.52,
+    65.58,
+    357.48,
+    85.92
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r20_model",
+   "label": "20行目 型式番号",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    357.48,
+    65.58,
+    406.98,
+    85.92
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r20_made",
+   "label": "20行目 製造年",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    406.98,
+    65.58,
+    430.02,
+    85.92
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r20_length",
+   "label": "20行目 長さ（m）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    430.02,
+    65.58,
+    463.5,
+    85.92
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r20_area",
+   "label": "20行目 操作面積（㎡以上）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    463.5,
+    65.58,
+    487.08,
+    85.92
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r20_opening",
+   "label": "20行目 開口部（cm×cm）",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    487.08,
+    65.58,
+    527.94,
+    85.92
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r20_space",
+   "label": "20行目 避難空地",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    527.94,
+    65.58,
+    568.44,
+    85.92
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r20_box",
+   "label": "20行目 格納箱",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    568.44,
+    65.58,
+    609.3,
+    85.92
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r20_sign",
+   "label": "20行目 標識",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    609.3,
+    65.58,
+    625.68,
+    85.92
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r20_signboard",
+   "label": "20行目 説明標識板",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "設備台帳（器具ごと）",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    625.68,
+    65.58,
+    640.8,
+    85.92
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r20_j1",
+   "label": "20行目 判定 1列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    640.8,
+    65.58,
+    655.74,
+    85.92
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r20_j2",
+   "label": "20行目 判定 2列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    655.74,
+    65.58,
+    670.86,
+    85.92
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r20_j3",
+   "label": "20行目 判定 3列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    670.86,
+    65.58,
+    685.98,
+    85.92
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r20_j4",
+   "label": "20行目 判定 4列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    685.98,
+    65.58,
+    700.92,
+    85.92
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r20_j5",
+   "label": "20行目 判定 5列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    700.92,
+    65.58,
+    715.86,
+    85.92
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r20_j6",
+   "label": "20行目 判定 6列目",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    715.86,
+    65.58,
+    731.16,
+    85.92
+   ],
+   "font_size": 9.0,
+   "note": "様式の注記: 良好は○、不良は×、措置済みには（記号）印。措置済みの印の字形は原本から取れていない（open_questions）。／は該当なしとして仮に許す",
+   "coord_status": "確定"
+  },
+  {
+   "id": "r20_note",
+   "label": "20行目 備考",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    731.16,
+    65.58,
+    781.02,
+    85.92
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  }
+ ],
+ "rules": [],
+ "not_fields": [
+  {
+   "label": "枚番号（Ｎｏ.）",
+   "reason": "下線だけの記入位置。sheet_counter（未確定）で扱う"
+  },
+  {
+   "label": "判定の見出し（年・月）以外の見出し行",
+   "reason": "印字済みの見出し"
+  },
+  {
+   "label": "注記中の措置済みの印（私用領域の文字 U+E04F、1字）",
+   "reason": "原本のフォントに依存する字で、同梱フォント（IPAゴシック）に字形が無い。固定文字から外した（再生成の注記では印の部分が空く）"
+  }
+ ],
+ "open_questions": [
+  "座標源が1件（2シート）だけ。別物件での照合が未実施",
+  "判定の6列は点検回ごと（年2回×3年分）。年の欄は2列にまたがり、月の欄は1列ずつ。原本の記入（年・月）から判断した",
+  "措置済みの印は、原本の注記では私用領域の文字（U+E04F、原本のフォント依存）で、字形が分からない。allowed に加えるのは確認後",
+  "原本ではメーカーと型式番号を1続きで小さい字（9.2pt）で書き、2列にまたがっている。formkit は縮小しない方針なので、列ごとに分けて書く前提にした。原本どおりの書き方が要るなら欄の取り方を見直す",
+  "器具本体・支持部材・吊り下げ金具・避難空地・格納箱・標識・説明標識板の列は、原本では空欄。文字の欄として置いたが、記号（○×）で書く列かは未確認"
+ ],
+ "changelog": [
+  {
+   "version": "0.2",
+   "date": "2026-12-18",
+   "change": "初版（全設備への拡大、Claude Code）。原本1件の実測から欄と座標を同時に作成"
+  }
+ ],
+ "version": "0.2",
+ "page_size": [
+  841.92,
+  595.32
+ ],
+ "lines": [
+  [
+   "h",
+   65.58,
+   27.36,
+   781.02,
+   1.62
+  ],
+  [
+   "h",
+   85.92,
+   27.36,
+   780.66,
+   0.54
+  ],
+  [
+   "h",
+   105.54,
+   27.36,
+   780.66,
+   0.54
+  ],
+  [
+   "h",
+   125.16,
+   27.36,
+   780.66,
+   0.54
+  ],
+  [
+   "h",
+   143.7,
+   27.36,
+   780.66,
+   0.54
+  ],
+  [
+   "h",
+   164.22,
+   27.36,
+   780.66,
+   0.54
+  ],
+  [
+   "h",
+   184.74,
+   27.36,
+   780.66,
+   0.54
+  ],
+  [
+   "h",
+   202.74,
+   27.36,
+   780.66,
+   0.54
+  ],
+  [
+   "h",
+   222.36,
+   27.36,
+   780.66,
+   0.54
+  ],
+  [
+   "h",
+   241.98,
+   27.36,
+   780.66,
+   0.54
+  ],
+  [
+   "h",
+   261.96,
+   27.36,
+   780.66,
+   0.54
+  ],
+  [
+   "h",
+   281.58,
+   27.36,
+   780.66,
+   0.54
+  ],
+  [
+   "h",
+   300.66,
+   27.36,
+   780.66,
+   0.54
+  ],
+  [
+   "h",
+   320.64,
+   27.36,
+   780.66,
+   0.54
+  ],
+  [
+   "h",
+   340.26,
+   27.36,
+   780.66,
+   0.54
+  ],
+  [
+   "h",
+   359.88,
+   27.36,
+   780.66,
+   0.54
+  ],
+  [
+   "h",
+   379.5,
+   27.36,
+   780.66,
+   0.54
+  ],
+  [
+   "h",
+   399.66,
+   27.36,
+   780.66,
+   0.54
+  ],
+  [
+   "h",
+   419.46,
+   27.72,
+   781.02,
+   0.54
+  ],
+  [
+   "h",
+   439.44,
+   27.36,
+   780.66,
+   0.54
+  ],
+  [
+   "h",
+   458.52,
+   27.36,
+   780.66,
+   0.54
+  ],
+  [
+   "h",
+   472.56,
+   640.98,
+   731.16,
+   0.54
+  ],
+  [
+   "h",
+   483.9,
+   308.34,
+   463.68,
+   0.54
+  ],
+  [
+   "h",
+   484.08,
+   609.48,
+   731.16,
+   0.54
+  ],
+  [
+   "h",
+   497.04,
+   27.36,
+   780.84,
+   0.54
+  ],
+  [
+   "h",
+   523.5,
+   27.36,
+   781.02,
+   1.62
+  ],
+  [
+   "h",
+   527.82,
+   676.62,
+   780.48,
+   0.54
+  ],
+  [
+   "h",
+   540.42,
+   267.66,
+   539.46,
+   0.54
+  ],
+  [
+   "v",
+   27.36,
+   65.58,
+   523.5,
+   1.62
+  ],
+  [
+   "v",
+   50.4,
+   65.4,
+   497.04,
+   0.54
+  ],
+  [
+   "v",
+   76.32,
+   65.22,
+   523.32,
+   0.54
+  ],
+  [
+   "v",
+   126.54,
+   65.4,
+   497.04,
+   0.54
+  ],
+  [
+   "v",
+   175.86,
+   65.4,
+   497.04,
+   0.54
+  ],
+  [
+   "v",
+   225.9,
+   65.4,
+   497.04,
+   0.54
+  ],
+  [
+   "v",
+   267.48,
+   65.22,
+   496.86,
+   0.54
+  ],
+  [
+   "v",
+   308.52,
+   65.22,
+   496.86,
+   0.54
+  ],
+  [
+   "v",
+   357.48,
+   65.58,
+   483.9,
+   0.54
+  ],
+  [
+   "v",
+   406.98,
+   65.4,
+   483.54,
+   0.54
+  ],
+  [
+   "v",
+   430.02,
+   65.22,
+   483.72,
+   0.54
+  ],
+  [
+   "v",
+   463.5,
+   65.22,
+   496.86,
+   0.54
+  ],
+  [
+   "v",
+   487.08,
+   65.4,
+   497.04,
+   0.54
+  ],
+  [
+   "v",
+   527.94,
+   65.58,
+   497.04,
+   0.54
+  ],
+  [
+   "v",
+   568.44,
+   65.22,
+   496.86,
+   0.54
+  ],
+  [
+   "v",
+   609.3,
+   65.22,
+   496.86,
+   0.54
+  ],
+  [
+   "v",
+   625.68,
+   65.22,
+   484.08,
+   0.54
+  ],
+  [
+   "v",
+   640.8,
+   65.22,
+   496.86,
+   0.54
+  ],
+  [
+   "v",
+   655.74,
+   65.58,
+   472.56,
+   0.54
+  ],
+  [
+   "v",
+   670.86,
+   65.58,
+   484.08,
+   0.54
+  ],
+  [
+   "v",
+   685.98,
+   65.58,
+   472.38,
+   0.54
+  ],
+  [
+   "v",
+   700.92,
+   65.58,
+   484.08,
+   0.54
+  ],
+  [
+   "v",
+   715.86,
+   65.76,
+   472.56,
+   0.54
+  ],
+  [
+   "v",
+   731.16,
+   65.22,
+   496.86,
+   0.54
+  ],
+  [
+   "v",
+   781.02,
+   65.58,
+   523.5,
+   1.62
+  ]
+ ],
+ "chars": [
+  {
+   "t": "避",
+   "x": 277.076,
+   "y": 545.258,
+   "size": 16.02
+  },
+  {
+   "t": "難",
+   "x": 292.916,
+   "y": 545.258,
+   "size": 16.02
+  },
+  {
+   "t": "器",
+   "x": 308.756,
+   "y": 545.258,
+   "size": 16.02
+  },
+  {
+   "t": "具",
+   "x": 324.596,
+   "y": 545.258,
+   "size": 16.02
+  },
+  {
+   "t": "設",
+   "x": 340.436,
+   "y": 545.258,
+   "size": 16.02
+  },
+  {
+   "t": "備",
+   "x": 356.276,
+   "y": 545.258,
+   "size": 16.02
+  },
+  {
+   "t": "記",
+   "x": 372.116,
+   "y": 545.258,
+   "size": 16.02
+  },
+  {
+   "t": "録",
+   "x": 387.956,
+   "y": 545.258,
+   "size": 16.02
+  },
+  {
+   "t": "表",
+   "x": 403.796,
+   "y": 545.258,
+   "size": 16.02
+  },
+  {
+   "t": "（",
+   "x": 419.636,
+   "y": 545.258,
+   "size": 16.02
+  },
+  {
+   "t": "避",
+   "x": 435.476,
+   "y": 545.258,
+   "size": 16.02
+  },
+  {
+   "t": "難",
+   "x": 451.316,
+   "y": 545.258,
+   "size": 16.02
+  },
+  {
+   "t": "は",
+   "x": 467.156,
+   "y": 545.258,
+   "size": 16.02
+  },
+  {
+   "t": "し",
+   "x": 482.996,
+   "y": 545.258,
+   "size": 16.02
+  },
+  {
+   "t": "ご",
+   "x": 498.836,
+   "y": 545.258,
+   "size": 16.02
+  },
+  {
+   "t": "）",
+   "x": 514.676,
+   "y": 545.258,
+   "size": 16.02
+  },
+  {
+   "t": "Ｎ",
+   "x": 675.705,
+   "y": 531.6,
+   "size": 10.62
+  },
+  {
+   "t": "ｏ",
+   "x": 686.145,
+   "y": 531.6,
+   "size": 10.62
+  },
+  {
+   "t": ".",
+   "x": 696.585,
+   "y": 531.6,
+   "size": 10.62
+  },
+  {
+   "t": "物",
+   "x": 36.239,
+   "y": 505.679,
+   "size": 10.98
+  },
+  {
+   "t": "件",
+   "x": 47.039,
+   "y": 505.679,
+   "size": 10.98
+  },
+  {
+   "t": "名",
+   "x": 57.839,
+   "y": 505.679,
+   "size": 10.98
+  },
+  {
+   "t": "階",
+   "x": 33.834,
+   "y": 473.639,
+   "size": 10.98
+  },
+  {
+   "t": "部",
+   "x": 52.439,
+   "y": 479.301,
+   "size": 10.98
+  },
+  {
+   "t": "屋",
+   "x": 63.239,
+   "y": 479.301,
+   "size": 10.98
+  },
+  {
+   "t": "番",
+   "x": 52.439,
+   "y": 468.235,
+   "size": 10.98
+  },
+  {
+   "t": "号",
+   "x": 63.239,
+   "y": 468.235,
+   "size": 10.98
+  },
+  {
+   "t": "設",
+   "x": 79.819,
+   "y": 473.639,
+   "size": 10.98
+  },
+  {
+   "t": "置",
+   "x": 90.619,
+   "y": 473.639,
+   "size": 10.98
+  },
+  {
+   "t": "場",
+   "x": 101.419,
+   "y": 473.639,
+   "size": 10.98
+  },
+  {
+   "t": "所",
+   "x": 112.219,
+   "y": 473.639,
+   "size": 10.98
+  },
+  {
+   "t": "種",
+   "x": 137.707,
+   "y": 473.639,
+   "size": 10.98
+  },
+  {
+   "t": "別",
+   "x": 153.907,
+   "y": 473.639,
+   "size": 10.98
+  },
+  {
+   "t": "器",
+   "x": 179.286,
+   "y": 473.639,
+   "size": 10.98
+  },
+  {
+   "t": "具",
+   "x": 190.086,
+   "y": 473.639,
+   "size": 10.98
+  },
+  {
+   "t": "本",
+   "x": 200.886,
+   "y": 473.639,
+   "size": 10.98
+  },
+  {
+   "t": "体",
+   "x": 211.686,
+   "y": 473.639,
+   "size": 10.98
+  },
+  {
+   "t": "支",
+   "x": 226.446,
+   "y": 474.004,
+   "size": 10.26
+  },
+  {
+   "t": "持",
+   "x": 236.526,
+   "y": 474.004,
+   "size": 10.26
+  },
+  {
+   "t": "部",
+   "x": 246.606,
+   "y": 474.004,
+   "size": 10.26
+  },
+  {
+   "t": "材",
+   "x": 256.686,
+   "y": 474.004,
+   "size": 10.26
+  },
+  {
+   "t": "吊",
+   "x": 271.814,
+   "y": 479.301,
+   "size": 10.98
+  },
+  {
+   "t": "り",
+   "x": 282.614,
+   "y": 479.301,
+   "size": 10.98
+  },
+  {
+   "t": "下",
+   "x": 293.414,
+   "y": 479.301,
+   "size": 10.98
+  },
+  {
+   "t": "げ",
+   "x": 271.814,
+   "y": 468.235,
+   "size": 10.98
+  },
+  {
+   "t": "金",
+   "x": 282.614,
+   "y": 468.235,
+   "size": 10.98
+  },
+  {
+   "t": "具",
+   "x": 293.414,
+   "y": 468.235,
+   "size": 10.98
+  },
+  {
+   "t": "型",
+   "x": 358.931,
+   "y": 486.249,
+   "size": 10.98
+  },
+  {
+   "t": "式",
+   "x": 380.531,
+   "y": 486.249,
+   "size": 10.98
+  },
+  {
+   "t": "等",
+   "x": 402.131,
+   "y": 486.249,
+   "size": 10.98
+  },
+  {
+   "t": "操",
+   "x": 464.779,
+   "y": 484.448,
+   "size": 10.98
+  },
+  {
+   "t": "作",
+   "x": 475.579,
+   "y": 484.448,
+   "size": 10.98
+  },
+  {
+   "t": "面",
+   "x": 464.779,
+   "y": 473.511,
+   "size": 10.98
+  },
+  {
+   "t": "積",
+   "x": 475.579,
+   "y": 473.511,
+   "size": 10.98
+  },
+  {
+   "t": "開",
+   "x": 491.273,
+   "y": 479.301,
+   "size": 10.98
+  },
+  {
+   "t": "口",
+   "x": 502.073,
+   "y": 479.301,
+   "size": 10.98
+  },
+  {
+   "t": "部",
+   "x": 512.873,
+   "y": 479.301,
+   "size": 10.98
+  },
+  {
+   "t": "避",
+   "x": 527.743,
+   "y": 474.004,
+   "size": 10.26
+  },
+  {
+   "t": "難",
+   "x": 537.823,
+   "y": 474.004,
+   "size": 10.26
+  },
+  {
+   "t": "空",
+   "x": 547.903,
+   "y": 474.004,
+   "size": 10.26
+  },
+  {
+   "t": "地",
+   "x": 557.983,
+   "y": 474.004,
+   "size": 10.26
+  },
+  {
+   "t": "格",
+   "x": 572.779,
+   "y": 473.639,
+   "size": 10.98
+  },
+  {
+   "t": "納",
+   "x": 583.579,
+   "y": 473.639,
+   "size": 10.98
+  },
+  {
+   "t": "箱",
+   "x": 594.379,
+   "y": 473.639,
+   "size": 10.98
+  },
+  {
+   "t": "標",
+   "x": 614.038,
+   "y": 486.249,
+   "size": 10.98
+  },
+  {
+   "t": "識",
+   "x": 624.838,
+   "y": 486.249,
+   "size": 10.98
+  },
+  {
+   "t": "判",
+   "x": 660.831,
+   "y": 486.606,
+   "size": 10.08
+  },
+  {
+   "t": "定",
+   "x": 701.151,
+   "y": 486.606,
+   "size": 10.08
+  },
+  {
+   "t": "備",
+   "x": 739.672,
+   "y": 473.639,
+   "size": 10.98
+  },
+  {
+   "t": "考",
+   "x": 761.272,
+   "y": 473.639,
+   "size": 10.98
+  },
+  {
+   "t": "メ",
+   "x": 311.385,
+   "y": 467.163,
+   "size": 10.98
+  },
+  {
+   "t": "ー",
+   "x": 322.185,
+   "y": 467.163,
+   "size": 10.98
+  },
+  {
+   "t": "カ",
+   "x": 332.985,
+   "y": 467.163,
+   "size": 10.98
+  },
+  {
+   "t": "ー",
+   "x": 343.785,
+   "y": 467.163,
+   "size": 10.98
+  },
+  {
+   "t": "型",
+   "x": 360.741,
+   "y": 467.163,
+   "size": 10.98
+  },
+  {
+   "t": "式",
+   "x": 371.541,
+   "y": 467.163,
+   "size": 10.98
+  },
+  {
+   "t": "番",
+   "x": 382.341,
+   "y": 467.163,
+   "size": 10.98
+  },
+  {
+   "t": "号",
+   "x": 393.141,
+   "y": 467.163,
+   "size": 10.98
+  },
+  {
+   "t": "製",
+   "x": 407.868,
+   "y": 472.781,
+   "size": 10.98
+  },
+  {
+   "t": "造",
+   "x": 418.668,
+   "y": 472.781,
+   "size": 10.98
+  },
+  {
+   "t": "年",
+   "x": 413.268,
+   "y": 461.759,
+   "size": 10.98
+  },
+  {
+   "t": "長",
+   "x": 436.218,
+   "y": 473.167,
+   "size": 10.98
+  },
+  {
+   "t": "さ",
+   "x": 447.018,
+   "y": 473.167,
+   "size": 10.98
+  },
+  {
+   "t": "標",
+   "x": 613.644,
+   "y": 473.674,
+   "size": 7.92
+  },
+  {
+   "t": "識",
+   "x": 613.644,
+   "y": 463.22,
+   "size": 7.92
+  },
+  {
+   "t": "説",
+   "x": 628.924,
+   "y": 476.748,
+   "size": 8.46
+  },
+  {
+   "t": "明",
+   "x": 628.924,
+   "y": 468.255,
+   "size": 8.46
+  },
+  {
+   "t": "板",
+   "x": 628.924,
+   "y": 459.828,
+   "size": 8.46
+  },
+  {
+   "t": "m",
+   "x": 444.234,
+   "y": 460.3,
+   "size": 10.98
+  },
+  {
+   "t": "㎡",
+   "x": 464.291,
+   "y": 461.654,
+   "size": 7.74
+  },
+  {
+   "t": "以",
+   "x": 471.851,
+   "y": 461.654,
+   "size": 7.74
+  },
+  {
+   "t": "上",
+   "x": 479.411,
+   "y": 461.654,
+   "size": 7.74
+  },
+  {
+   "t": "c",
+   "x": 491.273,
+   "y": 460.3,
+   "size": 10.98
+  },
+  {
+   "t": "m",
+   "x": 496.673,
+   "y": 460.3,
+   "size": 10.98
+  },
+  {
+   "t": "×",
+   "x": 502.073,
+   "y": 460.3,
+   "size": 10.98
+  },
+  {
+   "t": "c",
+   "x": 512.873,
+   "y": 460.3,
+   "size": 10.98
+  },
+  {
+   "t": "m",
+   "x": 518.273,
+   "y": 460.3,
+   "size": 10.98
+  },
+  {
+   "t": "判",
+   "x": 27.719,
+   "y": 51.368,
+   "size": 8.46
+  },
+  {
+   "t": "定",
+   "x": 35.999,
+   "y": 51.368,
+   "size": 8.46
+  },
+  {
+   "t": "欄",
+   "x": 44.279,
+   "y": 51.368,
+   "size": 8.46
+  },
+  {
+   "t": "は",
+   "x": 52.559,
+   "y": 51.368,
+   "size": 8.46
+  },
+  {
+   "t": "、",
+   "x": 60.839,
+   "y": 51.368,
+   "size": 8.46
+  },
+  {
+   "t": "良",
+   "x": 69.119,
+   "y": 51.368,
+   "size": 8.46
+  },
+  {
+   "t": "好",
+   "x": 77.399,
+   "y": 51.368,
+   "size": 8.46
+  },
+  {
+   "t": "の",
+   "x": 85.679,
+   "y": 51.368,
+   "size": 8.46
+  },
+  {
+   "t": "場",
+   "x": 93.959,
+   "y": 51.368,
+   "size": 8.46
+  },
+  {
+   "t": "合",
+   "x": 102.238,
+   "y": 51.368,
+   "size": 8.46
+  },
+  {
+   "t": "に",
+   "x": 110.518,
+   "y": 51.368,
+   "size": 8.46
+  },
+  {
+   "t": "は",
+   "x": 118.798,
+   "y": 51.368,
+   "size": 8.46
+  },
+  {
+   "t": "○",
+   "x": 127.078,
+   "y": 51.368,
+   "size": 8.46
+  },
+  {
+   "t": "印",
+   "x": 135.358,
+   "y": 51.368,
+   "size": 8.46
+  },
+  {
+   "t": "、",
+   "x": 143.638,
+   "y": 51.368,
+   "size": 8.46
+  },
+  {
+   "t": "不",
+   "x": 151.918,
+   "y": 51.368,
+   "size": 8.46
+  },
+  {
+   "t": "良",
+   "x": 160.198,
+   "y": 51.368,
+   "size": 8.46
+  },
+  {
+   "t": "の",
+   "x": 168.478,
+   "y": 51.368,
+   "size": 8.46
+  },
+  {
+   "t": "場",
+   "x": 176.758,
+   "y": 51.368,
+   "size": 8.46
+  },
+  {
+   "t": "合",
+   "x": 185.038,
+   "y": 51.368,
+   "size": 8.46
+  },
+  {
+   "t": "に",
+   "x": 193.318,
+   "y": 51.368,
+   "size": 8.46
+  },
+  {
+   "t": "は",
+   "x": 201.598,
+   "y": 51.368,
+   "size": 8.46
+  },
+  {
+   "t": "×",
+   "x": 209.878,
+   "y": 51.368,
+   "size": 8.46
+  },
+  {
+   "t": "印",
+   "x": 218.158,
+   "y": 51.368,
+   "size": 8.46
+  },
+  {
+   "t": "、",
+   "x": 226.438,
+   "y": 51.368,
+   "size": 8.46
+  },
+  {
+   "t": "措",
+   "x": 234.718,
+   "y": 51.368,
+   "size": 8.46
+  },
+  {
+   "t": "置",
+   "x": 242.998,
+   "y": 51.368,
+   "size": 8.46
+  },
+  {
+   "t": "済",
+   "x": 251.278,
+   "y": 51.368,
+   "size": 8.46
+  },
+  {
+   "t": "み",
+   "x": 259.558,
+   "y": 51.368,
+   "size": 8.46
+  },
+  {
+   "t": "に",
+   "x": 267.838,
+   "y": 51.368,
+   "size": 8.46
+  },
+  {
+   "t": "は",
+   "x": 276.118,
+   "y": 51.368,
+   "size": 8.46
+  },
+  {
+   "t": "印",
+   "x": 292.678,
+   "y": 51.368,
+   "size": 8.46
+  },
+  {
+   "t": "を",
+   "x": 300.958,
+   "y": 51.368,
+   "size": 8.46
+  },
+  {
+   "t": "記",
+   "x": 309.238,
+   "y": 51.368,
+   "size": 8.46
+  },
+  {
+   "t": "入",
+   "x": 317.518,
+   "y": 51.368,
+   "size": 8.46
+  },
+  {
+   "t": "す",
+   "x": 325.798,
+   "y": 51.368,
+   "size": 8.46
+  },
+  {
+   "t": "る",
+   "x": 334.078,
+   "y": 51.368,
+   "size": 8.46
+  },
+  {
+   "t": "こ",
+   "x": 342.358,
+   "y": 51.368,
+   "size": 8.46
+  },
+  {
+   "t": "と",
+   "x": 350.638,
+   "y": 51.368,
+   "size": 8.46
+  },
+  {
+   "t": "。",
+   "x": 358.918,
+   "y": 51.368,
+   "size": 8.46
+  }
+ ],
+ "fixed_text_vocabulary": [
+  "避難器具設備記録表（避難はしご）",
+  "Ｎｏ.",
+  "物件名",
+  "判定",
+  "型式等標識",
+  "操作",
+  "部屋吊り下開口部",
+  "説",
+  "階設置場所種別器具本体支持部材面積避難空地格納箱標備考",
+  "製造長さ",
+  "番号げ金具明",
+  "メーカー型式番号",
+  "識",
+  "年㎡以上",
+  "mcm×cm板",
+  "判定欄は、良好の場合には○印、不良の場合には×印、措置済みには印を記入すること。"
+ ]
+}

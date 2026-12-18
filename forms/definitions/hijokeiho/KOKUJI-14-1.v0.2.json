@@ -1,0 +1,5627 @@
+{
+ "form_id": "KOKUJI-14-1",
+ "title": "非常警報器具及び設備点検票（その１）",
+ "legal_basis": "平成14年消防庁告示第14号 別記様式第14（その1）",
+ "family": "設備様式",
+ "equipment": "非常警報器具及び設備",
+ "links": [],
+ "lineage": "Microsoft Print To PDF 系・配置B（全体が x −8.40pt 平行移動）の原本1件を、x +8.40 で配置A に換算した座標（枠左端 x=36.48、用紙 595.32×841.92）。換算の検証: 同じファイルの消火器具3型で、既存定義（配置A）と罫線・固定文字が全て一致",
+ "geometry_status": "取得済み（2026-12-18、Claude Code。実際の点検ファイル1件の実測。§4 の手順のうちホールドアウト照合を除く）。座標源が1件だけのため、別物件での照合（罫線・印字の一致確認）は未実施。open_questions を参照",
+ "$comment": "非常警報器具及び設備点検票（その１）の帳票定義。v0.2：実際の点検ファイル1件の実測で座標を確定（配置B を配置A に換算）。別物件での照合は未実施",
+ "fields": [
+  {
+   "id": "site_name",
+   "label": "名称",
+   "input_type": "文字",
+   "layer": "L2",
+   "source": "物件台帳",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    87.24,
+    739.56,
+    380.28,
+    761.88
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "fire_manager",
+   "label": "防火管理者",
+   "input_type": "文字",
+   "layer": "L2",
+   "source": "物件台帳",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    422.04,
+    739.56,
+    533.64,
+    761.88
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "site_address",
+   "label": "所在",
+   "input_type": "文字",
+   "layer": "L2",
+   "source": "物件台帳",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    87.24,
+    716.88,
+    380.28,
+    739.56
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "witness",
+   "label": "立会者",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    422.04,
+    716.88,
+    533.64,
+    739.56
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "inspect_from",
+   "label": "点検年月日（自）",
+   "input_type": "日付",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "parts": [
+    "year",
+    "month",
+    "day"
+   ],
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    246.72,
+    699.6,
+    374.9,
+    716.88
+   ],
+   "note": "「（値）年（値）月（値）日～」の固定スロット並び（自火報その1と同じ）。矩形は～の手前まで",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "inspect_to",
+   "label": "点検年月日（至）",
+   "input_type": "日付",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "parts": [
+    "year",
+    "month",
+    "day"
+   ],
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    384.98,
+    699.6,
+    533.64,
+    716.88
+   ],
+   "note": "日付欄の～から後ろ",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "inspector_name",
+   "label": "点検者 氏名",
+   "input_type": "選択式",
+   "layer": "L3",
+   "allowed": [],
+   "allowed_from": "inspectors.name",
+   "source": "点検者台帳",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    87.24,
+    654.24,
+    185.52,
+    699.6
+   ],
+   "note": "選べる値は点検者台帳の在籍者の氏名（allowed_from）。欄の左上に「氏名」が印字されている",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "company_name_tel",
+   "label": "点検者 所属会社 社名・TEL",
+   "input_type": "固定・自動",
+   "layer": "L2",
+   "source": "自社情報",
+   "from_ledger": "{company.name} TEL {company.tel}",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    246.72,
+    676.92,
+    533.64,
+    699.6
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "company_address",
+   "label": "点検者 所属会社 住所",
+   "input_type": "固定・自動",
+   "layer": "L2",
+   "source": "自社情報",
+   "from_ledger": "{company.address}",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    246.72,
+    654.24,
+    533.64,
+    676.92
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "console_maker",
+   "label": "操作部・複合装置 製造者名",
+   "input_type": "文字",
+   "layer": "L2",
+   "source": "設備台帳",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    136.2,
+    636.96,
+    314.04,
+    654.24
+   ],
+   "note": "欄の左に「製造者名」が印字されている（仕切り線なし）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "console_model",
+   "label": "操作部・複合装置 型式等",
+   "input_type": "文字",
+   "layer": "L2",
+   "source": "設備台帳",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    136.2,
+    621.12,
+    314.04,
+    636.96
+   ],
+   "note": "欄の左に「型式等」が印字されている（仕切り線なし）。型式・年製を1欄に連続記入する",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "amp_maker",
+   "label": "増幅器 製造者名",
+   "input_type": "文字",
+   "layer": "L2",
+   "source": "設備台帳",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    363.72,
+    636.96,
+    533.64,
+    654.24
+   ],
+   "note": "欄の左に「製造者名」が印字されている（仕切り線なし）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "amp_model",
+   "label": "増幅器 型式等",
+   "input_type": "文字",
+   "layer": "L2",
+   "source": "設備台帳",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    363.72,
+    621.12,
+    533.64,
+    636.96
+   ],
+   "note": "欄の左に「型式等」が印字されている（仕切り線なし）。型式・年製を1欄に連続記入する",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r01_content",
+   "label": "非常電源（内蔵型） 外形 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    204.96,
+    555.24,
+    313.32,
+    571.44
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r01_judge",
+   "label": "非常電源（内蔵型） 外形 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    313.32,
+    555.24,
+    351.84,
+    571.44
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r01_defect",
+   "label": "非常電源（内蔵型） 外形 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    351.84,
+    555.24,
+    440.76,
+    571.44
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r01_action",
+   "label": "非常電源（内蔵型） 外形 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    440.76,
+    555.24,
+    533.28,
+    571.44
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r02_content",
+   "label": "非常電源（内蔵型） 表示 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    204.96,
+    538.68,
+    313.32,
+    555.24
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r02_judge",
+   "label": "非常電源（内蔵型） 表示 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    313.32,
+    538.68,
+    351.84,
+    555.24
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r02_defect",
+   "label": "非常電源（内蔵型） 表示 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    351.84,
+    538.68,
+    440.76,
+    555.24
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r02_action",
+   "label": "非常電源（内蔵型） 表示 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    440.76,
+    538.68,
+    533.28,
+    555.24
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r03_content",
+   "label": "非常電源（内蔵型） 端子電圧 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    204.96,
+    522.12,
+    313.32,
+    538.68
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r03_judge",
+   "label": "非常電源（内蔵型） 端子電圧 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    313.32,
+    522.12,
+    351.84,
+    538.68
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r03_defect",
+   "label": "非常電源（内蔵型） 端子電圧 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    351.84,
+    522.12,
+    440.76,
+    538.68
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r03_action",
+   "label": "非常電源（内蔵型） 端子電圧 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    440.76,
+    522.12,
+    533.28,
+    538.68
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r04_content",
+   "label": "非常電源（内蔵型） 切替装置 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    204.96,
+    505.56,
+    313.32,
+    522.12
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r04_judge",
+   "label": "非常電源（内蔵型） 切替装置 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    313.32,
+    505.56,
+    351.84,
+    522.12
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r04_defect",
+   "label": "非常電源（内蔵型） 切替装置 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    351.84,
+    505.56,
+    440.76,
+    522.12
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r04_action",
+   "label": "非常電源（内蔵型） 切替装置 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    440.76,
+    505.56,
+    533.28,
+    522.12
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r05_content",
+   "label": "非常電源（内蔵型） 充電装置 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    204.96,
+    489.36,
+    313.32,
+    505.56
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r05_judge",
+   "label": "非常電源（内蔵型） 充電装置 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    313.32,
+    489.36,
+    351.84,
+    505.56
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r05_defect",
+   "label": "非常電源（内蔵型） 充電装置 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    351.84,
+    489.36,
+    440.76,
+    505.56
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r05_action",
+   "label": "非常電源（内蔵型） 充電装置 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    440.76,
+    489.36,
+    533.28,
+    505.56
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r06_content",
+   "label": "非常電源（内蔵型） 結線接続 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    204.96,
+    472.8,
+    313.32,
+    489.36
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r06_judge",
+   "label": "非常電源（内蔵型） 結線接続 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    313.32,
+    472.8,
+    351.84,
+    489.36
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r06_defect",
+   "label": "非常電源（内蔵型） 結線接続 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    351.84,
+    472.8,
+    440.76,
+    489.36
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r06_action",
+   "label": "非常電源（内蔵型） 結線接続 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    440.76,
+    472.8,
+    533.28,
+    489.36
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r07_content",
+   "label": "非常ベル・自動式サイレン 起動装置 周囲の状況 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    204.96,
+    456.24,
+    313.32,
+    472.8
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r07_judge",
+   "label": "非常ベル・自動式サイレン 起動装置 周囲の状況 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    313.32,
+    456.24,
+    351.84,
+    472.8
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r07_defect",
+   "label": "非常ベル・自動式サイレン 起動装置 周囲の状況 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    351.84,
+    456.24,
+    440.76,
+    472.8
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r07_action",
+   "label": "非常ベル・自動式サイレン 起動装置 周囲の状況 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    440.76,
+    456.24,
+    533.28,
+    472.8
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r08_content",
+   "label": "非常ベル・自動式サイレン 起動装置 外形 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    204.96,
+    440.04,
+    313.32,
+    456.24
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r08_judge",
+   "label": "非常ベル・自動式サイレン 起動装置 外形 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    313.32,
+    440.04,
+    351.84,
+    456.24
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r08_defect",
+   "label": "非常ベル・自動式サイレン 起動装置 外形 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    351.84,
+    440.04,
+    440.76,
+    456.24
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r08_action",
+   "label": "非常ベル・自動式サイレン 起動装置 外形 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    440.76,
+    440.04,
+    533.28,
+    456.24
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r09_content",
+   "label": "非常ベル・自動式サイレン 起動装置 表示 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    204.96,
+    423.48,
+    313.32,
+    440.04
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r09_judge",
+   "label": "非常ベル・自動式サイレン 起動装置 表示 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    313.32,
+    423.48,
+    351.84,
+    440.04
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r09_defect",
+   "label": "非常ベル・自動式サイレン 起動装置 表示 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    351.84,
+    423.48,
+    440.76,
+    440.04
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r09_action",
+   "label": "非常ベル・自動式サイレン 起動装置 表示 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    440.76,
+    423.48,
+    533.28,
+    440.04
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r10_content",
+   "label": "非常ベル・自動式サイレン 起動装置 機能 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    204.96,
+    406.92,
+    313.32,
+    423.48
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r10_judge",
+   "label": "非常ベル・自動式サイレン 起動装置 機能 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    313.32,
+    406.92,
+    351.84,
+    423.48
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r10_defect",
+   "label": "非常ベル・自動式サイレン 起動装置 機能 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    351.84,
+    406.92,
+    440.76,
+    423.48
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r10_action",
+   "label": "非常ベル・自動式サイレン 起動装置 機能 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    440.76,
+    406.92,
+    533.28,
+    423.48
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r11_content",
+   "label": "非常ベル・自動式サイレン 操作部・複合装置 外形 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    204.96,
+    390.36,
+    313.32,
+    406.92
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r11_judge",
+   "label": "非常ベル・自動式サイレン 操作部・複合装置 外形 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    313.32,
+    390.36,
+    351.84,
+    406.92
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r11_defect",
+   "label": "非常ベル・自動式サイレン 操作部・複合装置 外形 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    351.84,
+    390.36,
+    440.76,
+    406.92
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r11_action",
+   "label": "非常ベル・自動式サイレン 操作部・複合装置 外形 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    440.76,
+    390.36,
+    533.28,
+    406.92
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r12_content",
+   "label": "非常ベル・自動式サイレン 操作部・複合装置 表示 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    204.96,
+    374.16,
+    313.32,
+    390.36
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r12_judge",
+   "label": "非常ベル・自動式サイレン 操作部・複合装置 表示 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    313.32,
+    374.16,
+    351.84,
+    390.36
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r12_defect",
+   "label": "非常ベル・自動式サイレン 操作部・複合装置 表示 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    351.84,
+    374.16,
+    440.76,
+    390.36
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r12_action",
+   "label": "非常ベル・自動式サイレン 操作部・複合装置 表示 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    440.76,
+    374.16,
+    533.28,
+    390.36
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r13_content",
+   "label": "非常ベル・自動式サイレン 操作部・複合装置 電圧計 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    204.96,
+    357.6,
+    313.32,
+    374.16
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r13_judge",
+   "label": "非常ベル・自動式サイレン 操作部・複合装置 電圧計 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    313.32,
+    357.6,
+    351.84,
+    374.16
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r13_defect",
+   "label": "非常ベル・自動式サイレン 操作部・複合装置 電圧計 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    351.84,
+    357.6,
+    440.76,
+    374.16
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r13_action",
+   "label": "非常ベル・自動式サイレン 操作部・複合装置 電圧計 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    440.76,
+    357.6,
+    533.28,
+    374.16
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r14_content",
+   "label": "非常ベル・自動式サイレン 操作部・複合装置 スイッチ類 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    204.96,
+    341.04,
+    313.32,
+    357.6
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r14_judge",
+   "label": "非常ベル・自動式サイレン 操作部・複合装置 スイッチ類 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    313.32,
+    341.04,
+    351.84,
+    357.6
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r14_defect",
+   "label": "非常ベル・自動式サイレン 操作部・複合装置 スイッチ類 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    351.84,
+    341.04,
+    440.76,
+    357.6
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r14_action",
+   "label": "非常ベル・自動式サイレン 操作部・複合装置 スイッチ類 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    440.76,
+    341.04,
+    533.28,
+    357.6
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r15_content",
+   "label": "非常ベル・自動式サイレン 操作部・複合装置 ヒューズ類 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    204.96,
+    324.84,
+    313.32,
+    341.04
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r15_judge",
+   "label": "非常ベル・自動式サイレン 操作部・複合装置 ヒューズ類 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    313.32,
+    324.84,
+    351.84,
+    341.04
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r15_defect",
+   "label": "非常ベル・自動式サイレン 操作部・複合装置 ヒューズ類 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    351.84,
+    324.84,
+    440.76,
+    341.04
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r15_action",
+   "label": "非常ベル・自動式サイレン 操作部・複合装置 ヒューズ類 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    440.76,
+    324.84,
+    533.28,
+    341.04
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r16_content",
+   "label": "非常ベル・自動式サイレン 操作部・複合装置 継電器 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    204.96,
+    308.28,
+    313.32,
+    324.84
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r16_judge",
+   "label": "非常ベル・自動式サイレン 操作部・複合装置 継電器 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    313.32,
+    308.28,
+    351.84,
+    324.84
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r16_defect",
+   "label": "非常ベル・自動式サイレン 操作部・複合装置 継電器 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    351.84,
+    308.28,
+    440.76,
+    324.84
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r16_action",
+   "label": "非常ベル・自動式サイレン 操作部・複合装置 継電器 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    440.76,
+    308.28,
+    533.28,
+    324.84
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r17_content",
+   "label": "非常ベル・自動式サイレン 操作部・複合装置 表示灯 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    204.96,
+    291.72,
+    313.32,
+    308.28
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r17_judge",
+   "label": "非常ベル・自動式サイレン 操作部・複合装置 表示灯 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    313.32,
+    291.72,
+    351.84,
+    308.28
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r17_defect",
+   "label": "非常ベル・自動式サイレン 操作部・複合装置 表示灯 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    351.84,
+    291.72,
+    440.76,
+    308.28
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r17_action",
+   "label": "非常ベル・自動式サイレン 操作部・複合装置 表示灯 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    440.76,
+    291.72,
+    533.28,
+    308.28
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r18_content",
+   "label": "非常ベル・自動式サイレン 操作部・複合装置 結線接続 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    204.96,
+    275.16,
+    313.32,
+    291.72
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r18_judge",
+   "label": "非常ベル・自動式サイレン 操作部・複合装置 結線接続 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    313.32,
+    275.16,
+    351.84,
+    291.72
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r18_defect",
+   "label": "非常ベル・自動式サイレン 操作部・複合装置 結線接続 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    351.84,
+    275.16,
+    440.76,
+    291.72
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r18_action",
+   "label": "非常ベル・自動式サイレン 操作部・複合装置 結線接続 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    440.76,
+    275.16,
+    533.28,
+    291.72
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r19_content",
+   "label": "非常ベル・自動式サイレン 操作部・複合装置 接地 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    204.96,
+    258.96,
+    313.32,
+    275.16
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r19_judge",
+   "label": "非常ベル・自動式サイレン 操作部・複合装置 接地 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    313.32,
+    258.96,
+    351.84,
+    275.16
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r19_defect",
+   "label": "非常ベル・自動式サイレン 操作部・複合装置 接地 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    351.84,
+    258.96,
+    440.76,
+    275.16
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r19_action",
+   "label": "非常ベル・自動式サイレン 操作部・複合装置 接地 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    440.76,
+    258.96,
+    533.28,
+    275.16
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r20_content",
+   "label": "非常ベル・自動式サイレン 操作部・複合装置 予備品等 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    204.96,
+    242.4,
+    313.32,
+    258.96
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r20_judge",
+   "label": "非常ベル・自動式サイレン 操作部・複合装置 予備品等 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    313.32,
+    242.4,
+    351.84,
+    258.96
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r20_defect",
+   "label": "非常ベル・自動式サイレン 操作部・複合装置 予備品等 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    351.84,
+    242.4,
+    440.76,
+    258.96
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r20_action",
+   "label": "非常ベル・自動式サイレン 操作部・複合装置 予備品等 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    440.76,
+    242.4,
+    533.28,
+    258.96
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r21_content",
+   "label": "非常ベル・自動式サイレン ベル・サイレン 外形 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    204.96,
+    225.84,
+    313.32,
+    242.4
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r21_judge",
+   "label": "非常ベル・自動式サイレン ベル・サイレン 外形 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    313.32,
+    225.84,
+    351.84,
+    242.4
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r21_defect",
+   "label": "非常ベル・自動式サイレン ベル・サイレン 外形 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    351.84,
+    225.84,
+    440.76,
+    242.4
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r21_action",
+   "label": "非常ベル・自動式サイレン ベル・サイレン 外形 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    440.76,
+    225.84,
+    533.28,
+    242.4
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r22_content",
+   "label": "非常ベル・自動式サイレン ベル・サイレン 取付状態 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    204.96,
+    209.64,
+    313.32,
+    225.84
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r22_judge",
+   "label": "非常ベル・自動式サイレン ベル・サイレン 取付状態 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    313.32,
+    209.64,
+    351.84,
+    225.84
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r22_defect",
+   "label": "非常ベル・自動式サイレン ベル・サイレン 取付状態 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    351.84,
+    209.64,
+    440.76,
+    225.84
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r22_action",
+   "label": "非常ベル・自動式サイレン ベル・サイレン 取付状態 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    440.76,
+    209.64,
+    533.28,
+    225.84
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r23_content",
+   "label": "非常ベル・自動式サイレン ベル・サイレン 音圧等 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    204.96,
+    193.08,
+    313.32,
+    209.64
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r23_judge",
+   "label": "非常ベル・自動式サイレン ベル・サイレン 音圧等 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    313.32,
+    193.08,
+    351.84,
+    209.64
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r23_defect",
+   "label": "非常ベル・自動式サイレン ベル・サイレン 音圧等 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    351.84,
+    193.08,
+    440.76,
+    209.64
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r23_action",
+   "label": "非常ベル・自動式サイレン ベル・サイレン 音圧等 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    440.76,
+    193.08,
+    533.28,
+    209.64
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r24_content",
+   "label": "非常ベル・自動式サイレン ベル・サイレン 鳴動方式 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    204.96,
+    176.52,
+    313.32,
+    193.08
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r24_judge",
+   "label": "非常ベル・自動式サイレン ベル・サイレン 鳴動方式 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    313.32,
+    176.52,
+    351.84,
+    193.08
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r24_defect",
+   "label": "非常ベル・自動式サイレン ベル・サイレン 鳴動方式 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    351.84,
+    176.52,
+    440.76,
+    193.08
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r24_action",
+   "label": "非常ベル・自動式サイレン ベル・サイレン 鳴動方式 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    440.76,
+    176.52,
+    533.28,
+    193.08
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r25_content",
+   "label": "非常ベル・自動式サイレン 表示灯 内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    204.96,
+    159.6,
+    313.32,
+    176.52
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r25_judge",
+   "label": "非常ベル・自動式サイレン 表示灯 判定",
+   "input_type": "記号",
+   "layer": "L3",
+   "judgment": true,
+   "allowed": [
+    "○",
+    "×",
+    "／"
+   ],
+   "capacity": {
+    "max_lines": 1,
+    "max_chars": 1
+   },
+   "rect": [
+    313.32,
+    159.6,
+    351.84,
+    176.52
+   ],
+   "note": "様式の備考: 正常は○印、不良は×印。／は該当なし（実帳票では／が記入される）",
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r25_defect",
+   "label": "非常ベル・自動式サイレン 表示灯 不良内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    351.84,
+    159.6,
+    440.76,
+    176.52
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  },
+  {
+   "id": "r25_action",
+   "label": "非常ベル・自動式サイレン 表示灯 措置内容",
+   "input_type": "文字",
+   "layer": "L3",
+   "source": "点検ごとに入力",
+   "capacity": {
+    "max_lines": 1
+   },
+   "rect": [
+    440.76,
+    159.6,
+    533.28,
+    176.52
+   ],
+   "font_size": 10.08,
+   "coord_status": "確定"
+  }
+ ],
+ "rules": [
+  {
+   "id": "r01-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r01_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r01_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r02-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r02_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r02_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r03-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r03_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r03_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r04-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r04_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r04_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r05-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r05_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r05_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r06-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r06_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r06_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r07-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r07_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r07_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r08-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r08_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r08_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r09-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r09_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r09_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r10-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r10_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r10_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r11-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r11_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r11_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r12-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r12_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r12_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r13-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r13_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r13_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r14-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r14_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r14_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r15-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r15_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r15_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r16-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r16_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r16_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r17-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r17_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r17_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r18-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r18_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r18_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r19-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r19_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r19_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r20-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r20_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r20_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r21-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r21_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r21_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r22-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r22_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r22_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r23-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r23_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r23_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r24-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r24_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r24_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  },
+  {
+   "id": "r25-defect-required",
+   "kind": "required_if",
+   "if": {
+    "field": "r25_judge",
+    "in": [
+     "×"
+    ]
+   },
+   "then": "r25_defect",
+   "reason": "判定が×（不良）のため、不良内容が必須（様式の備考）"
+  }
+ ],
+ "not_fields": [
+  {
+   "label": "点検種別（機器・総合）",
+   "reason": "原本で印字（自火報その1と同じ扱い）。値として変動しない"
+  },
+  {
+   "label": "点検設備名（操作部・複合装置／増幅器）",
+   "reason": "印字済みの見出し"
+  }
+ ],
+ "open_questions": [
+  "座標源が1件だけ（ホールドアウト照合が未実施）。別物件の同じ様式で罫線・印字の一致を確かめるまで、配置の取り違えに注意（議題 20261217）",
+  "配置B の原本を +8.40pt で配置A に換算した。罫線は消火器具3型で完全一致を確認済みだが、この様式そのものの配置A 原本はまだ見ていない",
+  "欄内の印字ラベル（単位・選択肢・年月日・氏名 等）は語の一覧で明示的に戻した（照合ではなく目視）。原本の版違いで印字が変わる場合は別版にする"
+ ],
+ "changelog": [
+  {
+   "version": "0.2",
+   "date": "2026-12-18",
+   "change": "初版（全設備への拡大、Claude Code）。欄の意味・入力形式・判定ルールと座標を、実際の点検ファイル1件の実測から同時に作成（v0.1 相当の座標なし版は作らない）。点検者は台帳から（allowed_from）、所属会社は台帳の会社情報から（from_ledger）"
+  }
+ ],
+ "version": "0.2",
+ "page_size": [
+  595.32,
+  841.92
+ ],
+ "lines": [
+  [
+   "h",
+   159.6,
+   36.48,
+   533.28,
+   0.72
+  ],
+  [
+   "h",
+   176.52,
+   56.64,
+   533.28,
+   0.36
+  ],
+  [
+   "h",
+   193.08,
+   76.44,
+   533.28,
+   0.36
+  ],
+  [
+   "h",
+   209.64,
+   76.44,
+   533.28,
+   0.36
+  ],
+  [
+   "h",
+   225.84,
+   76.44,
+   533.28,
+   0.36
+  ],
+  [
+   "h",
+   242.4,
+   56.64,
+   533.28,
+   0.36
+  ],
+  [
+   "h",
+   258.96,
+   76.44,
+   533.28,
+   0.36
+  ],
+  [
+   "h",
+   275.16,
+   76.44,
+   533.28,
+   0.36
+  ],
+  [
+   "h",
+   291.72,
+   76.44,
+   533.28,
+   0.36
+  ],
+  [
+   "h",
+   308.28,
+   76.44,
+   533.28,
+   0.36
+  ],
+  [
+   "h",
+   324.84,
+   76.44,
+   533.28,
+   0.36
+  ],
+  [
+   "h",
+   341.04,
+   76.44,
+   533.28,
+   0.36
+  ],
+  [
+   "h",
+   357.6,
+   76.44,
+   533.28,
+   0.36
+  ],
+  [
+   "h",
+   374.16,
+   76.44,
+   533.28,
+   0.36
+  ],
+  [
+   "h",
+   390.36,
+   76.44,
+   533.28,
+   0.36
+  ],
+  [
+   "h",
+   406.92,
+   56.64,
+   533.28,
+   0.36
+  ],
+  [
+   "h",
+   423.48,
+   76.44,
+   533.28,
+   0.36
+  ],
+  [
+   "h",
+   440.04,
+   76.44,
+   533.28,
+   0.36
+  ],
+  [
+   "h",
+   456.24,
+   76.44,
+   533.28,
+   0.36
+  ],
+  [
+   "h",
+   472.8,
+   36.48,
+   533.28,
+   0.36
+  ],
+  [
+   "h",
+   489.36,
+   56.64,
+   533.28,
+   0.36
+  ],
+  [
+   "h",
+   505.56,
+   56.64,
+   533.28,
+   0.36
+  ],
+  [
+   "h",
+   522.12,
+   56.64,
+   533.28,
+   0.36
+  ],
+  [
+   "h",
+   538.68,
+   56.64,
+   533.28,
+   0.36
+  ],
+  [
+   "h",
+   555.24,
+   56.64,
+   533.28,
+   0.36
+  ],
+  [
+   "h",
+   571.44,
+   36.48,
+   533.28,
+   0.36
+  ],
+  [
+   "h",
+   588.0,
+   36.48,
+   533.28,
+   0.36
+  ],
+  [
+   "h",
+   604.56,
+   204.96,
+   440.76,
+   0.36
+  ],
+  [
+   "h",
+   620.04,
+   36.48,
+   533.28,
+   0.36
+  ],
+  [
+   "h",
+   621.12,
+   36.48,
+   533.28,
+   0.36
+  ],
+  [
+   "h",
+   636.96,
+   136.2,
+   314.04,
+   0.36
+  ],
+  [
+   "h",
+   636.96,
+   363.72,
+   533.64,
+   0.36
+  ],
+  [
+   "h",
+   654.24,
+   36.48,
+   533.64,
+   0.36
+  ],
+  [
+   "h",
+   676.92,
+   246.72,
+   533.64,
+   0.36
+  ],
+  [
+   "h",
+   699.6,
+   36.48,
+   533.64,
+   0.36
+  ],
+  [
+   "h",
+   716.88,
+   36.48,
+   533.64,
+   0.36
+  ],
+  [
+   "h",
+   739.56,
+   36.48,
+   533.64,
+   0.36
+  ],
+  [
+   "h",
+   761.88,
+   36.48,
+   533.64,
+   0.36
+  ],
+  [
+   "h",
+   791.04,
+   36.48,
+   532.92,
+   0.72
+  ],
+  [
+   "v",
+   36.48,
+   159.6,
+   791.04,
+   0.72
+  ],
+  [
+   "v",
+   56.64,
+   159.6,
+   571.44,
+   0.36
+  ],
+  [
+   "v",
+   76.44,
+   176.52,
+   472.8,
+   0.36
+  ],
+  [
+   "v",
+   87.24,
+   621.12,
+   761.88,
+   0.36
+  ],
+  [
+   "v",
+   136.2,
+   621.12,
+   654.24,
+   0.36
+  ],
+  [
+   "v",
+   185.52,
+   654.24,
+   716.88,
+   0.36
+  ],
+  [
+   "v",
+   186.6,
+   654.24,
+   716.88,
+   0.36
+  ],
+  [
+   "v",
+   204.96,
+   159.6,
+   571.44,
+   0.36
+  ],
+  [
+   "v",
+   204.96,
+   588.0,
+   620.76,
+   0.36
+  ],
+  [
+   "v",
+   246.72,
+   654.24,
+   716.88,
+   0.36
+  ],
+  [
+   "v",
+   313.32,
+   159.6,
+   571.44,
+   0.36
+  ],
+  [
+   "v",
+   313.32,
+   588.0,
+   604.56,
+   0.36
+  ],
+  [
+   "v",
+   314.04,
+   620.76,
+   654.24,
+   0.36
+  ],
+  [
+   "v",
+   351.84,
+   159.6,
+   571.44,
+   0.36
+  ],
+  [
+   "v",
+   351.84,
+   588.0,
+   604.56,
+   0.36
+  ],
+  [
+   "v",
+   363.72,
+   620.04,
+   654.24,
+   0.36
+  ],
+  [
+   "v",
+   380.28,
+   716.88,
+   761.88,
+   0.36
+  ],
+  [
+   "v",
+   381.36,
+   716.88,
+   761.88,
+   0.36
+  ],
+  [
+   "v",
+   422.04,
+   716.88,
+   761.88,
+   0.36
+  ],
+  [
+   "v",
+   440.76,
+   159.6,
+   571.44,
+   0.36
+  ],
+  [
+   "v",
+   440.76,
+   588.0,
+   620.76,
+   0.36
+  ],
+  [
+   "v",
+   533.64,
+   159.6,
+   790.68,
+   0.72
+  ]
+ ],
+ "chars": [
+  {
+   "t": "別",
+   "x": 37.577,
+   "y": 793.922,
+   "size": 10.08
+  },
+  {
+   "t": "記",
+   "x": 47.657,
+   "y": 793.922,
+   "size": 10.08
+  },
+  {
+   "t": "様",
+   "x": 57.737,
+   "y": 793.922,
+   "size": 10.08
+  },
+  {
+   "t": "式",
+   "x": 68.22,
+   "y": 793.922,
+   "size": 10.08
+  },
+  {
+   "t": "第",
+   "x": 78.3,
+   "y": 793.922,
+   "size": 10.08
+  },
+  {
+   "t": "1",
+   "x": 88.38,
+   "y": 793.922,
+   "size": 10.08
+  },
+  {
+   "t": "4",
+   "x": 93.722,
+   "y": 793.922,
+   "size": 10.08
+  },
+  {
+   "t": "（",
+   "x": 487.2,
+   "y": 793.922,
+   "size": 10.08
+  },
+  {
+   "t": "そ",
+   "x": 496.877,
+   "y": 793.922,
+   "size": 10.08
+  },
+  {
+   "t": "の",
+   "x": 506.654,
+   "y": 793.922,
+   "size": 10.08
+  },
+  {
+   "t": "１",
+   "x": 516.331,
+   "y": 793.922,
+   "size": 10.08
+  },
+  {
+   "t": "）",
+   "x": 526.109,
+   "y": 793.922,
+   "size": 10.08
+  },
+  {
+   "t": "非",
+   "x": 145.2,
+   "y": 772.218,
+   "size": 11.88
+  },
+  {
+   "t": "常",
+   "x": 167.549,
+   "y": 772.218,
+   "size": 11.88
+  },
+  {
+   "t": "警",
+   "x": 189.898,
+   "y": 772.218,
+   "size": 11.88
+  },
+  {
+   "t": "報",
+   "x": 212.131,
+   "y": 772.218,
+   "size": 11.88
+  },
+  {
+   "t": "器",
+   "x": 234.48,
+   "y": 772.218,
+   "size": 11.88
+  },
+  {
+   "t": "具",
+   "x": 256.829,
+   "y": 772.218,
+   "size": 11.88
+  },
+  {
+   "t": "及",
+   "x": 279.178,
+   "y": 772.218,
+   "size": 11.88
+  },
+  {
+   "t": "び",
+   "x": 301.411,
+   "y": 772.218,
+   "size": 11.88
+  },
+  {
+   "t": "設",
+   "x": 323.76,
+   "y": 772.218,
+   "size": 11.88
+  },
+  {
+   "t": "備",
+   "x": 346.109,
+   "y": 772.218,
+   "size": 11.88
+  },
+  {
+   "t": "点",
+   "x": 368.458,
+   "y": 772.218,
+   "size": 11.88
+  },
+  {
+   "t": "検",
+   "x": 390.691,
+   "y": 772.218,
+   "size": 11.88
+  },
+  {
+   "t": "票",
+   "x": 413.04,
+   "y": 772.218,
+   "size": 11.88
+  },
+  {
+   "t": "名",
+   "x": 42.223,
+   "y": 747.105,
+   "size": 10.08
+  },
+  {
+   "t": "称",
+   "x": 72.463,
+   "y": 747.105,
+   "size": 10.08
+  },
+  {
+   "t": "防",
+   "x": 385.337,
+   "y": 752.145,
+   "size": 10.08
+  },
+  {
+   "t": "火",
+   "x": 407.614,
+   "y": 752.145,
+   "size": 10.08
+  },
+  {
+   "t": "管",
+   "x": 385.337,
+   "y": 742.065,
+   "size": 10.08
+  },
+  {
+   "t": "理",
+   "x": 396.526,
+   "y": 742.065,
+   "size": 10.08
+  },
+  {
+   "t": "者",
+   "x": 407.614,
+   "y": 742.065,
+   "size": 10.08
+  },
+  {
+   "t": "所",
+   "x": 42.223,
+   "y": 724.425,
+   "size": 10.08
+  },
+  {
+   "t": "在",
+   "x": 72.463,
+   "y": 724.425,
+   "size": 10.08
+  },
+  {
+   "t": "立",
+   "x": 385.346,
+   "y": 724.425,
+   "size": 10.08
+  },
+  {
+   "t": "会",
+   "x": 396.434,
+   "y": 724.425,
+   "size": 10.08
+  },
+  {
+   "t": "者",
+   "x": 407.623,
+   "y": 724.425,
+   "size": 10.08
+  },
+  {
+   "t": "点",
+   "x": 42.223,
+   "y": 705.013,
+   "size": 10.08
+  },
+  {
+   "t": "検",
+   "x": 52.303,
+   "y": 705.013,
+   "size": 10.08
+  },
+  {
+   "t": "種",
+   "x": 62.383,
+   "y": 705.013,
+   "size": 10.08
+  },
+  {
+   "t": "別",
+   "x": 72.463,
+   "y": 705.013,
+   "size": 10.08
+  },
+  {
+   "t": "機",
+   "x": 97.26,
+   "y": 705.013,
+   "size": 10.08
+  },
+  {
+   "t": "器",
+   "x": 114.598,
+   "y": 705.013,
+   "size": 10.08
+  },
+  {
+   "t": "・",
+   "x": 131.834,
+   "y": 705.013,
+   "size": 10.08
+  },
+  {
+   "t": "総",
+   "x": 149.172,
+   "y": 705.013,
+   "size": 10.08
+  },
+  {
+   "t": "合",
+   "x": 166.409,
+   "y": 705.013,
+   "size": 10.08
+  },
+  {
+   "t": "点",
+   "x": 189.794,
+   "y": 705.013,
+   "size": 10.08
+  },
+  {
+   "t": "検",
+   "x": 200.278,
+   "y": 705.013,
+   "size": 10.08
+  },
+  {
+   "t": "年",
+   "x": 211.063,
+   "y": 705.013,
+   "size": 10.08
+  },
+  {
+   "t": "月",
+   "x": 221.546,
+   "y": 705.013,
+   "size": 10.08
+  },
+  {
+   "t": "日",
+   "x": 232.332,
+   "y": 705.013,
+   "size": 10.08
+  },
+  {
+   "t": "点",
+   "x": 42.223,
+   "y": 673.316,
+   "size": 10.08
+  },
+  {
+   "t": "検",
+   "x": 57.343,
+   "y": 673.316,
+   "size": 10.08
+  },
+  {
+   "t": "者",
+   "x": 72.463,
+   "y": 673.316,
+   "size": 10.08
+  },
+  {
+   "t": "点",
+   "x": 191.651,
+   "y": 680.876,
+   "size": 10.08
+  },
+  {
+   "t": "検",
+   "x": 211.106,
+   "y": 680.876,
+   "size": 10.08
+  },
+  {
+   "t": "者",
+   "x": 230.56,
+   "y": 680.876,
+   "size": 10.08
+  },
+  {
+   "t": "所",
+   "x": 191.651,
+   "y": 666.111,
+   "size": 10.08
+  },
+  {
+   "t": "属",
+   "x": 204.654,
+   "y": 666.111,
+   "size": 10.08
+  },
+  {
+   "t": "会",
+   "x": 217.557,
+   "y": 666.111,
+   "size": 10.08
+  },
+  {
+   "t": "社",
+   "x": 230.56,
+   "y": 666.111,
+   "size": 10.08
+  },
+  {
+   "t": "点",
+   "x": 42.223,
+   "y": 640.556,
+   "size": 10.08
+  },
+  {
+   "t": "検",
+   "x": 71.758,
+   "y": 640.556,
+   "size": 10.08
+  },
+  {
+   "t": "設",
+   "x": 42.223,
+   "y": 626.893,
+   "size": 10.08
+  },
+  {
+   "t": "備",
+   "x": 56.94,
+   "y": 626.893,
+   "size": 10.08
+  },
+  {
+   "t": "名",
+   "x": 71.758,
+   "y": 626.893,
+   "size": 10.08
+  },
+  {
+   "t": "操",
+   "x": 93.017,
+   "y": 640.556,
+   "size": 10.08
+  },
+  {
+   "t": "作",
+   "x": 102.391,
+   "y": 640.556,
+   "size": 10.08
+  },
+  {
+   "t": "部",
+   "x": 111.766,
+   "y": 640.556,
+   "size": 10.08
+  },
+  {
+   "t": "・",
+   "x": 121.14,
+   "y": 640.556,
+   "size": 10.08
+  },
+  {
+   "t": "複",
+   "x": 93.017,
+   "y": 626.893,
+   "size": 10.08
+  },
+  {
+   "t": "合",
+   "x": 102.391,
+   "y": 626.893,
+   "size": 10.08
+  },
+  {
+   "t": "装",
+   "x": 111.766,
+   "y": 626.893,
+   "size": 10.08
+  },
+  {
+   "t": "置",
+   "x": 121.14,
+   "y": 626.893,
+   "size": 10.08
+  },
+  {
+   "t": "増",
+   "x": 319.817,
+   "y": 633.705,
+   "size": 10.08
+  },
+  {
+   "t": "幅",
+   "x": 333.828,
+   "y": 633.705,
+   "size": 10.08
+  },
+  {
+   "t": "器",
+   "x": 348.242,
+   "y": 633.705,
+   "size": 10.08
+  },
+  {
+   "t": "点",
+   "x": 78.96,
+   "y": 600.591,
+   "size": 10.08
+  },
+  {
+   "t": "検",
+   "x": 103.454,
+   "y": 600.591,
+   "size": 10.08
+  },
+  {
+   "t": "項",
+   "x": 127.949,
+   "y": 600.591,
+   "size": 10.08
+  },
+  {
+   "t": "目",
+   "x": 152.443,
+   "y": 600.591,
+   "size": 10.08
+  },
+  {
+   "t": "点",
+   "x": 259.691,
+   "y": 608.899,
+   "size": 10.08
+  },
+  {
+   "t": "検",
+   "x": 298.6,
+   "y": 608.899,
+   "size": 10.08
+  },
+  {
+   "t": "結",
+   "x": 337.408,
+   "y": 608.899,
+   "size": 10.08
+  },
+  {
+   "t": "果",
+   "x": 376.317,
+   "y": 608.899,
+   "size": 10.08
+  },
+  {
+   "t": "措",
+   "x": 455.897,
+   "y": 600.591,
+   "size": 10.08
+  },
+  {
+   "t": "置",
+   "x": 473.134,
+   "y": 600.591,
+   "size": 10.08
+  },
+  {
+   "t": "内",
+   "x": 490.471,
+   "y": 600.591,
+   "size": 10.08
+  },
+  {
+   "t": "容",
+   "x": 507.708,
+   "y": 600.591,
+   "size": 10.08
+  },
+  {
+   "t": "種",
+   "x": 212.52,
+   "y": 592.676,
+   "size": 10.08
+  },
+  {
+   "t": "別",
+   "x": 223.003,
+   "y": 592.676,
+   "size": 10.08
+  },
+  {
+   "t": "・",
+   "x": 233.386,
+   "y": 592.676,
+   "size": 10.08
+  },
+  {
+   "t": "容",
+   "x": 243.869,
+   "y": 592.676,
+   "size": 10.08
+  },
+  {
+   "t": "量",
+   "x": 254.251,
+   "y": 592.676,
+   "size": 10.08
+  },
+  {
+   "t": "等",
+   "x": 264.734,
+   "y": 592.676,
+   "size": 10.08
+  },
+  {
+   "t": "の",
+   "x": 275.117,
+   "y": 592.676,
+   "size": 10.08
+  },
+  {
+   "t": "内",
+   "x": 285.6,
+   "y": 592.676,
+   "size": 10.08
+  },
+  {
+   "t": "容",
+   "x": 296.083,
+   "y": 592.676,
+   "size": 10.08
+  },
+  {
+   "t": "判",
+   "x": 320.88,
+   "y": 592.676,
+   "size": 10.08
+  },
+  {
+   "t": "定",
+   "x": 334.589,
+   "y": 592.676,
+   "size": 10.08
+  },
+  {
+   "t": "不",
+   "x": 365.534,
+   "y": 592.676,
+   "size": 10.08
+  },
+  {
+   "t": "良",
+   "x": 382.771,
+   "y": 592.676,
+   "size": 10.08
+  },
+  {
+   "t": "内",
+   "x": 400.109,
+   "y": 592.676,
+   "size": 10.08
+  },
+  {
+   "t": "容",
+   "x": 417.346,
+   "y": 592.676,
+   "size": 10.08
+  },
+  {
+   "t": "機",
+   "x": 205.314,
+   "y": 576.139,
+   "size": 10.08
+  },
+  {
+   "t": "器",
+   "x": 255.009,
+   "y": 576.139,
+   "size": 10.08
+  },
+  {
+   "t": "点",
+   "x": 304.703,
+   "y": 576.139,
+   "size": 10.08
+  },
+  {
+   "t": "検",
+   "x": 354.398,
+   "y": 576.139,
+   "size": 10.08
+  },
+  {
+   "t": "非",
+   "x": 41.672,
+   "y": 558.814,
+   "size": 10.08
+  },
+  {
+   "t": "常",
+   "x": 41.672,
+   "y": 548.734,
+   "size": 10.08
+  },
+  {
+   "t": "電",
+   "x": 41.672,
+   "y": 538.654,
+   "size": 10.08
+  },
+  {
+   "t": "源",
+   "x": 41.672,
+   "y": 528.574,
+   "size": 10.08
+  },
+  {
+   "t": "（",
+   "x": 41.672,
+   "y": 518.494,
+   "size": 10.08
+  },
+  {
+   "t": "内",
+   "x": 41.672,
+   "y": 508.414,
+   "size": 10.08
+  },
+  {
+   "t": "蔵",
+   "x": 41.672,
+   "y": 498.334,
+   "size": 10.08
+  },
+  {
+   "t": "型",
+   "x": 41.672,
+   "y": 488.254,
+   "size": 10.08
+  },
+  {
+   "t": "）",
+   "x": 41.672,
+   "y": 477.771,
+   "size": 10.08
+  },
+  {
+   "t": "外",
+   "x": 62.383,
+   "y": 559.562,
+   "size": 10.08
+  },
+  {
+   "t": "形",
+   "x": 189.492,
+   "y": 559.562,
+   "size": 10.08
+  },
+  {
+   "t": "表",
+   "x": 62.383,
+   "y": 543.379,
+   "size": 10.08
+  },
+  {
+   "t": "示",
+   "x": 189.492,
+   "y": 543.379,
+   "size": 10.08
+  },
+  {
+   "t": "端",
+   "x": 62.383,
+   "y": 526.802,
+   "size": 10.08
+  },
+  {
+   "t": "子",
+   "x": 104.518,
+   "y": 526.802,
+   "size": 10.08
+  },
+  {
+   "t": "電",
+   "x": 146.954,
+   "y": 526.802,
+   "size": 10.08
+  },
+  {
+   "t": "圧",
+   "x": 189.089,
+   "y": 526.802,
+   "size": 10.08
+  },
+  {
+   "t": "切",
+   "x": 62.383,
+   "y": 510.225,
+   "size": 10.08
+  },
+  {
+   "t": "替",
+   "x": 104.518,
+   "y": 510.225,
+   "size": 10.08
+  },
+  {
+   "t": "装",
+   "x": 146.954,
+   "y": 510.225,
+   "size": 10.08
+  },
+  {
+   "t": "置",
+   "x": 189.089,
+   "y": 510.225,
+   "size": 10.08
+  },
+  {
+   "t": "充",
+   "x": 62.383,
+   "y": 493.688,
+   "size": 10.08
+  },
+  {
+   "t": "電",
+   "x": 104.518,
+   "y": 493.688,
+   "size": 10.08
+  },
+  {
+   "t": "装",
+   "x": 146.954,
+   "y": 493.688,
+   "size": 10.08
+  },
+  {
+   "t": "置",
+   "x": 189.089,
+   "y": 493.688,
+   "size": 10.08
+  },
+  {
+   "t": "結",
+   "x": 62.383,
+   "y": 477.465,
+   "size": 10.08
+  },
+  {
+   "t": "線",
+   "x": 104.518,
+   "y": 477.465,
+   "size": 10.08
+  },
+  {
+   "t": "接",
+   "x": 146.954,
+   "y": 477.465,
+   "size": 10.08
+  },
+  {
+   "t": "続",
+   "x": 189.089,
+   "y": 477.465,
+   "size": 10.08
+  },
+  {
+   "t": "非",
+   "x": 41.672,
+   "y": 424.191,
+   "size": 10.08
+  },
+  {
+   "t": "常",
+   "x": 41.672,
+   "y": 404.031,
+   "size": 10.08
+  },
+  {
+   "t": "ベ",
+   "x": 41.672,
+   "y": 383.871,
+   "size": 10.08
+  },
+  {
+   "t": "ル",
+   "x": 41.672,
+   "y": 363.307,
+   "size": 10.08
+  },
+  {
+   "t": "・",
+   "x": 41.672,
+   "y": 343.147,
+   "size": 10.08
+  },
+  {
+   "t": "自",
+   "x": 41.672,
+   "y": 322.987,
+   "size": 10.08
+  },
+  {
+   "t": "動",
+   "x": 41.672,
+   "y": 302.525,
+   "size": 10.08
+  },
+  {
+   "t": "式",
+   "x": 41.672,
+   "y": 282.365,
+   "size": 10.08
+  },
+  {
+   "t": "サ",
+   "x": 41.672,
+   "y": 262.205,
+   "size": 10.08
+  },
+  {
+   "t": "イ",
+   "x": 41.672,
+   "y": 241.642,
+   "size": 10.08
+  },
+  {
+   "t": "レ",
+   "x": 41.672,
+   "y": 221.482,
+   "size": 10.08
+  },
+  {
+   "t": "ン",
+   "x": 41.672,
+   "y": 201.322,
+   "size": 10.08
+  },
+  {
+   "t": "起",
+   "x": 61.832,
+   "y": 452.974,
+   "size": 10.08
+  },
+  {
+   "t": "動",
+   "x": 61.832,
+   "y": 441.785,
+   "size": 10.08
+  },
+  {
+   "t": "装",
+   "x": 61.832,
+   "y": 430.697,
+   "size": 10.08
+  },
+  {
+   "t": "置",
+   "x": 61.832,
+   "y": 419.508,
+   "size": 10.08
+  },
+  {
+   "t": "周",
+   "x": 82.189,
+   "y": 460.928,
+   "size": 10.08
+  },
+  {
+   "t": "囲",
+   "x": 108.8,
+   "y": 460.928,
+   "size": 10.08
+  },
+  {
+   "t": "の",
+   "x": 135.814,
+   "y": 460.928,
+   "size": 10.08
+  },
+  {
+   "t": "状",
+   "x": 162.426,
+   "y": 460.928,
+   "size": 10.08
+  },
+  {
+   "t": "況",
+   "x": 189.44,
+   "y": 460.928,
+   "size": 10.08
+  },
+  {
+   "t": "外",
+   "x": 82.189,
+   "y": 444.351,
+   "size": 10.08
+  },
+  {
+   "t": "形",
+   "x": 189.44,
+   "y": 444.351,
+   "size": 10.08
+  },
+  {
+   "t": "表",
+   "x": 82.189,
+   "y": 428.168,
+   "size": 10.08
+  },
+  {
+   "t": "示",
+   "x": 189.44,
+   "y": 428.168,
+   "size": 10.08
+  },
+  {
+   "t": "機",
+   "x": 82.189,
+   "y": 411.591,
+   "size": 10.08
+  },
+  {
+   "t": "能",
+   "x": 189.44,
+   "y": 411.591,
+   "size": 10.08
+  },
+  {
+   "t": "操",
+   "x": 61.832,
+   "y": 387.099,
+   "size": 10.08
+  },
+  {
+   "t": "作",
+   "x": 61.832,
+   "y": 368.351,
+   "size": 10.08
+  },
+  {
+   "t": "部",
+   "x": 61.832,
+   "y": 349.299,
+   "size": 10.08
+  },
+  {
+   "t": "・",
+   "x": 61.832,
+   "y": 330.551,
+   "size": 10.08
+  },
+  {
+   "t": "複",
+   "x": 61.832,
+   "y": 311.499,
+   "size": 10.08
+  },
+  {
+   "t": "合",
+   "x": 61.832,
+   "y": 292.751,
+   "size": 10.08
+  },
+  {
+   "t": "装",
+   "x": 61.832,
+   "y": 273.699,
+   "size": 10.08
+  },
+  {
+   "t": "置",
+   "x": 61.832,
+   "y": 254.951,
+   "size": 10.08
+  },
+  {
+   "t": "外",
+   "x": 82.189,
+   "y": 395.053,
+   "size": 10.08
+  },
+  {
+   "t": "形",
+   "x": 189.44,
+   "y": 395.053,
+   "size": 10.08
+  },
+  {
+   "t": "表",
+   "x": 82.189,
+   "y": 378.476,
+   "size": 10.08
+  },
+  {
+   "t": "示",
+   "x": 189.44,
+   "y": 378.476,
+   "size": 10.08
+  },
+  {
+   "t": "電",
+   "x": 82.189,
+   "y": 362.293,
+   "size": 10.08
+  },
+  {
+   "t": "圧",
+   "x": 135.814,
+   "y": 362.293,
+   "size": 10.08
+  },
+  {
+   "t": "計",
+   "x": 189.44,
+   "y": 362.293,
+   "size": 10.08
+  },
+  {
+   "t": "ス",
+   "x": 82.189,
+   "y": 345.716,
+   "size": 10.08
+  },
+  {
+   "t": "イ",
+   "x": 108.8,
+   "y": 345.716,
+   "size": 10.08
+  },
+  {
+   "t": "ッ",
+   "x": 135.814,
+   "y": 345.716,
+   "size": 10.08
+  },
+  {
+   "t": "チ",
+   "x": 162.426,
+   "y": 345.716,
+   "size": 10.08
+  },
+  {
+   "t": "類",
+   "x": 189.44,
+   "y": 345.716,
+   "size": 10.08
+  },
+  {
+   "t": "ヒ",
+   "x": 82.189,
+   "y": 329.179,
+   "size": 10.08
+  },
+  {
+   "t": "ュ",
+   "x": 108.8,
+   "y": 329.179,
+   "size": 10.08
+  },
+  {
+   "t": "ー",
+   "x": 135.814,
+   "y": 329.179,
+   "size": 10.08
+  },
+  {
+   "t": "ズ",
+   "x": 162.426,
+   "y": 329.179,
+   "size": 10.08
+  },
+  {
+   "t": "類",
+   "x": 189.44,
+   "y": 329.179,
+   "size": 10.08
+  },
+  {
+   "t": "継",
+   "x": 82.189,
+   "y": 312.956,
+   "size": 10.08
+  },
+  {
+   "t": "電",
+   "x": 135.814,
+   "y": 312.956,
+   "size": 10.08
+  },
+  {
+   "t": "器",
+   "x": 189.44,
+   "y": 312.956,
+   "size": 10.08
+  },
+  {
+   "t": "表",
+   "x": 82.189,
+   "y": 296.419,
+   "size": 10.08
+  },
+  {
+   "t": "示",
+   "x": 135.814,
+   "y": 296.419,
+   "size": 10.08
+  },
+  {
+   "t": "灯",
+   "x": 189.44,
+   "y": 296.419,
+   "size": 10.08
+  },
+  {
+   "t": "結",
+   "x": 82.189,
+   "y": 279.842,
+   "size": 10.08
+  },
+  {
+   "t": "線",
+   "x": 117.872,
+   "y": 279.842,
+   "size": 10.08
+  },
+  {
+   "t": "接",
+   "x": 153.454,
+   "y": 279.842,
+   "size": 10.08
+  },
+  {
+   "t": "続",
+   "x": 189.44,
+   "y": 279.842,
+   "size": 10.08
+  },
+  {
+   "t": "接",
+   "x": 82.189,
+   "y": 263.265,
+   "size": 10.08
+  },
+  {
+   "t": "地",
+   "x": 189.44,
+   "y": 263.265,
+   "size": 10.08
+  },
+  {
+   "t": "予",
+   "x": 82.189,
+   "y": 247.082,
+   "size": 10.08
+  },
+  {
+   "t": "備",
+   "x": 117.872,
+   "y": 247.082,
+   "size": 10.08
+  },
+  {
+   "t": "品",
+   "x": 153.454,
+   "y": 247.082,
+   "size": 10.08
+  },
+  {
+   "t": "等",
+   "x": 189.44,
+   "y": 247.082,
+   "size": 10.08
+  },
+  {
+   "t": "ベ",
+   "x": 61.832,
+   "y": 231.568,
+   "size": 10.08
+  },
+  {
+   "t": "ル",
+   "x": 61.832,
+   "y": 222.899,
+   "size": 10.08
+  },
+  {
+   "t": "・",
+   "x": 61.832,
+   "y": 214.331,
+   "size": 10.08
+  },
+  {
+   "t": "サ",
+   "x": 61.832,
+   "y": 205.663,
+   "size": 10.08
+  },
+  {
+   "t": "イ",
+   "x": 61.832,
+   "y": 196.994,
+   "size": 10.08
+  },
+  {
+   "t": "レ",
+   "x": 61.832,
+   "y": 188.325,
+   "size": 10.08
+  },
+  {
+   "t": "ン",
+   "x": 61.832,
+   "y": 179.757,
+   "size": 10.08
+  },
+  {
+   "t": "外",
+   "x": 82.189,
+   "y": 230.505,
+   "size": 10.08
+  },
+  {
+   "t": "形",
+   "x": 189.44,
+   "y": 230.505,
+   "size": 10.08
+  },
+  {
+   "t": "取",
+   "x": 82.189,
+   "y": 213.968,
+   "size": 10.08
+  },
+  {
+   "t": "付",
+   "x": 117.872,
+   "y": 213.968,
+   "size": 10.08
+  },
+  {
+   "t": "状",
+   "x": 153.454,
+   "y": 213.968,
+   "size": 10.08
+  },
+  {
+   "t": "態",
+   "x": 189.44,
+   "y": 213.968,
+   "size": 10.08
+  },
+  {
+   "t": "音",
+   "x": 82.189,
+   "y": 197.745,
+   "size": 10.08
+  },
+  {
+   "t": "圧",
+   "x": 135.814,
+   "y": 197.745,
+   "size": 10.08
+  },
+  {
+   "t": "等",
+   "x": 189.44,
+   "y": 197.745,
+   "size": 10.08
+  },
+  {
+   "t": "鳴",
+   "x": 82.189,
+   "y": 181.208,
+   "size": 10.08
+  },
+  {
+   "t": "動",
+   "x": 117.872,
+   "y": 181.208,
+   "size": 10.08
+  },
+  {
+   "t": "方",
+   "x": 153.454,
+   "y": 181.208,
+   "size": 10.08
+  },
+  {
+   "t": "式",
+   "x": 189.44,
+   "y": 181.208,
+   "size": 10.08
+  },
+  {
+   "t": "表",
+   "x": 62.383,
+   "y": 164.631,
+   "size": 10.08
+  },
+  {
+   "t": "示",
+   "x": 125.786,
+   "y": 164.631,
+   "size": 10.08
+  },
+  {
+   "t": "灯",
+   "x": 189.492,
+   "y": 164.631,
+   "size": 10.08
+  },
+  {
+   "t": "備",
+   "x": 36.109,
+   "y": 146.142,
+   "size": 9.0
+  },
+  {
+   "t": "考",
+   "x": 44.749,
+   "y": 146.142,
+   "size": 9.0
+  },
+  {
+   "t": "１",
+   "x": 62.806,
+   "y": 146.142,
+   "size": 9.0
+  },
+  {
+   "t": "こ",
+   "x": 80.778,
+   "y": 146.142,
+   "size": 9.0
+  },
+  {
+   "t": "の",
+   "x": 89.418,
+   "y": 146.142,
+   "size": 9.0
+  },
+  {
+   "t": "用",
+   "x": 98.403,
+   "y": 146.142,
+   "size": 9.0
+  },
+  {
+   "t": "紙",
+   "x": 107.389,
+   "y": 146.142,
+   "size": 9.0
+  },
+  {
+   "t": "の",
+   "x": 116.374,
+   "y": 146.142,
+   "size": 9.0
+  },
+  {
+   "t": "大",
+   "x": 125.446,
+   "y": 146.142,
+   "size": 9.0
+  },
+  {
+   "t": "き",
+   "x": 134.086,
+   "y": 146.142,
+   "size": 9.0
+  },
+  {
+   "t": "さ",
+   "x": 143.072,
+   "y": 146.142,
+   "size": 9.0
+  },
+  {
+   "t": "は",
+   "x": 152.058,
+   "y": 146.142,
+   "size": 9.0
+  },
+  {
+   "t": "、",
+   "x": 161.043,
+   "y": 146.142,
+   "size": 9.0
+  },
+  {
+   "t": "日",
+   "x": 170.029,
+   "y": 146.142,
+   "size": 9.0
+  },
+  {
+   "t": "本",
+   "x": 178.669,
+   "y": 146.142,
+   "size": 9.0
+  },
+  {
+   "t": "産",
+   "x": 187.654,
+   "y": 146.142,
+   "size": 9.0
+  },
+  {
+   "t": "業",
+   "x": 196.726,
+   "y": 146.142,
+   "size": 9.0
+  },
+  {
+   "t": "規",
+   "x": 205.712,
+   "y": 146.142,
+   "size": 9.0
+  },
+  {
+   "t": "格",
+   "x": 214.698,
+   "y": 146.142,
+   "size": 9.0
+  },
+  {
+   "t": "Ａ",
+   "x": 223.338,
+   "y": 146.142,
+   "size": 9.0
+  },
+  {
+   "t": "４",
+   "x": 232.323,
+   "y": 146.142,
+   "size": 9.0
+  },
+  {
+   "t": "と",
+   "x": 241.309,
+   "y": 146.142,
+   "size": 9.0
+  },
+  {
+   "t": "す",
+   "x": 250.294,
+   "y": 146.142,
+   "size": 9.0
+  },
+  {
+   "t": "る",
+   "x": 259.366,
+   "y": 146.142,
+   "size": 9.0
+  },
+  {
+   "t": "こ",
+   "x": 268.006,
+   "y": 146.142,
+   "size": 9.0
+  },
+  {
+   "t": "と",
+   "x": 276.992,
+   "y": 146.142,
+   "size": 9.0
+  },
+  {
+   "t": "。",
+   "x": 285.978,
+   "y": 146.142,
+   "size": 9.0
+  },
+  {
+   "t": "２",
+   "x": 62.806,
+   "y": 133.556,
+   "size": 9.0
+  },
+  {
+   "t": "種",
+   "x": 80.778,
+   "y": 133.556,
+   "size": 9.0
+  },
+  {
+   "t": "別",
+   "x": 89.418,
+   "y": 133.556,
+   "size": 9.0
+  },
+  {
+   "t": "・",
+   "x": 98.403,
+   "y": 133.556,
+   "size": 9.0
+  },
+  {
+   "t": "容",
+   "x": 107.389,
+   "y": 133.556,
+   "size": 9.0
+  },
+  {
+   "t": "量",
+   "x": 116.374,
+   "y": 133.556,
+   "size": 9.0
+  },
+  {
+   "t": "等",
+   "x": 125.446,
+   "y": 133.556,
+   "size": 9.0
+  },
+  {
+   "t": "の",
+   "x": 134.086,
+   "y": 133.556,
+   "size": 9.0
+  },
+  {
+   "t": "内",
+   "x": 143.072,
+   "y": 133.556,
+   "size": 9.0
+  },
+  {
+   "t": "容",
+   "x": 152.058,
+   "y": 133.556,
+   "size": 9.0
+  },
+  {
+   "t": "欄",
+   "x": 161.043,
+   "y": 133.556,
+   "size": 9.0
+  },
+  {
+   "t": "は",
+   "x": 170.029,
+   "y": 133.556,
+   "size": 9.0
+  },
+  {
+   "t": "、",
+   "x": 178.669,
+   "y": 133.556,
+   "size": 9.0
+  },
+  {
+   "t": "該",
+   "x": 187.654,
+   "y": 133.556,
+   "size": 9.0
+  },
+  {
+   "t": "当",
+   "x": 196.726,
+   "y": 133.556,
+   "size": 9.0
+  },
+  {
+   "t": "す",
+   "x": 205.712,
+   "y": 133.556,
+   "size": 9.0
+  },
+  {
+   "t": "る",
+   "x": 214.698,
+   "y": 133.556,
+   "size": 9.0
+  },
+  {
+   "t": "も",
+   "x": 223.338,
+   "y": 133.556,
+   "size": 9.0
+  },
+  {
+   "t": "の",
+   "x": 232.323,
+   "y": 133.556,
+   "size": 9.0
+  },
+  {
+   "t": "に",
+   "x": 241.309,
+   "y": 133.556,
+   "size": 9.0
+  },
+  {
+   "t": "つ",
+   "x": 250.294,
+   "y": 133.556,
+   "size": 9.0
+  },
+  {
+   "t": "い",
+   "x": 259.366,
+   "y": 133.556,
+   "size": 9.0
+  },
+  {
+   "t": "て",
+   "x": 268.006,
+   "y": 133.556,
+   "size": 9.0
+  },
+  {
+   "t": "記",
+   "x": 276.992,
+   "y": 133.556,
+   "size": 9.0
+  },
+  {
+   "t": "入",
+   "x": 285.978,
+   "y": 133.556,
+   "size": 9.0
+  },
+  {
+   "t": "す",
+   "x": 294.963,
+   "y": 133.556,
+   "size": 9.0
+  },
+  {
+   "t": "る",
+   "x": 303.949,
+   "y": 133.556,
+   "size": 9.0
+  },
+  {
+   "t": "こ",
+   "x": 312.589,
+   "y": 133.556,
+   "size": 9.0
+  },
+  {
+   "t": "と",
+   "x": 321.574,
+   "y": 133.556,
+   "size": 9.0
+  },
+  {
+   "t": "。",
+   "x": 330.646,
+   "y": 133.556,
+   "size": 9.0
+  },
+  {
+   "t": "３",
+   "x": 62.806,
+   "y": 120.97,
+   "size": 9.0
+  },
+  {
+   "t": "判",
+   "x": 80.778,
+   "y": 120.97,
+   "size": 9.0
+  },
+  {
+   "t": "定",
+   "x": 89.418,
+   "y": 120.97,
+   "size": 9.0
+  },
+  {
+   "t": "欄",
+   "x": 98.403,
+   "y": 120.97,
+   "size": 9.0
+  },
+  {
+   "t": "は",
+   "x": 107.389,
+   "y": 120.97,
+   "size": 9.0
+  },
+  {
+   "t": "、",
+   "x": 116.374,
+   "y": 120.97,
+   "size": 9.0
+  },
+  {
+   "t": "正",
+   "x": 125.446,
+   "y": 120.97,
+   "size": 9.0
+  },
+  {
+   "t": "常",
+   "x": 134.086,
+   "y": 120.97,
+   "size": 9.0
+  },
+  {
+   "t": "の",
+   "x": 143.072,
+   "y": 120.97,
+   "size": 9.0
+  },
+  {
+   "t": "場",
+   "x": 152.058,
+   "y": 120.97,
+   "size": 9.0
+  },
+  {
+   "t": "合",
+   "x": 161.043,
+   "y": 120.97,
+   "size": 9.0
+  },
+  {
+   "t": "は",
+   "x": 170.029,
+   "y": 120.97,
+   "size": 9.0
+  },
+  {
+   "t": "○",
+   "x": 178.669,
+   "y": 120.97,
+   "size": 9.0
+  },
+  {
+   "t": "印",
+   "x": 187.654,
+   "y": 120.97,
+   "size": 9.0
+  },
+  {
+   "t": "、",
+   "x": 196.726,
+   "y": 120.97,
+   "size": 9.0
+  },
+  {
+   "t": "不",
+   "x": 205.712,
+   "y": 120.97,
+   "size": 9.0
+  },
+  {
+   "t": "良",
+   "x": 214.698,
+   "y": 120.97,
+   "size": 9.0
+  },
+  {
+   "t": "の",
+   "x": 223.338,
+   "y": 120.97,
+   "size": 9.0
+  },
+  {
+   "t": "場",
+   "x": 232.323,
+   "y": 120.97,
+   "size": 9.0
+  },
+  {
+   "t": "合",
+   "x": 241.309,
+   "y": 120.97,
+   "size": 9.0
+  },
+  {
+   "t": "は",
+   "x": 250.294,
+   "y": 120.97,
+   "size": 9.0
+  },
+  {
+   "t": "×",
+   "x": 259.366,
+   "y": 120.97,
+   "size": 9.0
+  },
+  {
+   "t": "印",
+   "x": 268.006,
+   "y": 120.97,
+   "size": 9.0
+  },
+  {
+   "t": "を",
+   "x": 276.992,
+   "y": 120.97,
+   "size": 9.0
+  },
+  {
+   "t": "記",
+   "x": 285.978,
+   "y": 120.97,
+   "size": 9.0
+  },
+  {
+   "t": "入",
+   "x": 294.963,
+   "y": 120.97,
+   "size": 9.0
+  },
+  {
+   "t": "し",
+   "x": 303.949,
+   "y": 120.97,
+   "size": 9.0
+  },
+  {
+   "t": "、",
+   "x": 312.589,
+   "y": 120.97,
+   "size": 9.0
+  },
+  {
+   "t": "不",
+   "x": 321.574,
+   "y": 120.97,
+   "size": 9.0
+  },
+  {
+   "t": "良",
+   "x": 330.646,
+   "y": 120.97,
+   "size": 9.0
+  },
+  {
+   "t": "内",
+   "x": 339.632,
+   "y": 120.97,
+   "size": 9.0
+  },
+  {
+   "t": "容",
+   "x": 348.618,
+   "y": 120.97,
+   "size": 9.0
+  },
+  {
+   "t": "欄",
+   "x": 357.258,
+   "y": 120.97,
+   "size": 9.0
+  },
+  {
+   "t": "に",
+   "x": 366.243,
+   "y": 120.97,
+   "size": 9.0
+  },
+  {
+   "t": "そ",
+   "x": 375.229,
+   "y": 120.97,
+   "size": 9.0
+  },
+  {
+   "t": "の",
+   "x": 384.214,
+   "y": 120.97,
+   "size": 9.0
+  },
+  {
+   "t": "内",
+   "x": 393.286,
+   "y": 120.97,
+   "size": 9.0
+  },
+  {
+   "t": "容",
+   "x": 401.926,
+   "y": 120.97,
+   "size": 9.0
+  },
+  {
+   "t": "を",
+   "x": 410.912,
+   "y": 120.97,
+   "size": 9.0
+  },
+  {
+   "t": "記",
+   "x": 419.898,
+   "y": 120.97,
+   "size": 9.0
+  },
+  {
+   "t": "入",
+   "x": 428.883,
+   "y": 120.97,
+   "size": 9.0
+  },
+  {
+   "t": "す",
+   "x": 437.869,
+   "y": 120.97,
+   "size": 9.0
+  },
+  {
+   "t": "る",
+   "x": 446.509,
+   "y": 120.97,
+   "size": 9.0
+  },
+  {
+   "t": "こ",
+   "x": 455.494,
+   "y": 120.97,
+   "size": 9.0
+  },
+  {
+   "t": "と",
+   "x": 464.566,
+   "y": 120.97,
+   "size": 9.0
+  },
+  {
+   "t": "。",
+   "x": 473.552,
+   "y": 120.97,
+   "size": 9.0
+  },
+  {
+   "t": "４",
+   "x": 62.806,
+   "y": 108.349,
+   "size": 9.0
+  },
+  {
+   "t": "選",
+   "x": 80.778,
+   "y": 108.349,
+   "size": 9.0
+  },
+  {
+   "t": "択",
+   "x": 89.418,
+   "y": 108.349,
+   "size": 9.0
+  },
+  {
+   "t": "肢",
+   "x": 98.403,
+   "y": 108.349,
+   "size": 9.0
+  },
+  {
+   "t": "の",
+   "x": 107.389,
+   "y": 108.349,
+   "size": 9.0
+  },
+  {
+   "t": "あ",
+   "x": 116.374,
+   "y": 108.349,
+   "size": 9.0
+  },
+  {
+   "t": "る",
+   "x": 125.446,
+   "y": 108.349,
+   "size": 9.0
+  },
+  {
+   "t": "欄",
+   "x": 134.086,
+   "y": 108.349,
+   "size": 9.0
+  },
+  {
+   "t": "は",
+   "x": 143.072,
+   "y": 108.349,
+   "size": 9.0
+  },
+  {
+   "t": "、",
+   "x": 152.058,
+   "y": 108.349,
+   "size": 9.0
+  },
+  {
+   "t": "該",
+   "x": 161.043,
+   "y": 108.349,
+   "size": 9.0
+  },
+  {
+   "t": "当",
+   "x": 170.029,
+   "y": 108.349,
+   "size": 9.0
+  },
+  {
+   "t": "事",
+   "x": 178.669,
+   "y": 108.349,
+   "size": 9.0
+  },
+  {
+   "t": "項",
+   "x": 187.654,
+   "y": 108.349,
+   "size": 9.0
+  },
+  {
+   "t": "に",
+   "x": 196.726,
+   "y": 108.349,
+   "size": 9.0
+  },
+  {
+   "t": "○",
+   "x": 205.712,
+   "y": 108.349,
+   "size": 9.0
+  },
+  {
+   "t": "印",
+   "x": 214.698,
+   "y": 108.349,
+   "size": 9.0
+  },
+  {
+   "t": "を",
+   "x": 223.338,
+   "y": 108.349,
+   "size": 9.0
+  },
+  {
+   "t": "付",
+   "x": 232.323,
+   "y": 108.349,
+   "size": 9.0
+  },
+  {
+   "t": "す",
+   "x": 241.309,
+   "y": 108.349,
+   "size": 9.0
+  },
+  {
+   "t": "こ",
+   "x": 250.294,
+   "y": 108.349,
+   "size": 9.0
+  },
+  {
+   "t": "と",
+   "x": 259.366,
+   "y": 108.349,
+   "size": 9.0
+  },
+  {
+   "t": "。",
+   "x": 268.006,
+   "y": 108.349,
+   "size": 9.0
+  },
+  {
+   "t": "５",
+   "x": 62.806,
+   "y": 95.763,
+   "size": 9.0
+  },
+  {
+   "t": "措",
+   "x": 80.778,
+   "y": 95.763,
+   "size": 9.0
+  },
+  {
+   "t": "置",
+   "x": 89.418,
+   "y": 95.763,
+   "size": 9.0
+  },
+  {
+   "t": "内",
+   "x": 98.403,
+   "y": 95.763,
+   "size": 9.0
+  },
+  {
+   "t": "容",
+   "x": 107.389,
+   "y": 95.763,
+   "size": 9.0
+  },
+  {
+   "t": "欄",
+   "x": 116.374,
+   "y": 95.763,
+   "size": 9.0
+  },
+  {
+   "t": "に",
+   "x": 125.446,
+   "y": 95.763,
+   "size": 9.0
+  },
+  {
+   "t": "は",
+   "x": 134.086,
+   "y": 95.763,
+   "size": 9.0
+  },
+  {
+   "t": "、",
+   "x": 143.072,
+   "y": 95.763,
+   "size": 9.0
+  },
+  {
+   "t": "点",
+   "x": 152.058,
+   "y": 95.763,
+   "size": 9.0
+  },
+  {
+   "t": "検",
+   "x": 161.043,
+   "y": 95.763,
+   "size": 9.0
+  },
+  {
+   "t": "の",
+   "x": 170.029,
+   "y": 95.763,
+   "size": 9.0
+  },
+  {
+   "t": "際",
+   "x": 178.669,
+   "y": 95.763,
+   "size": 9.0
+  },
+  {
+   "t": "措",
+   "x": 187.654,
+   "y": 95.763,
+   "size": 9.0
+  },
+  {
+   "t": "置",
+   "x": 196.726,
+   "y": 95.763,
+   "size": 9.0
+  },
+  {
+   "t": "し",
+   "x": 205.712,
+   "y": 95.763,
+   "size": 9.0
+  },
+  {
+   "t": "た",
+   "x": 214.698,
+   "y": 95.763,
+   "size": 9.0
+  },
+  {
+   "t": "内",
+   "x": 223.338,
+   "y": 95.763,
+   "size": 9.0
+  },
+  {
+   "t": "容",
+   "x": 232.323,
+   "y": 95.763,
+   "size": 9.0
+  },
+  {
+   "t": "を",
+   "x": 241.309,
+   "y": 95.763,
+   "size": 9.0
+  },
+  {
+   "t": "記",
+   "x": 250.294,
+   "y": 95.763,
+   "size": 9.0
+  },
+  {
+   "t": "入",
+   "x": 259.366,
+   "y": 95.763,
+   "size": 9.0
+  },
+  {
+   "t": "す",
+   "x": 268.006,
+   "y": 95.763,
+   "size": 9.0
+  },
+  {
+   "t": "る",
+   "x": 276.992,
+   "y": 95.763,
+   "size": 9.0
+  },
+  {
+   "t": "こ",
+   "x": 285.978,
+   "y": 95.763,
+   "size": 9.0
+  },
+  {
+   "t": "と",
+   "x": 294.963,
+   "y": 95.763,
+   "size": 9.0
+  },
+  {
+   "t": "。",
+   "x": 303.949,
+   "y": 95.763,
+   "size": 9.0
+  },
+  {
+   "t": "年",
+   "x": 291.3,
+   "y": 705.013,
+   "size": 10.08
+  },
+  {
+   "t": "月",
+   "x": 328.092,
+   "y": 705.013,
+   "size": 10.08
+  },
+  {
+   "t": "日",
+   "x": 364.783,
+   "y": 705.013,
+   "size": 10.08
+  },
+  {
+   "t": "年",
+   "x": 432.118,
+   "y": 705.013,
+   "size": 10.08
+  },
+  {
+   "t": "月",
+   "x": 468.809,
+   "y": 705.013,
+   "size": 10.08
+  },
+  {
+   "t": "日",
+   "x": 505.903,
+   "y": 705.013,
+   "size": 10.08
+  },
+  {
+   "t": "氏",
+   "x": 93.726,
+   "y": 690.248,
+   "size": 10.08
+  },
+  {
+   "t": "名",
+   "x": 103.806,
+   "y": 690.248,
+   "size": 10.08
+  },
+  {
+   "t": "社",
+   "x": 251.777,
+   "y": 690.248,
+   "size": 10.08
+  },
+  {
+   "t": "名",
+   "x": 261.857,
+   "y": 690.248,
+   "size": 10.08
+  },
+  {
+   "t": "Ｔ",
+   "x": 409.428,
+   "y": 690.248,
+   "size": 10.08
+  },
+  {
+   "t": "Ｅ",
+   "x": 419.508,
+   "y": 690.248,
+   "size": 10.08
+  },
+  {
+   "t": "Ｌ",
+   "x": 429.588,
+   "y": 690.248,
+   "size": 10.08
+  },
+  {
+   "t": "住",
+   "x": 251.777,
+   "y": 667.568,
+   "size": 10.08
+  },
+  {
+   "t": "所",
+   "x": 261.857,
+   "y": 667.568,
+   "size": 10.08
+  },
+  {
+   "t": "製",
+   "x": 141.963,
+   "y": 642.243,
+   "size": 9.72
+  },
+  {
+   "t": "造",
+   "x": 152.072,
+   "y": 642.243,
+   "size": 9.72
+  },
+  {
+   "t": "者",
+   "x": 162.087,
+   "y": 642.243,
+   "size": 9.72
+  },
+  {
+   "t": "名",
+   "x": 172.196,
+   "y": 642.243,
+   "size": 9.72
+  },
+  {
+   "t": "製",
+   "x": 369.492,
+   "y": 641.863,
+   "size": 9.72
+  },
+  {
+   "t": "造",
+   "x": 379.507,
+   "y": 641.863,
+   "size": 9.72
+  },
+  {
+   "t": "者",
+   "x": 389.616,
+   "y": 641.863,
+   "size": 9.72
+  },
+  {
+   "t": "名",
+   "x": 399.725,
+   "y": 641.863,
+   "size": 9.72
+  },
+  {
+   "t": "型",
+   "x": 141.96,
+   "y": 625.436,
+   "size": 10.08
+  },
+  {
+   "t": "式",
+   "x": 156.677,
+   "y": 625.436,
+   "size": 10.08
+  },
+  {
+   "t": "等",
+   "x": 171.494,
+   "y": 625.436,
+   "size": 10.08
+  },
+  {
+   "t": "型",
+   "x": 369.466,
+   "y": 625.436,
+   "size": 10.08
+  },
+  {
+   "t": "式",
+   "x": 384.283,
+   "y": 625.436,
+   "size": 10.08
+  },
+  {
+   "t": "等",
+   "x": 399.0,
+   "y": 625.436,
+   "size": 10.08
+  },
+  {
+   "t": "Ｖ",
+   "x": 298.558,
+   "y": 526.802,
+   "size": 10.08
+  },
+  {
+   "t": "Ｖ",
+   "x": 298.506,
+   "y": 362.293,
+   "size": 10.08
+  },
+  {
+   "t": "Ａ",
+   "x": 298.506,
+   "y": 329.179,
+   "size": 10.08
+  },
+  {
+   "t": "一",
+   "x": 210.306,
+   "y": 181.208,
+   "size": 10.08
+  },
+  {
+   "t": "斉",
+   "x": 220.386,
+   "y": 181.208,
+   "size": 10.08
+  },
+  {
+   "t": "区",
+   "x": 235.909,
+   "y": 181.208,
+   "size": 10.08
+  },
+  {
+   "t": "分",
+   "x": 245.989,
+   "y": 181.208,
+   "size": 10.08
+  },
+  {
+   "t": "相",
+   "x": 261.512,
+   "y": 181.208,
+   "size": 10.08
+  },
+  {
+   "t": "互",
+   "x": 271.592,
+   "y": 181.208,
+   "size": 10.08
+  },
+  {
+   "t": "再",
+   "x": 284.509,
+   "y": 181.208,
+   "size": 10.08
+  },
+  {
+   "t": "鳴",
+   "x": 292.803,
+   "y": 181.208,
+   "size": 10.08
+  },
+  {
+   "t": "動",
+   "x": 301.098,
+   "y": 181.208,
+   "size": 10.08
+  }
+ ],
+ "fixed_text_vocabulary": [
+  "別記様式第14（その１）",
+  "非常警報器具及び設備点検票",
+  "防火",
+  "名称",
+  "管理者",
+  "所在立会者",
+  "点検種別機器・総合点検年月日年月日年月日",
+  "氏名社名ＴＥＬ",
+  "点検者",
+  "点検者",
+  "住所",
+  "所属会社",
+  "製造者名製造者名",
+  "点検操作部・",
+  "増幅器",
+  "設備名複合装置",
+  "型式等型式等",
+  "点検結果",
+  "点検項目措置内容",
+  "種別・容量等の内容判定不良内容",
+  "機器点検",
+  "外形",
+  "非",
+  "常",
+  "表示",
+  "電",
+  "源",
+  "端子電圧Ｖ",
+  "（",
+  "切替装置",
+  "内",
+  "蔵",
+  "充電装置",
+  "型",
+  "）",
+  "結線接続",
+  "周囲の状況",
+  "起",
+  "外形",
+  "動",
+  "装",
+  "表示",
+  "非",
+  "置",
+  "機能",
+  "常",
+  "外形",
+  "操",
+  "ベ",
+  "表示",
+  "作",
+  "ル",
+  "電圧計Ｖ",
+  "部",
+  "スイッチ類",
+  "・",
+  "・",
+  "ヒューズ類Ａ",
+  "自",
+  "継電器",
+  "複",
+  "動",
+  "表示灯",
+  "合",
+  "式",
+  "結線接続",
+  "装",
+  "接地",
+  "サ",
+  "置",
+  "予備品等",
+  "イ",
+  "ベ",
+  "外形",
+  "ル",
+  "レ",
+  "・取付状態",
+  "サ",
+  "ン",
+  "音圧等",
+  "イ",
+  "レ",
+  "鳴動方式一斉区分相互再鳴動",
+  "ン",
+  "表示灯",
+  "備考１この用紙の大きさは、日本産業規格Ａ４とすること。",
+  "２種別・容量等の内容欄は、該当するものについて記入すること。",
+  "３判定欄は、正常の場合は○印、不良の場合は×印を記入し、不良内容欄にその内容を記入すること。",
+  "４選択肢のある欄は、該当事項に○印を付すこと。",
+  "５措置内容欄には、点検の際措置した内容を記入すること。"
+ ]
+}
