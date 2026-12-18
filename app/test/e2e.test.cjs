@@ -340,15 +340,23 @@ async function run() {
   await ap.goto(base);
   await ap.getByRole("button", { name: "＋ 新しい物件" }).click();
   await ap.getByLabel("物件名").fill("全設備の試験（ダミー）");
-  const NEW_EQ = ["非常警報器具及び設備", "避難器具", "誘導灯及び誘導標識", "消防用水", "連結送水管"];
+  const NEW_EQ = ["非常警報器具及び設備", "避難器具", "誘導灯及び誘導標識", "消防用水", "連結送水管", "配線"];
   for (const eq of NEW_EQ) await ap.locator("dialog label.check", { hasText: eq }).locator("input").check();
   await ap.getByRole("button", { name: "作る" }).click();
   await ap.waitForSelector(".sheet");
   const at = await ap.locator(".sheet .card-title").allTextContents();
   const want = ["非常警報器具及び設備点検票（その１）", "非常警報器具及び設備点検票（その３）", "避難器具点検票（その２）",
-    "避難器具設備記録表", "誘導灯及び誘導標識点検票（その２）", "消防用水点検票", "連結送水管点検票（その３）"];
-  check("全設備：新しい5設備を選ぶと、共通様式3＋12型の帳票が並ぶ", at.length === 15 && want.every((w) => at.some((t) => t.includes(w))), `${at.length} 枚`);
+    "避難器具設備記録表", "誘導灯及び誘導標識点検票（その２）", "消防用水点検票", "連結送水管点検票（その３）", "配線点検票"];
+  check("全設備：新しい5設備＋配線を選ぶと、共通様式3＋13型の帳票が並ぶ", at.length === 16 && want.every((w) => at.some((t) => t.includes(w))), `${at.length} 枚`);
   const apid = (await ap.evaluate(() => location.hash)).split("/")[2];
+  const aeq = await ap.evaluate(async (id) => ((await YegoStore.get(id)).values["bekki-1"] || {}).equipment_rows, apid);
+  check("全設備：配線点検票は様式第1 の設備リストに入らない（5設備だけ）", aeq && aeq.v.split("\n").length === 5 && !aeq.v.includes("配線"), JSON.stringify(aeq));
+  await openField(ap, base, apid, "kokuji-26", "equipment_name", " input.inp");
+  await ap.locator(".editor input.inp").fill("自動火災報知設備");
+  await ap.getByRole("button", { name: "確定" }).click();
+  await ap.waitForTimeout(200);
+  const aen = await ap.evaluate(async (id) => ((await YegoStore.get(id)).values["kokuji-26"] || {}).equipment_name, apid);
+  check("全設備：配線点検票の表題の設備名に値が入る", aen && aen.v === "自動火災報知設備", JSON.stringify(aen));
   await openField(ap, base, apid, "kokuji-20-1", "r02_judge", "");
   await ap.getByRole("button", { name: "×" }).click();
   await openField(ap, base, apid, "kokuji-20-1", "r02_defect", "");

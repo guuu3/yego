@@ -360,6 +360,24 @@
   },
   "layout_warnings": []
  },
+ "KOKUJI-26": {
+  "value_issues": [],
+  "not_shown": [],
+  "judgments": {
+   "合格": 3,
+   "不良": 1,
+   "該当なし": 1,
+   "要確認": 0,
+   "未確認": 0,
+   "未入力": 0
+  },
+  "layouts": {
+   "plain": 51,
+   "slots": 2,
+   "below": 3
+  },
+  "layout_warnings": []
+ },
  "SHOKAKI-KANRI": {
   "value_issues": [],
   "not_shown": [],

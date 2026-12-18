@@ -191,7 +191,8 @@
         status: "入力中", sheets: [], values: {}, history: [] };
       for (const g of chosen) for (const f of groups[g]) addSheet(p, f);
       // 様式第1 の設備リストは物件の設備構成から作る（固定・自動。台帳の値として「引き継ぎ」で置き、点検者が確認する）
-      const eq = chosen.filter((g) => g !== "共通様式");
+      // 「配線」（別記様式第26 配線点検票）は設備ではなく、設備ごとの配線の点検票。様式第1 の設備リストには入れない
+      const eq = chosen.filter((g) => g !== "共通様式" && g !== "配線");
       const cover = p.sheets.find((s) => s.form_id === "BEKKI-1");
       if (cover && eq.length) sheetVals(p, cover.key).equipment_rows = { v: eq.join("\n"), state: "引き継ぎ" };
       if (cover && p.name) sheetVals(p, cover.key).site_name = { v: p.name, state: "引き継ぎ" };

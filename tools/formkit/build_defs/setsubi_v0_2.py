@@ -42,8 +42,8 @@ GEOM = ("取得済み（2026-12-18、Claude Code。実際の点検ファイル1�
         "座標源が1件だけのため、別物件での照合（罫線・印字の一致確認）は未実施。open_questions を参照")
 
 
-def load(pg):
-    s = json.load(open(os.path.join(WORK, f"p{pg}.json")))
+def load(pg, src=None):
+    s = json.load(open(os.path.join(WORK, src or f"p{pg}.json")))
     L = []
     for o, a, b, c, w in s["lines"]:
         if w <= 0:
@@ -184,7 +184,7 @@ def remarks_field(rect):
 def meter_fields(L, x_left, top, bottom):
     """測定機器の表（見出し1行＋記入3行、左右2組×4列）。罫線から列と行を取る"""
     ys = sorted({round(l[1], 2) for l in L if l[0] == "h" and l[2] <= x_left + 0.6 and bottom - 0.1 <= l[1] <= top + 0.1}, reverse=True)
-    xs = sorted({round(l[1], 2) for l in L if l[0] == "v" and x_left - 0.6 <= l[1] and l[2] <= bottom + 0.3 and l[3] >= top - 0.3})
+    xs = sorted({round(l[1], 2) for l in L if l[0] == "v" and x_left - 0.6 <= l[1] and l[2] <= bottom + 0.3 and l[3] >= top - 0.8})
     xs = [x for x in xs if x <= 540]
     assert len(ys) == 5, ("meter rows", ys)
     # 中央の二重線（例 294.6|295.68）: 左組の右端と右組の左端
@@ -235,15 +235,16 @@ def runs(chars):
     return out
 
 
-DATE_CH = set("年月日")
+DATE_CH = set("年月日～")  # ～ も印字（自火報その1で3物件一致）。欄の右端と同じ位置にあるので明示的に戻す
 
 
 def build(spec):
-    size, L, C = load(spec["page"])
+    size, L, C = load(spec["page"], spec.get("src"))
     fields, rules, judge_rects = [], [], []
     if spec.get("header"):
         fields += header_fields(spec["header"])
     fields += spec.get("info", [])
+    fields += spec.get("extra", [])
     for part in spec["bodies"]:
         rows = body_rows(L, C, part["cols"], part.get("ybot"), part.get("ytop"))
         n0 = part.get("start", 1)
@@ -282,6 +283,8 @@ def build(spec):
                         "source": "点検ごとに入力", "capacity": {"max_lines": 1}, "align": "right",
                         "rect": [a, ya if ya is not None else y0, b, yb if yb is not None else y1],
                         "note": "内容欄の中の印字（単位）の手前まで。左右の端は印字文字の実測位置（罫線ではない）"})
+            if spec.get("split_padding") is not None:
+                new[-1]["padding"] = spec["split_padding"]
         fields[i:i + 1] = new
     if spec.get("remarks"):
         fields.append(remarks_field(spec["remarks"]))
@@ -335,7 +338,7 @@ def build(spec):
         "form_id": spec["form_id"], "title": spec["title"],
         "legal_basis": f"平成14年消防庁告示第14号 {spec['basis']}", "family": "設備様式",
         "equipment": spec["equipment"], "links": [],
-        "lineage": LINEAGE, "geometry_status": GEOM,
+        "lineage": spec.get("lineage", LINEAGE), "geometry_status": GEOM,
         "$comment": f"{spec['title']}の帳票定義。v0.2：実際の点検ファイル1件の実測で座標を確定（配置B を配置A に換算）。別物件での照合は未実施",
         "fields": fields, "rules": rules,
         "not_fields": spec.get("not_fields", []),
@@ -352,6 +355,18 @@ def build(spec):
         "lines": lines,
         "chars": [{"t": c["t"], "x": c["x"], "y": c["y"], "size": c["size"]} for c in kept],
     }
+    if spec.get("header") and spec["form_id"] != "KOKUJI-26":
+        defn["changelog"].append({"version": "0.2", "date": DATE, "change": "点検年月日の「～」を固定文字に戻した（欄の右端と同じ位置にあり、記入値として落としていた。自火報その1では3物件で印字と確認済み）"})
+    if spec.get("changelog_extra"):
+        defn["changelog"] += spec["changelog_extra"]
+    ho = HOLDOUT.get(spec["form_id"])
+    if ho:
+        # 別物件での照合（ホールドアウト）を済ませた様式: 状態を更新し、「照合が未実施」の未決事項を外す
+        defn["geometry_status"] = ("取得済み・別物件で照合済み（2026-12-18、Claude Code）。" + ho)
+        defn["$comment"] = f"{spec['title']}の帳票定義。v0.2：実際の点検ファイルの実測で座標を確定し、別物件の原本で罫線・印字の一致を確認済み"
+        defn["open_questions"] = [q for q in defn["open_questions"]
+                                  if not q.startswith("座標源が1件だけ") and not q.startswith("配置B の原本を +8.40pt")]
+        defn["changelog"].append({"version": "0.2", "date": DATE, "change": "別物件での照合（ホールドアウト）の結果を記録。" + ho})
     rows = defaultdict(list)
     for ch in kept:
         rows[round(ch["y"])].append(ch)
@@ -379,10 +394,22 @@ C15 = (174.36, 354.72, 379.92, 454.44, 533.64)
 C16 = (172.56, 354.72, 380.28, 453.72, 534.00)
 C17 = (171.48, 354.72, 380.28, 453.00, 532.92)
 
+C26 = (205.68, 316.20, 356.16, 435.00, 534.00)
 C18 = (185.16, 356.16, 381.00, 456.96, 533.28)
 YUDO_SUB = [("exit", "避難口", (185.16, 242.40)), ("passage", "通路", (242.40, 299.64)), ("seat", "客席", (299.64, 356.16))]
 
 HDR_RESTORE = [("氏名", 93.7, 690.2), ("社名", 251.8, 690.2), ("ＴＥＬ", 409.4, 690.2), ("住所", 251.8, 667.6)]
+
+
+# 別物件での照合（ホールドアウト、2026-12-18）。formkit.measure で、原本（配置B は +8.40 で換算）と生成した白紙を比べた結果
+HOLDOUT = {
+    "KOKUJI-14-1": "別物件2件（いずれも配置A の原本）で罫線 61/61・固定文字 381/381 が一致（位置の差 最大0.03pt）。欄内に戻した印字は照合の対象外。配置B→A の換算もこれで裏付けた",
+    "KOKUJI-14-2": "別物件2件（配置A）で罫線 46/46・固定文字 439/439 が一致（位置の差 最大0.06pt）。欄内に戻した印字11字は照合の対象外",
+    "KOKUJI-14-3": "別物件2件（配置A）で罫線 24/24・固定文字 230/230 が一致（位置の差 最大0.03pt）",
+    "KOKUJI-16-1": "別物件4件（配置B 1件・配置A 3件）で罫線 51/51・固定文字 315/315 が一致（位置の差 最大0.03pt）。欄内に戻した印字は照合の対象外",
+    "KOKUJI-26": "座標源（配置B）とは別の物件の原本2枚（配置A。設備名 自動火災報知設備・誘導灯及び誘導標識）で罫線 47/47・固定文字 277/277 が一致（位置の差 最大0.03pt）。記入値はすべて欄の中に入ることも確かめた",
+    "KOKUJI-16-2": "別物件4件（配置B 1件・配置A 3件）で罫線 34/34・固定文字 498/498 が一致（位置の差 最大0.03pt）",
+}
 
 
 def info_pair(prefix, label, x0, x1, top, mid, bot):
@@ -395,6 +422,23 @@ def info_pair(prefix, label, x0, x1, top, mid, bot):
 
 
 SPECS = [
+    {"dir": "haisen", "form_id": "KOKUJI-26", "page": 9, "src": "haisen_s2p9.json", "title": "配線点検票",
+     "basis": "別記様式第26", "equipment": "配線",
+     "lineage": ("Microsoft Print To PDF 系・配置B（全体が x −8.40pt 平行移動）の原本1件（別物件。全設備拡大の座標源とは別ファイル）を、"
+                 "x +8.40 で配置A に換算した座標（枠左端 x=36.48、用紙 595.32×841.92）"),
+     "header": dict(name_x0=88.32, date_x0=276.60, tilde_x=398.70, insp_x1=220.08, company_split=676.92, bottom=654.60),
+     "extra": [{"id": "equipment_name", "label": "設備名", "input_type": "文字", "layer": "L3", "source": "点検ごとに入力",
+                "capacity": {"max_lines": 1}, "rect": [303.00, 763.00, 396.50, 789.00], "font_size": 9.72,
+                "note": "表題「配線点検票（設備名　　）」の括弧の中。配線を点検した設備の名前（例: 自動火災報知設備、誘導灯及び誘導標識）。"
+                        "原本は 9.72pt で記入。上下は表題行の罫線、左右は「名」と「）」の印字位置（罫線ではない）"}],
+     "bodies": [{"cols": C26, "skip": ("点検項目",), "section": "総合点検", "expect": 5}],
+     "split": {"r04_content": [("normal", "常用 MΩ", 226.60, 244.28, None, None), ("emergency", "非常 MΩ", 281.40, 298.97, None, None)]},
+     "split_padding": 0.5,
+     "remarks": [57.00, 237.36, 534.00, 487.92], "meter": (57.00, 237.36, 153.12),
+     "restore": [("氏名", 94.1, 690.2), ("社名", 282.0, 690.2), ("ＴＥＬ", 439.4, 690.2), ("住所", 282.0, 667.6)],
+     "open_questions": ["1枚の様式を設備ごとに使う（表題の設備名で区別）。アプリでは設備「配線」として扱い、点検した設備の数だけ枚数を足す前提にした。設備ごとに紐づけるかは議題で決める",
+                        "絶縁抵抗の内容欄は単位が2つ（常用 MΩ・非常 MΩ）。単位の手前に2欄を置いた（右寄せ）。欄が狭い（約17.7pt）ので余白を0.5pt にし、3桁（例 100）まで入る"],
+     "not_fields": [{"label": "点検種別（総合）", "reason": "原本で「総合」と印字（この様式は総合点検のみ）。値として変動しない"}]},
     {"dir": "hijokeiho", "form_id": "KOKUJI-14-1", "page": 7, "title": "非常警報器具及び設備点検票（その１）",
      "basis": "別記様式第14（その1）", "equipment": "非常警報器具及び設備", "header": H_STD,
      "info": info_pair("console", "操作部・複合装置", 136.20, 314.04, 654.24, 636.96, 621.12)
@@ -624,6 +668,9 @@ def dummy_data(defn):
         elif lay["kind"] == "slots":
             txt = "".join(c["t"] for c in formkit.chars_in_rect(defn, f))
             d[f["id"]] = lay_vals.get(txt, "1")
+    if defn["form_id"] == "KOKUJI-26":
+        d.update({"equipment_name": "自動火災報知設備", "r01_content": "1階分電盤", "r02_content": "MCCB 20A",
+                  "r04_content_normal": "100"})
     if defn["form_id"] == "HINAN-KIROKU":
         d.update({"site_name": "試験ビル（ダミー）", "judge_year1": "2026", "judge_month1": "4", "judge_month2": "10",
                   "r1_floor": "2", "r1_room": "201", "r1_place": "ベランダ", "r1_kind": "ハッチ式", "r1_maker": "架空防災",
